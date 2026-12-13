@@ -33,7 +33,14 @@
 ## 其他
 
 - [ ] About 页
-- [ ] 买域名并绑定 GitHub Pages（在账号 Settings → Pages 验证域名）
+- [x] 买域名 randolphfreestyle.com 并绑定 GitHub Pages（在账号 Settings → Pages 验证域名；Cloudflare DNS 先设 DNS only）
+- [x] 改站点标题：src/consts.ts 里的 SITE_TITLE（已改为 Randolph Freestyle）
+- [x] 绑好域名后改 astro.config.mjs 的 site 为 https://randolphfreestyle.com
+- [x] GitHub 用户名改为 RandolphFreestyle（Settings → Account → Change username），改完要同时：
+  - 把仓库 randolphthever1337-bit.github.io 重命名为 randolphfreestyle.github.io
+  - 本地运行 git remote set-url origin https://github.com/RandolphFreestyle/randolphfreestyle.github.io.git
+  - 旧的 xxx.github.io 地址不会自动跳转；绑了自定义域名后影响不大
+  - 旧用户名会被释放，别人可以注册
 
 ## 英文版素材
 

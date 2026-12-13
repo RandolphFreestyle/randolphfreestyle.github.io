@@ -1,5 +1,5 @@
 // Place any global data in this file.
 // You can import this data from anywhere in your site by using the `import` keyword.
 
-export const SITE_TITLE = 'Winston1over Blog';
+export const SITE_TITLE = 'Randolph Freestyle';
 export const SITE_DESCRIPTION = 'Welcome to my website!';
