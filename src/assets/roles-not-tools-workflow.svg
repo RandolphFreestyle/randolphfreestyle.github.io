@@ -1,0 +1,165 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="100%" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#2563eb" />
+    </marker>
+    <marker id="arrow-red" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8 5 L 0 8.5 z" fill="#dc2626" />
+    </marker>
+    
+    <g id="file-icon">
+      <path d="M 0 0 L 12 0 L 18 6 L 18 20 L 0 20 Z" fill="#f8fafc" stroke="#64748b" stroke-width="1.5" />
+      <path d="M 12 0 L 12 6 L 18 6" fill="none" stroke="#64748b" stroke-width="1.25" />
+      <line x1="4" y1="10" x2="14" y2="10" stroke="#cbd5e1" stroke-width="1" />
+      <line x1="4" y1="14" x2="14" y2="14" stroke="#cbd5e1" stroke-width="1" />
+    </g>
+  </defs>
+
+  
+  <rect width="1200" height="720" fill="#ffffff" />
+
+  
+  <g id="header">
+    <text x="600" y="38" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="24" font-weight="bold" fill="#1f2937" letter-spacing="0.5">Roles, Not Tools — An AI Agent Workflow</text>
+    <text x="600" y="62" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#64748b">Works with one agent in separate sessions, or several agents</text>
+  </g>
+
+  
+
+  
+  <path d="M 1060 142 C 1060 72, 160 72, 160 142" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <rect x="535" y="68" width="130" height="22" rx="4" fill="#ffffff" stroke="#2563eb" stroke-width="1" />
+  <text x="600" y="84" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="13" font-weight="bold" fill="#2563eb">pass → approve</text>
+
+  
+  <path d="M 1000 252 C 1000 330, 520 330, 520 252" fill="none" stroke="#dc2626" stroke-width="2" marker-end="url(#arrow-red)" />
+  <rect x="535" y="285" width="130" height="22" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="1" />
+  <text x="600" y="301" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="13" font-weight="bold" fill="#dc2626">fail → revise task</text>
+
+  
+  <g id="box-human">
+    <rect x="50" y="142" width="220" height="110" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="160" y="180" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">Human</text>
+    <text x="160" y="212" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">decides · approves</text>
+    <text x="160" y="232" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">irreversible steps</text>
+  </g>
+
+  
+  <g id="arrow-h-p">
+    <line x1="270" y1="197" x2="350" y2="197" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+    
+    <text x="310" y="186" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563eb">decision</text>
+  </g>
+
+  
+  <g id="box-planner">
+    <rect x="350" y="142" width="220" height="110" rx="10" fill="#eff6ff" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="460" y="180" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">Planner</text>
+    <text x="460" y="212" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">writes task: scope</text>
+    <text x="460" y="232" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">+ pass/fail checks</text>
+  </g>
+
+  
+  <g id="arrow-p-e">
+    <line x1="570" y1="197" x2="650" y2="197" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+    
+    <text x="610" y="186" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563eb">task Tn</text>
+  </g>
+
+  
+  <g id="box-executor">
+    <rect x="650" y="142" width="220" height="110" rx="10" fill="#f0fdf4" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="760" y="180" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">Executor</text>
+    <text x="760" y="214" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">does only what</text>
+    <text x="760" y="234" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">the task says</text>
+  </g>
+
+  
+  <g id="arrow-e-v">
+    <line x1="870" y1="197" x2="950" y2="197" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-blue)" />
+    
+    <text x="910" y="170" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563eb">before/after</text><text x="910" y="186" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="12" font-weight="bold" fill="#2563eb">JSON</text>
+  </g>
+
+  
+  <g id="box-verifier">
+    <rect x="950" y="142" width="220" height="110" rx="10" fill="#fefce8" stroke="#cbd5e1" stroke-width="1.5" />
+    <text x="1060" y="174" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="18" font-weight="bold" fill="#1f2937">Verifier</text>
+    <text x="1060" y="202" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" font-weight="bold" fill="#b45309">fresh session</text>
+    <text x="1060" y="222" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">sees rules, task,</text>
+    <text x="1060" y="240" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">diff only</text>
+  </g>
+
+  
+  <g id="callout-verify-rule">
+    <rect x="955" y="335" width="210" height="60" rx="8" fill="#fffbeb" stroke="#f59e0b" stroke-width="1.25" />
+    <text x="1060" y="359" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" font-weight="bold" fill="#b45309">Pass only if target fields</text>
+    <text x="1060" y="381" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" font-weight="bold" fill="#b45309">changed — nothing else</text>
+    
+    
+  </g>
+
+  
+  <g id="shared-state">
+    
+    <rect x="50" y="415" width="1100" height="185" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5" stroke-dasharray="6,4" />
+    
+    
+    <rect x="68" y="435" width="155" height="26" rx="6" fill="#475569" />
+    <text x="145" y="452" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" font-weight="bold" fill="#ffffff">On disk, not in chat</text>
+
+    
+    <g stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3">
+      <line x1="160" y1="252" x2="160" y2="415" />
+      <line x1="460" y1="252" x2="460" y2="415" />
+      <line x1="760" y1="252" x2="760" y2="415" />
+      <line x1="1060" y1="252" x2="1060" y2="335" /><line x1="1060" y1="395" x2="1060" y2="415" />
+    </g>
+
+    
+    <text x="600" y="390" text-anchor="middle" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="13" font-style="italic" fill="#64748b">Every role reads and writes shared files</text>
+
+    
+    
+    <g transform="translate(85, 485)">
+      <rect x="0" y="0" width="235" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" />
+      <use href="#file-icon" x="18" y="16" />
+      <text x="44" y="31" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2937">AGENTS.md</text>
+      <line x1="18" y1="46" x2="217" y2="46" stroke="#f1f5f9" stroke-width="1" />
+      <text x="18" y="66" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">rules &amp; agreed facts</text>
+    </g>
+
+    
+    <g transform="translate(350, 485)">
+      <rect x="0" y="0" width="235" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" />
+      <use href="#file-icon" x="18" y="16" />
+      <text x="44" y="31" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2937">TASKS.md</text>
+      <line x1="18" y1="46" x2="217" y2="46" stroke="#f1f5f9" stroke-width="1" />
+      <text x="18" y="66" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">queue, T1…Tn</text>
+    </g>
+
+    
+    <g transform="translate(615, 485)">
+      <rect x="0" y="0" width="235" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" />
+      <use href="#file-icon" x="18" y="16" />
+      <text x="44" y="31" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2937">Handoff notes</text>
+      <line x1="18" y1="46" x2="217" y2="46" stroke="#f1f5f9" stroke-width="1" />
+      <text x="18" y="66" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">dated</text>
+    </g>
+
+    
+    <g transform="translate(880, 485)">
+      <rect x="0" y="0" width="235" height="90" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.25" />
+      <use href="#file-icon" x="18" y="16" />
+      <text x="44" y="31" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="15" font-weight="bold" fill="#1f2937">Backups</text>
+      <line x1="18" y1="46" x2="217" y2="46" stroke="#f1f5f9" stroke-width="1" />
+      <text x="18" y="66" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="14" fill="#475569">before/after JSON</text>
+    </g>
+  </g>
+
+  
+  <g id="footnote">
+    <text x="50" y="678" font-family="&#39;Calibri Light&#39;, Arial, sans-serif" font-size="13" fill="#64748b">In my project: Claude = Planner + Verifier · GPT = Executor · Gemini = drafts, no backend access</text>
+  </g>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYToxM2RlYjM5Yy0wMGEzLTQwMjYtOTA4Zi03ZWI4ZmQ5MTZhMjgAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaN0Kd5eSvjjB5YYW8PwKFVMAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo2OGJmNGZkZS01YWE1LTRhOWItOTRkMS1mOGU1ZDQ4ODlmOTVscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoS44jsNp4iUdXSX555WZTBwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg+BGLY/C5rsUMOavjG9XZKNOJ+Z3U9+rnPWS05kYNWFOkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaFbkMsmbp790dKrGg+RZW64AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYICMHBo+dNbDKxGujhc3jP7vTrXqm8gGMQ8ZahRqYcp79ZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GSfdZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjEzZGViMzljLTAwYTMtNDAyNi05MDhmLTdlYjhmZDkxNmEyOC9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmFiOTcyNzQzLTU1NDAtNGYzMi04YjJmLTViODVmNmM4NjU5OHJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCD4EYtj8LmuxQw5q+Mb1dko04n5ndT36uc9ZLTmRg1YU6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggnZRI5lbHdw6s56gXF///eWnJhUf/VAXm7Au+oY5n8MqiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggFG92au9xoMkJrBr/lyJBroqdcexOGwE0qeMJ08jB9fB0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQPUtaJq0sswdpKZuFoxqc3O5x3A+stZZbMKabFH9V9Kc9h0xJA+zlZXQ7Y+rGREJR+IA7y0uIu5EHHo2+3R1yqg=</c2pa:manifest></metadata></svg>

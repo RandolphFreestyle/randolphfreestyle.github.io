@@ -8,7 +8,7 @@ import Header from '../components/Header.astro';
 
 type Props = CollectionEntry<'projects'>['data'];
 
-const { title, description, stack, repo, demo, pubDate, updatedDate, heroImage, draft } =
+const { title, description, stack, role, period, repo, demo, pubDate, updatedDate, heroImage, draft } =
 	Astro.props;
 ---
 
@@ -54,6 +54,10 @@ const { title, description, stack, repo, demo, pubDate, updatedDate, heroImage, 
 				gap: 0.5em;
 				margin-bottom: 1em;
 			}
+			.role {
+				margin: 0 0 1em 0;
+				font-weight: bold;
+			}
 			.tag {
 				padding: 0.15em 0.6em;
 				border-radius: 999px;
@@ -88,6 +92,13 @@ const { title, description, stack, repo, demo, pubDate, updatedDate, heroImage, 
 						{draft && <p class="draft">DRAFT — 不会出现在线上站点</p>}
 						<h1>{title}</h1>
 						<p class="lede">{description}</p>
+						{(role || period) && (
+							<p class="role">
+								{role}
+								{role && period && ' · '}
+								{period}
+							</p>
+						)}
 						{stack.length > 0 && (
 							<div class="meta">
 								{stack.map((s) => <span class="tag">{s}</span>)}

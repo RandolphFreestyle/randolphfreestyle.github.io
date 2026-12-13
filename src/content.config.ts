@@ -26,6 +26,9 @@ const projects = defineCollection({
 			description: z.string(),
 			// Tech stack shown as tags, e.g. ['PowerShell', 'JavaScript']
 			stack: z.array(z.string()).default([]),
+			// Optional: your role and the time period, shown under the title
+			role: z.string().optional(),
+			period: z.string().optional(),
 			// Optional links; leave out if the repo is private
 			repo: z.string().url().optional(),
 			demo: z.string().url().optional(),
