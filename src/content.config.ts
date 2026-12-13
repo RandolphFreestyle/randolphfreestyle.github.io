@@ -17,4 +17,26 @@ const blog = defineCollection({
 		}),
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+	// Each project is one Markdown/MDX file in `src/content/projects/`.
+	loader: glob({ base: './src/content/projects', pattern: '**/*.{md,mdx}' }),
+	schema: ({ image }) =>
+		z.object({
+			title: z.string(),
+			description: z.string(),
+			// Tech stack shown as tags, e.g. ['PowerShell', 'JavaScript']
+			stack: z.array(z.string()).default([]),
+			// Optional links; leave out if the repo is private
+			repo: z.string().url().optional(),
+			demo: z.string().url().optional(),
+			pubDate: z.coerce.date(),
+			updatedDate: z.coerce.date().optional(),
+			heroImage: z.optional(image()),
+			// Lower number = shown first on /projects
+			order: z.number().default(100),
+			// Drafts are built locally (npm run dev) but hidden from the live site
+			draft: z.boolean().default(false),
+		}),
+});
+
+export const collections = { blog, projects };

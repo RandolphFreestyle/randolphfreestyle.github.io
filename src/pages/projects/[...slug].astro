@@ -1,0 +1,21 @@
+---
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import ProjectLayout from '../../layouts/ProjectLayout.astro';
+
+export async function getStaticPaths() {
+	// Drafts are visible in `npm run dev`, hidden in production builds.
+	const projects = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
+	return projects.map((project) => ({
+		params: { slug: project.id },
+		props: project,
+	}));
+}
+type Props = CollectionEntry<'projects'>;
+
+const project = Astro.props;
+const { Content } = await render(project);
+---
+
+<ProjectLayout {...project.data}>
+	<Content />
+</ProjectLayout>
