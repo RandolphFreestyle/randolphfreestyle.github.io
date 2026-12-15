@@ -48,6 +48,11 @@ h6 {
 	color: rgb(var(--black));
 	line-height: 1.25;
 }
+h1,
+h2,
+h3 {
+	text-wrap: balance;
+}
 :lang(zh-Hans) body,
 body:lang(zh-Hans) {
 	font-family: var(--font-zh-hans), var(--font-body);
@@ -73,6 +78,10 @@ body:lang(zh-Hant-TW) {
 	line-height: 1.4;
 }
 h1 {
+	font-size: 1.9em;
+}
+:lang(zh-Hans) h1,
+:lang(zh-Hant-TW) h1 {
 	font-size: 2.2em;
 }
 h2 {
@@ -154,7 +163,9 @@ hr {
 	border-top: 1px solid rgb(var(--gray-light));
 }
 @media (max-width: 720px) {
-	h1 {
+	h1,
+	:lang(zh-Hans) h1,
+	:lang(zh-Hant-TW) h1 {
 		font-size: 1.8em;
 	}
 	main {
