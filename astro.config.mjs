@@ -1,13 +1,36 @@
 // @ts-check
 
+import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+
+/** Wrap every Markdown-generated <table> in <div class="table-wrap"> for horizontal scrolling on narrow viewports. */
+const wrapTablesPlugin = {
+	name: 'wrap-tables',
+	element: {
+		filter: ['table'],
+		/** @param {any} node */
+		visit(node) {
+			return {
+				type: 'element',
+				tagName: 'div',
+				properties: { className: ['table-wrap'] },
+				children: [node],
+			};
+		},
+	},
+};
 
 // https://astro.build/config
 export default defineConfig({
 	site: 'https://randolphfreestyle.com',
 	trailingSlash: 'always',
+	markdown: {
+		processor: satteri({
+			hastPlugins: [wrapTablesPlugin],
+		}),
+	},
 	integrations: [mdx(), sitemap()],
 	fonts: [
 		{
