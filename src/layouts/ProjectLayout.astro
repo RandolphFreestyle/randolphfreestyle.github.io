@@ -9,9 +9,10 @@ import LangSwitcher from '../components/LangSwitcher.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
 import { type Alternates, htmlLangFor, LOCALE_META, type Locale } from '../i18n';
 
-type Props = CollectionEntry<'projects'>['data'] & { lang?: Locale; alternates?: Alternates };
+type Props = CollectionEntry<'projects'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
 const {
+	id,
 	title,
 	description,
 	stack,
@@ -22,6 +23,7 @@ const {
 	pubDate,
 	updatedDate,
 	heroImage,
+	ogImage,
 	draft,
 	lang = 'en',
 	alternates = {},
@@ -38,7 +40,17 @@ const labels = {
 <html lang={htmlLang}>
 	<head>
 		{lang === 'en' && Object.keys(alternates).length > 1 && <LocaleRedirect alternates={alternates} />}
-		<BaseHead title={title} description={description} alternates={alternates} htmlLang={htmlLang} />
+		<BaseHead
+			title={title}
+			description={description}
+			image={ogImage ?? `/og/projects/${id}.png`}
+			type="article"
+			publishedTime={pubDate}
+			modifiedTime={updatedDate}
+			lang={lang}
+			alternates={alternates}
+			htmlLang={htmlLang}
+		/>
 		<style>
 			main {
 				width: calc(100% - 2em);

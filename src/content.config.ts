@@ -14,6 +14,7 @@ const blog = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			ogImage: z.optional(image()),
 		}),
 });
 
@@ -35,6 +36,7 @@ const projects = defineCollection({
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
+			ogImage: z.optional(image()),
 			// Lower number = shown first on /projects
 			order: z.number().default(100),
 			// Drafts are built locally (npm run dev) but hidden from the live site

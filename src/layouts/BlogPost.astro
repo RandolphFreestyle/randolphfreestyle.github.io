@@ -9,9 +9,9 @@ import LangSwitcher from '../components/LangSwitcher.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
 import { type Alternates, htmlLangFor, LOCALE_META, type Locale } from '../i18n';
 
-type Props = CollectionEntry<'blog'>['data'] & { lang?: Locale; alternates?: Alternates };
+type Props = CollectionEntry<'blog'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
-const { title, description, pubDate, updatedDate, heroImage, lang = 'en', alternates = {} } = Astro.props;
+const { id, title, description, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {} } = Astro.props;
 const htmlLang = htmlLangFor(lang, title);
 const dateLocale = LOCALE_META[lang].dateLocale;
 const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant': '更新於' }[lang];
@@ -20,7 +20,17 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 <html lang={htmlLang}>
 	<head>
 		{lang === 'en' && Object.keys(alternates).length > 1 && <LocaleRedirect alternates={alternates} />}
-		<BaseHead title={title} description={description} alternates={alternates} htmlLang={htmlLang} />
+		<BaseHead
+			title={title}
+			description={description}
+			image={ogImage ?? `/og/blog/${id}.png`}
+			type="article"
+			publishedTime={pubDate}
+			modifiedTime={updatedDate}
+			lang={lang}
+			alternates={alternates}
+			htmlLang={htmlLang}
+		/>
 		<style>
 			main {
 				width: calc(100% - 2em);

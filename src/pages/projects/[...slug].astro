@@ -20,6 +20,6 @@ const { project, alternates } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<ProjectLayout {...project.data} lang="en" alternates={alternates}>
+<ProjectLayout {...project.data} id={project.id} lang="en" alternates={alternates}>
 	<Content />
 </ProjectLayout>

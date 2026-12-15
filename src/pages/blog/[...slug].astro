@@ -18,6 +18,6 @@ const { post, alternates } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data} lang="en" alternates={alternates}>
+<BlogPost {...post.data} id={post.id} lang="en" alternates={alternates}>
 	<Content />
 </BlogPost>
