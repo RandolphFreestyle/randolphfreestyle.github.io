@@ -1,58 +1,127 @@
 ---
+import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
+import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+
+// Mark Chinese titles so browsers pick a CJK font and screen readers switch voice.
+const langOf = (text: string) => (/[㐀-鿿]/.test(text) ? 'zh' : undefined);
+
+const projects = (
+	await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft)
+)
+	.sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
+
+const posts = (await getCollection('blog'))
+	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+	.slice(0, 3);
 ---
 
 <!doctype html>
 <html lang="en">
 	<head>
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<style>
+			.intro h1 {
+				font-size: 2.441em;
+			}
+			.intro {
+				margin-bottom: 3em;
+			}
+			.intro p {
+				margin: 0 0 1em 0;
+			}
+			section {
+				margin-bottom: 3em;
+			}
+			section h2 {
+				font-size: 1.563em;
+			}
+			.items {
+				margin: 0 0 1em 0;
+				padding: 0;
+				list-style: none;
+			}
+			.items li {
+				margin-bottom: 1.25em;
+			}
+			.items a.item-title {
+				font-weight: 700;
+				text-decoration: none;
+			}
+			.items a.item-title:hover {
+				text-decoration: underline;
+			}
+			.items p {
+				margin: 0.2em 0 0 0;
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				line-height: 1.5;
+			}
+			.date {
+				display: inline-block;
+				min-width: 7.5em;
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+			}
+			.more {
+				font-size: 0.9em;
+			}
+		</style>
 	</head>
 	<body>
 		<Header />
 		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to
-				build a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your{' '}
-				<code>astro.config.mjs</code> file. You can customize your setup with{' '}
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like
-				Tailwind, React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>
-					Edit this page in <code>src/pages/index.astro</code>
-				</li>
-				<li>
-					Edit the site header items in <code>src/components/Header.astro</code>
-				</li>
-				<li>
-					Add your name to the footer in <code>src/components/Footer.astro</code>
-				</li>
-				<li>
-					Check out the included blog posts in <code>src/content/blog/</code>
-				</li>
-				<li>
-					Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code>
-				</li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to{' '}
-				<a href="https://docs.astro.build/">read the docs</a> or{' '}
-				<a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out{' '}
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a> by{' '}
-				<a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
+			<div class="intro">
+				<h1>Hi, I'm Randolph.</h1>
+				<p>
+					I'm an IT student in Singapore. I run small software projects where AI agents write most
+					of the code: I define the problem, write the rules down, and check every result before it
+					ships.
+				</p>
+				<p>
+					This site collects those projects, with an honest account of which parts I did and which
+					parts the AI did. Each page is in English or Chinese, whichever language the work was
+					done in.
+				</p>
+			</div>
+
+			<section>
+				<h2>Selected projects</h2>
+				<ul class="items">
+					{projects.map((p) => (
+						<li>
+							<a class="item-title" href={`/projects/${p.id}/`} lang={langOf(p.data.title)}>
+								{p.data.title}
+							</a>
+							<p lang={langOf(p.data.description)}>{p.data.description}</p>
+						</li>
+					))}
+				</ul>
+				<a class="more" href="/projects/">All projects &rarr;</a>
+			</section>
+
+			{posts.length > 0 && (
+				<section>
+					<h2>Recent writing</h2>
+					<ul class="items">
+						{posts.map((post) => (
+							<li>
+								<span class="date">
+									<FormattedDate date={post.data.pubDate} />
+								</span>
+								<a class="item-title" href={`/blog/${post.id}/`} lang={langOf(post.data.title)}>
+									{post.data.title}
+								</a>
+							</li>
+						))}
+					</ul>
+					<a class="more" href="/blog/">All posts &rarr;</a>
+				</section>
+			)}
 		</main>
 		<Footer />
 	</body>
