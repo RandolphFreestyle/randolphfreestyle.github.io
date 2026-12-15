@@ -163,7 +163,9 @@ hr {
 	border-top: 1px solid rgb(var(--gray-light));
 }
 @media (max-width: 720px) {
-	h1,
+	h1 {
+		font-size: 1.4em;
+	}
 	:lang(zh-Hans) h1,
 	:lang(zh-Hant-TW) h1 {
 		font-size: 1.8em;
