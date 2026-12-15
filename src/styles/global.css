@@ -46,36 +46,46 @@ h6 {
 	font-family: var(--font-heading);
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
-	line-height: 1.2;
+	line-height: 1.25;
 }
 :lang(zh-Hans) body,
 body:lang(zh-Hans) {
 	font-family: var(--font-zh-hans), var(--font-body);
+	font-size: 18px;
+	line-height: 1.8;
 }
 :lang(zh-Hans) :is(h1, h2, h3, h4, h5, h6) {
 	font-family: var(--font-zh-hans), var(--font-heading);
 }
+:lang(zh-Hans) :is(h1, h2, h3) {
+	line-height: 1.4;
+}
 :lang(zh-Hant-TW) body,
 body:lang(zh-Hant-TW) {
 	font-family: var(--font-zh-hant), var(--font-body);
+	font-size: 18px;
+	line-height: 1.8;
 }
 :lang(zh-Hant-TW) :is(h1, h2, h3, h4, h5, h6) {
 	font-family: var(--font-zh-hant), var(--font-heading);
 }
+:lang(zh-Hant-TW) :is(h1, h2, h3) {
+	line-height: 1.4;
+}
 h1 {
-	font-size: 3.052em;
+	font-size: 2.2em;
 }
 h2 {
-	font-size: 2.441em;
+	font-size: 1.6em;
 }
 h3 {
-	font-size: 1.953em;
+	font-size: 1.3em;
 }
 h4 {
-	font-size: 1.563em;
+	font-size: 1.1em;
 }
 h5 {
-	font-size: 1.25em;
+	font-size: 1em;
 }
 strong,
 b {
@@ -144,8 +154,8 @@ hr {
 	border-top: 1px solid rgb(var(--gray-light));
 }
 @media (max-width: 720px) {
-	body {
-		font-size: 18px;
+	h1 {
+		font-size: 1.8em;
 	}
 	main {
 		padding: 1em;
