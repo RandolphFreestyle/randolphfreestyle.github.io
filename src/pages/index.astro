@@ -5,17 +5,18 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import { isDefaultVersion } from '../i18n';
 
 // Mark Chinese titles so browsers pick a CJK font and screen readers switch voice.
 const langOf = (text: string) => (/[㐀-鿿]/.test(text) ? 'zh' : undefined);
 
 const projects = (
-	await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft)
+	await getCollection('projects', (entry) => isDefaultVersion(entry) && (import.meta.env.DEV || !entry.data.draft))
 )
 	.sort((a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
 
-const posts = (await getCollection('blog'))
+const posts = (await getCollection('blog', isDefaultVersion))
 	.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
 	.slice(0, 3);
 ---

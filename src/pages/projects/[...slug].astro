@@ -1,21 +1,25 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type Alternates, alternatesFor, groupBySlug } from '../../i18n';
 import ProjectLayout from '../../layouts/ProjectLayout.astro';
 
 export async function getStaticPaths() {
 	// Drafts are visible in `npm run dev`, hidden in production builds.
 	const projects = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
-	return projects.map((project) => ({
-		params: { slug: project.id },
-		props: project,
-	}));
+	const groups = groupBySlug(projects);
+	return [...groups]
+		.filter(([, group]) => group.en)
+		.map(([slug, group]) => ({
+			params: { slug },
+			props: { project: group.en!, alternates: alternatesFor('projects', slug, group) },
+		}));
 }
-type Props = CollectionEntry<'projects'>;
+type Props = { project: CollectionEntry<'projects'>; alternates: Alternates };
 
-const project = Astro.props;
+const { project, alternates } = Astro.props;
 const { Content } = await render(project);
 ---
 
-<ProjectLayout {...project.data}>
+<ProjectLayout {...project.data} lang="en" alternates={alternates}>
 	<Content />
 </ProjectLayout>

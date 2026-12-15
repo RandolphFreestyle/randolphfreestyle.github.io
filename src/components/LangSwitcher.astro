@@ -1,0 +1,61 @@
+---
+import { type Alternates, LOCALES, LOCALE_META, type Locale } from '../i18n';
+
+interface Props {
+	current: Locale;
+	alternates: Alternates;
+}
+
+const { current, alternates } = Astro.props;
+const available = LOCALES.filter((lang) => alternates[lang]);
+---
+
+{
+	available.length > 1 && (
+		<>
+			<nav class="lang-switcher" aria-label="Language">
+				{available.map((lang) =>
+					lang === current ? (
+						<span class="lang is-current" aria-current="page">
+							{LOCALE_META[lang].label}
+						</span>
+					) : (
+						<a class="lang" href={alternates[lang]} hreflang={LOCALE_META[lang].htmlLang} data-set-lang={lang}>
+							{LOCALE_META[lang].label}
+						</a>
+					),
+				)}
+			</nav>
+			<script is:inline>
+				// Remember a manual choice so LocaleRedirect never sends the visitor back.
+				document.addEventListener('click', function (event) {
+					var link = event.target instanceof Element ? event.target.closest('a[data-set-lang]') : null;
+					if (!link) return;
+					try {
+						localStorage.setItem('preferred-locale', link.getAttribute('data-set-lang'));
+					} catch (_) {}
+				});
+			</script>
+		</>
+	)
+}
+
+<style>
+	.lang-switcher {
+		display: flex;
+		justify-content: center;
+		flex-wrap: wrap;
+		gap: 0.5em;
+		margin: 0 0 1em 0;
+		font-size: 0.9em;
+	}
+	.lang {
+		padding: 0.1em 0.6em;
+		border-radius: 999px;
+		text-decoration: none;
+	}
+	.is-current {
+		background: rgb(var(--gray-light));
+		font-weight: bold;
+	}
+</style>

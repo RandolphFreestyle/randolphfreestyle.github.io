@@ -5,16 +5,39 @@ import BaseHead from '../components/BaseHead.astro';
 import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
+import LangSwitcher from '../components/LangSwitcher.astro';
+import LocaleRedirect from '../components/LocaleRedirect.astro';
+import { type Alternates, htmlLangFor, LOCALE_META, type Locale } from '../i18n';
 
-type Props = CollectionEntry<'projects'>['data'];
+type Props = CollectionEntry<'projects'>['data'] & { lang?: Locale; alternates?: Alternates };
 
-const { title, description, stack, role, period, repo, demo, pubDate, updatedDate, heroImage, draft } =
-	Astro.props;
+const {
+	title,
+	description,
+	stack,
+	role,
+	period,
+	repo,
+	demo,
+	pubDate,
+	updatedDate,
+	heroImage,
+	draft,
+	lang = 'en',
+	alternates = {},
+} = Astro.props;
+const dateLocale = LOCALE_META[lang].dateLocale;
+const labels = {
+	en: { source: 'Source code', demo: 'Live demo', updated: 'Updated' },
+	'zh-hans': { source: '源代码', demo: '在线演示', updated: '更新于' },
+	'zh-hant': { source: '原始碼', demo: '線上展示', updated: '更新於' },
+}[lang];
 ---
 
-<html lang="zh-CN">
+<html lang={htmlLangFor(lang, title)}>
 	<head>
-		<BaseHead title={title} description={description} />
+		{lang === 'en' && Object.keys(alternates).length > 1 && <LocaleRedirect alternates={alternates} />}
+		<BaseHead title={title} description={description} alternates={alternates} />
 		<style>
 			main {
 				width: calc(100% - 2em);
@@ -91,6 +114,7 @@ const { title, description, stack, role, period, repo, demo, pubDate, updatedDat
 					<div class="title">
 						{draft && <p class="draft">DRAFT — 不会出现在线上站点</p>}
 						<h1>{title}</h1>
+						<LangSwitcher current={lang} alternates={alternates} />
 						<p class="lede">{description}</p>
 						{(role || period) && (
 							<p class="role">
@@ -106,14 +130,14 @@ const { title, description, stack, role, period, repo, demo, pubDate, updatedDat
 						)}
 						{(repo || demo) && (
 							<div class="links">
-								{repo && <a href={repo} target="_blank" rel="noopener">Source code</a>}
-								{demo && <a href={demo} target="_blank" rel="noopener">Live demo</a>}
+								{repo && <a href={repo} target="_blank" rel="noopener">{labels.source}</a>}
+								{demo && <a href={demo} target="_blank" rel="noopener">{labels.demo}</a>}
 							</div>
 						)}
 						<p class="date">
-							<FormattedDate date={pubDate} />
+							<FormattedDate date={pubDate} locale={dateLocale} />
 							{updatedDate && (
-								<span> · Updated <FormattedDate date={updatedDate} /></span>
+								<span> · {labels.updated} <FormattedDate date={updatedDate} locale={dateLocale} /></span>
 							)}
 						</p>
 						<hr />

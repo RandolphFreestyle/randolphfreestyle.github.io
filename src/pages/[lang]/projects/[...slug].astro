@@ -1,0 +1,25 @@
+---
+// Translated project pages: /zh-hans/projects/<slug>/ and /zh-hant/projects/<slug>/
+import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type Alternates, alternatesFor, CHINESE_LOCALES, type ChineseLocale, groupBySlug } from '../../../i18n';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft);
+	const groups = groupBySlug(projects);
+	return [...groups].flatMap(([slug, group]) =>
+		CHINESE_LOCALES.filter((lang) => group[lang]).map((lang) => ({
+			params: { lang, slug },
+			props: { project: group[lang]!, lang, alternates: alternatesFor('projects', slug, group) },
+		})),
+	);
+}
+type Props = { project: CollectionEntry<'projects'>; lang: ChineseLocale; alternates: Alternates };
+
+const { project, lang, alternates } = Astro.props;
+const { Content } = await render(project);
+---
+
+<ProjectLayout {...project.data} lang={lang} alternates={alternates}>
+	<Content />
+</ProjectLayout>

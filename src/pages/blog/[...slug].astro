@@ -1,20 +1,23 @@
 ---
 import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type Alternates, alternatesFor, groupBySlug } from '../../i18n';
 import BlogPost from '../../layouts/BlogPost.astro';
 
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
-	return posts.map((post) => ({
-		params: { slug: post.id },
-		props: post,
-	}));
+	const groups = groupBySlug(await getCollection('blog'));
+	return [...groups]
+		.filter(([, group]) => group.en)
+		.map(([slug, group]) => ({
+			params: { slug },
+			props: { post: group.en!, alternates: alternatesFor('blog', slug, group) },
+		}));
 }
-type Props = CollectionEntry<'blog'>;
+type Props = { post: CollectionEntry<'blog'>; alternates: Alternates };
 
-const post = Astro.props;
+const { post, alternates } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<BlogPost {...post.data}>
+<BlogPost {...post.data} lang="en" alternates={alternates}>
 	<Content />
 </BlogPost>

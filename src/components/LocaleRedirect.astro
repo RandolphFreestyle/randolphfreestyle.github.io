@@ -1,0 +1,38 @@
+---
+// Route A: on the default version of a page, send first-time visitors to the version that
+// matches their browser language, if that version exists. A manual choice in LangSwitcher
+// (stored in localStorage) always wins. Rendered only on default-version pages.
+import type { Alternates } from '../i18n';
+
+interface Props {
+	alternates: Alternates;
+}
+
+const { alternates } = Astro.props;
+---
+
+<script is:inline define:vars={{ alternates }}>
+	(function () {
+		if (/bot|crawl|spider|slurp|bingpreview|lighthouse/i.test(navigator.userAgent || '')) return;
+
+		var target = null;
+		try {
+			var saved = localStorage.getItem('preferred-locale');
+			if (saved === 'en' || saved === 'zh-hans' || saved === 'zh-hant') target = saved;
+		} catch (_) {}
+
+		if (!target) {
+			var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+			for (var i = 0; i < langs.length && !target; i++) {
+				var tag = String(langs[i]).toLowerCase();
+				if (/^zh-(tw|hk|mo|hant)\b/.test(tag)) target = 'zh-hant';
+				else if (/^zh\b/.test(tag)) target = 'zh-hans';
+				else if (/^en\b/.test(tag)) target = 'en';
+			}
+		}
+
+		if (!target || target === 'en' || !alternates[target]) return;
+		document.documentElement.style.visibility = 'hidden';
+		window.location.replace(alternates[target] + window.location.search + window.location.hash);
+	})();
+</script>
