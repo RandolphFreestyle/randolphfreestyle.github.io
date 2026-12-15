@@ -59,3 +59,10 @@ export function htmlLangFor(lang: Locale, title: string): string {
 	if (lang === 'en' && /[㐀-鿿]/.test(title)) return 'zh-Hans';
 	return LOCALE_META[lang].htmlLang;
 }
+
+/** Map resolved htmlLang back to its effective Locale (for date formatting, UI labels, og:locale). */
+export function localeFromHtmlLang(htmlLang: string): Locale {
+	if (htmlLang === 'zh-Hans') return 'zh-hans';
+	if (htmlLang === 'zh-Hant-TW') return 'zh-hant';
+	return 'en';
+}

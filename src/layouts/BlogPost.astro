@@ -7,14 +7,15 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import LangSwitcher from '../components/LangSwitcher.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
-import { type Alternates, htmlLangFor, LOCALE_META, type Locale } from '../i18n';
+import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang } from '../i18n';
 
 type Props = CollectionEntry<'blog'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
 const { id, title, description, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {} } = Astro.props;
 const htmlLang = htmlLangFor(lang, title);
-const dateLocale = LOCALE_META[lang].dateLocale;
-const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant': '更新於' }[lang];
+const effectiveLang = localeFromHtmlLang(htmlLang);
+const dateLocale = LOCALE_META[effectiveLang].dateLocale;
+const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant': '更新於' }[effectiveLang];
 ---
 
 <html lang={htmlLang}>
@@ -27,7 +28,7 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 			type="article"
 			publishedTime={pubDate}
 			modifiedTime={updatedDate}
-			lang={lang}
+			lang={effectiveLang}
 			alternates={alternates}
 			htmlLang={htmlLang}
 		/>

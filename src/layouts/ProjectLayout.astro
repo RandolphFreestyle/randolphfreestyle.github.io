@@ -7,7 +7,7 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import LangSwitcher from '../components/LangSwitcher.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
-import { type Alternates, htmlLangFor, LOCALE_META, type Locale } from '../i18n';
+import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang } from '../i18n';
 
 type Props = CollectionEntry<'projects'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
@@ -29,12 +29,13 @@ const {
 	alternates = {},
 } = Astro.props;
 const htmlLang = htmlLangFor(lang, title);
-const dateLocale = LOCALE_META[lang].dateLocale;
+const effectiveLang = localeFromHtmlLang(htmlLang);
+const dateLocale = LOCALE_META[effectiveLang].dateLocale;
 const labels = {
 	en: { source: 'Source code', demo: 'Live demo', updated: 'Updated' },
 	'zh-hans': { source: '源代码', demo: '在线演示', updated: '更新于' },
 	'zh-hant': { source: '原始碼', demo: '線上展示', updated: '更新於' },
-}[lang];
+}[effectiveLang];
 ---
 
 <html lang={htmlLang}>
@@ -47,7 +48,7 @@ const labels = {
 			type="article"
 			publishedTime={pubDate}
 			modifiedTime={updatedDate}
-			lang={lang}
+			lang={effectiveLang}
 			alternates={alternates}
 			htmlLang={htmlLang}
 		/>
