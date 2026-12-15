@@ -16,7 +16,7 @@ const posts = (await getCollection('blog', isDefaultVersion)).sort(
 <!doctype html>
 <html lang="en">
 	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
+		<BaseHead title={`Blog | ${SITE_TITLE}`} description={SITE_DESCRIPTION} />
 		<style>
 			main {
 				width: 960px;
@@ -57,7 +57,6 @@ const posts = (await getCollection('blog', isDefaultVersion)).sort(
 			.title {
 				margin: 0;
 				color: rgb(var(--black));
-				line-height: 1;
 			}
 			.date {
 				margin: 0;
@@ -65,7 +64,7 @@ const posts = (await getCollection('blog', isDefaultVersion)).sort(
 			}
 			ul li a:hover h4,
 			ul li a:hover .date {
-				color: rgb(var(--accent));
+				color: var(--accent);
 			}
 			ul a:hover img {
 				box-shadow: var(--box-shadow);
