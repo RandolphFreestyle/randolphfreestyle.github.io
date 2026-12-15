@@ -26,6 +26,7 @@ const {
 	lang = 'en',
 	alternates = {},
 } = Astro.props;
+const htmlLang = htmlLangFor(lang, title);
 const dateLocale = LOCALE_META[lang].dateLocale;
 const labels = {
 	en: { source: 'Source code', demo: 'Live demo', updated: 'Updated' },
@@ -34,10 +35,10 @@ const labels = {
 }[lang];
 ---
 
-<html lang={htmlLangFor(lang, title)}>
+<html lang={htmlLang}>
 	<head>
 		{lang === 'en' && Object.keys(alternates).length > 1 && <LocaleRedirect alternates={alternates} />}
-		<BaseHead title={title} description={description} alternates={alternates} />
+		<BaseHead title={title} description={description} alternates={alternates} htmlLang={htmlLang} />
 		<style>
 			main {
 				width: calc(100% - 2em);

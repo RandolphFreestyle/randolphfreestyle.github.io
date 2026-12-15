@@ -15,9 +15,11 @@
 	--box-shadow:
 		0 2px 6px rgba(var(--gray), 25%), 0 8px 24px rgba(var(--gray), 33%),
 		0 16px 32px rgba(var(--gray), 33%);
+	--font-zh-hans: 'Noto Serif SC';
+	--font-zh-hant: 'Noto Serif TC';
 }
 body {
-	font-family: var(--font-atkinson);
+	font-family: var(--font-body);
 	margin: 0;
 	padding: 0;
 	text-align: left;
@@ -41,9 +43,24 @@ h3,
 h4,
 h5,
 h6 {
+	font-family: var(--font-heading);
 	margin: 0 0 0.5rem 0;
 	color: rgb(var(--black));
 	line-height: 1.2;
+}
+:lang(zh-Hans) body,
+body:lang(zh-Hans) {
+	font-family: var(--font-zh-hans), var(--font-body);
+}
+:lang(zh-Hans) :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--font-zh-hans), var(--font-heading);
+}
+:lang(zh-Hant-TW) body,
+body:lang(zh-Hant-TW) {
+	font-family: var(--font-zh-hant), var(--font-body);
+}
+:lang(zh-Hant-TW) :is(h1, h2, h3, h4, h5, h6) {
+	font-family: var(--font-zh-hant), var(--font-heading);
 }
 h1 {
 	font-size: 3.052em;

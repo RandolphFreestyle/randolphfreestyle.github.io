@@ -13,11 +13,12 @@ interface Props {
 	description: string;
 	image?: ImageMetadata;
 	alternates?: Alternates;
+	htmlLang?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
-const { title, description, image = FallbackImage, alternates = {} } = Astro.props;
+const { title, description, image = FallbackImage, alternates = {}, htmlLang } = Astro.props;
 const alternateLinks = Object.entries(alternates) as [Locale, string][];
 ---
 
@@ -35,7 +36,10 @@ const alternateLinks = Object.entries(alternates) as [Locale, string][];
 />
 <meta name="generator" content={Astro.generator} />
 
-<Font cssVariable="--font-atkinson" preload />
+<Font cssVariable="--font-heading" />
+<Font cssVariable="--font-body" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
+{htmlLang === 'zh-Hans' && <link rel="stylesheet" href="/fonts/noto-serif-sc.css" />}
+{htmlLang === 'zh-Hant-TW' && <link rel="stylesheet" href="/fonts/noto-serif-tc.css" />}
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
