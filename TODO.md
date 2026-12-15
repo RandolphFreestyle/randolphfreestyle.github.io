@@ -22,13 +22,13 @@
 - [ ] 联系京华老宋体作者，询问切片用作网页字体是否允许
 - [ ] 作者同意后：用 cn-font-split 全量切片，放入 public/fonts/，与 i18n 一起配置
 - [ ] 作者回复前的备选：思源宋体 / Noto Serif SC、TC（OFL）
+- [ ] 授权通过后按 BRIEF_SITE_POLISH.md 的 T3.4 方案执行
 
 ## i18n（简中内容完成后再做）
 
 - [ ] 默认 English（`/`），简中 `/zh-hans/`，繁中 `/zh-hant/`（OpenCC s2twp 自动转换）
 - [ ] Header 右上角地球图标切换语言，停留在同一页面
 - [ ] 英文翻译：Gemini API 起草 → 人工审阅后提交
-- [ ] 字体：`:lang()` 分别配置；英文 Calibri 只能写在 font stack 里，不能自托管
 
 ## 其他
 
