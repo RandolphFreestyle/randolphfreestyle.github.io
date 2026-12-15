@@ -41,6 +41,7 @@
   - 本地运行 git remote set-url origin https://github.com/RandolphFreestyle/randolphfreestyle.github.io.git
   - 旧的 xxx.github.io 地址不会自动跳转；绑了自定义域名后影响不大
   - 旧用户名会被释放，别人可以注册
+  - 表格包裹插件只对 .md 生效，以后写 .mdx 文章要另外处理
 
 ## 英文版素材
 
