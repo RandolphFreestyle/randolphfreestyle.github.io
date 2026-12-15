@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://randolphfreestyle.com/sitemap-index.xml
