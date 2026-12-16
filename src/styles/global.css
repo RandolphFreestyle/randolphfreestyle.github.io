@@ -142,8 +142,10 @@ td {
 th {
 	border-bottom: 2px solid rgb(var(--gray));
 }
-.prose th:first-child,
-.prose td:first-child {
+:lang(zh-Hans) .prose th:first-child,
+:lang(zh-Hans) .prose td:first-child,
+:lang(zh-Hant-TW) .prose th:first-child,
+:lang(zh-Hant-TW) .prose td:first-child {
 	white-space: nowrap;
 }
 img {
