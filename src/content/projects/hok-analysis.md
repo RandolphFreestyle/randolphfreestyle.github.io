@@ -1,36 +1,82 @@
 ---
-title: '王者荣耀个人对局数据分析'
-description: '在开源战绩看板的基础上本地部署和二次开发，接入王者营地数据，系统化分析自己的对局记录。'
+title: 'Honor of Kings: Personal Match Data Analysis'
+description: 'Added a Peak Tournament analysis module to an open-source match dashboard, broke games down by teammate, enemy and lane-opponent heroes, used statistical tests to separate real differences from noise, and checked a hunch with a test whose rules were fixed in advance.'
 stack: ['TypeScript', 'Next.js', 'React', 'SQLite', 'Prisma', 'Recharts']
 pubDate: '2026-12-13'
 order: 2
 draft: false
 ---
 
-## 背景
+## Background
 
-游戏内置的战绩页面只能逐局翻看，很难回答一些更系统的问题：哪些英雄和位置更适合自己、段位和巅峰赛分数是怎么变化的、输掉的对局有没有共同点。这个项目的目标，是把个人对局记录整理成可以统计和可视化的数据。
+The in-game match history only lets you scroll through games one at a time, so it can't answer questions that need all of them at once: which heroes and roles suit me, how my rank and Peak Tournament score have moved, and whether the games I lose have anything in common. This project turns match history into data I can count and chart.
 
-## 项目基础
+## Starting point
 
-本项目基于开源项目 [Honor-of-Kings-Match-Dashboard](https://github.com/lizupingsama/Honor-of-Kings-Match-Dashboard)。原项目是一个可自行部署的王者荣耀战绩看板：
+The project is built on the open-source [Honor-of-Kings-Match-Dashboard](https://github.com/lizupingsama/Honor-of-Kings-Match-Dashboard), a self-hosted match dashboard for Honor of Kings that:
 
-- 通过王者营地接口获取指定玩家的对局记录；
-- 展示段位与巅峰赛分数曲线、英雄数据和逐局明细；
-- 技术栈为 Next.js、TypeScript、React、SQLite（Prisma）和 Recharts。
+- fetches a player's match records through the API of Wangzhe Yingdi, Tencent's companion app for the Chinese server;
+- charts rank and Peak Tournament score over time, along with per-hero stats and game-by-game details;
+- is built with Next.js, TypeScript, React, SQLite (Prisma) and Recharts.
 
-## 我的工作
+## My work
 
-**项目负责人 / AI 辅助开发**
+**Project lead / AI-assisted development**
 
-- 在本地部署原项目并接入自己的王者营地对局数据；
-- 借助 Claude Code 完成环境搭建、二次开发和调试；
-- 对个人对局数据做体系化整理和分析。
+- Deployed the original project locally and connected it to my own and my friends' Wangzhe Yingdi match data;
+- Added a **Peak Tournament analysis module** that breaks Peak Tournament games down from three angles: heroes picked by my teammates, by the enemy team, and by my lane opponent;
+- Used Claude Code for environment setup, building the new module and debugging;
+- Chose the questions to test, with Claude running the statistical tests (Fisher's exact test, multiple-comparison correction, logistic regression);
+- For the confirmatory test, wrote the hypothesis, hero list and method into a pre-registration file first; GPT then ran the test script against that file, and Claude independently recomputed every number from the exported data.
 
-## 分析结果
+## Findings
 
-分析结论和图表正在整理中，完成后会更新到本页。
+My own data: 280 Peak Tournament games in which I played the roaming (support) role between 30 October and 14 December 2026. I won 145 of them, a 51.8% win rate. Each comparison below is made against the rest of the same games, with a two-sided Fisher's exact test to check whether a gap is bigger than chance alone would produce. Confidence intervals use the Wilson method. Hero names follow the global server.
 
-## 致谢与授权
+### 1. Teammates picking meta heroes: no effect found
 
-感谢 [lizupingsama/Honor-of-Kings-Match-Dashboard](https://github.com/lizupingsama/Honor-of-Kings-Match-Dashboard) 的开源工作。本项目为非官方第三方工具，与腾讯及《王者荣耀》官方无关。页面中不展示任何玩家的游戏 ID 或个人信息。
+My impression was that when a teammate picked a top-tier (T0/T1) meta hero such as Erin or Nezha, we actually won less.
+
+**First, my own games.**
+
+| Teammate picked | Those games | All other games | Gap | p-value |
+|---|---|---|---|---|
+| Erin | 22 / 48 (45.8%) | 123 / 232 (53.0%) | −7.2 points | 0.43 |
+| Nezha | 14 / 29 (48.3%) | 131 / 251 (52.2%) | −3.9 points | 0.70 |
+
+Both gaps fall within ordinary random variation. Seven points looks like a lot, but at this sample size chance alone produces swings that large: when a teammate picked Erin, the 95% confidence interval for my win rate is 32.6%–59.7%, which easily contains my overall win rate. Seen the other way, with 48 games against 232, a gap would have to be about 22 points before it could be detected reliably (80% power). So my own games alone can only say "can't tell".
+
+**Then, a bigger sample.** This question is about team composition rather than my personal play, so other players' games can answer it. I collected 468 roaming Peak Tournament games from five friends, all from the current season, and wrote a pre-registration file before looking at any results:
+
+- List: the 22 strongest heroes of the current patch;
+- Predictor: how many of my four teammates picked a hero from the list (0 to 4);
+- Test: logistic regression, two-sided, α = 0.05.
+
+| Listed heroes among teammates | Games | Win rate |
+|---|---|---|
+| 0 | 74 | 59.5% |
+| 1 | 152 | 57.2% |
+| 2 | 176 | 59.1% |
+| 3 or more | 66 | 59.1% |
+
+The result: **no association found**. Each extra listed hero on the team changes the odds of winning by a factor of 1.01 (95% CI 0.84–1.22), p = 0.91, and the win rate is essentially flat. Adding account fixed effects, so that each player is compared only with their own average, leaves the conclusion unchanged. If the effect exists at all, it is small.
+
+### 2. Lane opponents: significant alone, not significant together
+
+The module's lane-opponent page lists 32 heroes I faced at least twice (another 5 that I met only once are left out).
+
+- Against **Zhang Fei** I won 17 of 21 games (81.0%), compared with 49.4% in all other games; tested on its own, p = 0.006.
+- But that is the best result picked out of 32. With all 32 heroes tested together, the Benjamini-Hochberg-corrected p is about 0.19, which is not significant; the Bonferroni threshold would be p < 0.0016. The honest reading is "one of 32 tests will look significant", not "I counter Zhang Fei".
+- My worst match-ups, Liu Shan (3 / 11), Da Yu (3 / 10) and Sang Qi (1 / 6), all have p > 0.1 when tested on their own, so there is no real difference to see.
+
+### 3. What this data can and can't answer
+
+- **Sample size**: split by hero, each group holds anywhere from a few games to a few dozen. At a few dozen games the 95% confidence interval is 25–35 points wide; below 20 games it is over 40. Reliably detecting a gap of about 5 points takes roughly 800 games when comparing against a fixed baseline, or about 1,500 games per group when comparing two groups.
+- **Personal versus general questions**: pooling several players' games can show whether something is true of the game in general, but not whether it is true for me.
+- **Correlation, not causation**: hero picks depend on the patch, the bans and the enemy lineup, and matchmaking also works to balance the two teams. None of this can be separated out from this data.
+- **Post-game ratings can't explain wins and losses**: Wangzhe Yingdi gives every player a rating after the game, and in games I lost, my lane opponent is naturally more likely to have rated higher. The rating reflects the result; it doesn't cause it.
+- **Patches change**: the meta hero list only holds for the current season. A new season needs a new list and a fresh test on new data.
+
+## Credits and disclaimer
+
+Thanks to [lizupingsama/Honor-of-Kings-Match-Dashboard](https://github.com/lizupingsama/Honor-of-Kings-Match-Dashboard) for the open-source work, and to five friends for sharing their match data. This is an unofficial third-party tool and is not affiliated with Tencent or Honor of Kings. The page does not show any player's in-game ID or personal information.
