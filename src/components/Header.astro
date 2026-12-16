@@ -1,18 +1,49 @@
 ---
 import { GITHUB_URL, SITE_TITLE } from '../consts';
+import { SITE_PAGE_LOCALES, sitePagePath, type SitePageKey, type SitePageLocale } from '../i18n';
 import HeaderLink from './HeaderLink.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const rawPathname = Astro.url.pathname.startsWith(base)
+	? Astro.url.pathname.slice(base.length) || '/'
+	: Astro.url.pathname;
+const firstSegment = rawPathname.split('/').filter(Boolean)[0] ?? '';
+const navLocale: SitePageLocale = (SITE_PAGE_LOCALES as readonly string[]).includes(firstSegment)
+	? (firstSegment as SitePageLocale)
+	: 'en';
+
+const NAV_LABELS: Record<SitePageLocale, Record<SitePageKey, string>> = {
+	en: {
+		home: 'Home',
+		projects: 'Projects',
+		blog: 'Blog',
+		about: 'About',
+	},
+	'zh-hans': {
+		home: '首页',
+		projects: '项目',
+		blog: '博客',
+		about: '关于',
+	},
+};
+
+const labels = NAV_LABELS[navLocale];
+const navItems: Array<{ key: SitePageKey; href: string; label: string }> = (
+	['home', 'projects', 'blog', 'about'] as const
+).map((key) => ({
+	key,
+	href: sitePagePath(navLocale, key),
+	label: labels[key],
+}));
 ---
 
 <header>
 	<nav>
 		<h2>
-			<a href="/">{SITE_TITLE}</a>
+			<a href={sitePagePath(navLocale, 'home')}>{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
-			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/projects/">Projects</HeaderLink>
-			<HeaderLink href="/blog/">Blog</HeaderLink>
-			<HeaderLink href="/about/">About</HeaderLink>
+			{navItems.map((item) => <HeaderLink href={item.href}>{item.label}</HeaderLink>)}
 		</div>
 		<div class="social-links">
 			<a href={GITHUB_URL} target="_blank" rel="noopener">

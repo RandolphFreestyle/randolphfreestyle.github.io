@@ -5,12 +5,15 @@ type Props = HTMLAttributes<'a'>;
 
 const { href, class: className, ...props } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const stripLocale = (p: string) => p.replace(/^\/(?:zh-hans|zh-hant)(?=\/|$)/, '') || '/';
 const rawPathname = Astro.url.pathname.startsWith(base)
 	? Astro.url.pathname.slice(base.length) || '/'
 	: Astro.url.pathname;
-const pathname = rawPathname.replace(/^\/(?:zh-hans|zh-hant)(?=\/|$)/, '') || '/';
-const hrefStr = typeof href === 'string' ? href : (href?.toString() ?? '');
-const isActive = hrefStr === '/' ? pathname === '/' : pathname.startsWith(hrefStr);
+const pathname = stripLocale(rawPathname);
+const rawHref = typeof href === 'string' ? href : (href?.toString() ?? '');
+const hrefNoBase = base && rawHref.startsWith(base) ? rawHref.slice(base.length) || '/' : rawHref;
+const target = stripLocale(hrefNoBase);
+const isActive = target === '/' ? pathname === '/' : pathname.startsWith(target);
 ---
 
 <a href={href} class:list={[className, { active: isActive }]} {...props}>
