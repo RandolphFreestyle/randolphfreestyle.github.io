@@ -39,10 +39,10 @@ My impression was that when a teammate picked a top-tier (T0/T1) meta hero such 
 
 **First, my own games.**
 
-| Teammate picked | Those games | All other games | Gap | p-value |
+| Teammate picked | Those games | All other games | Gap (points) | p-value |
 |---|---|---|---|---|
-| Erin | 22 / 48 (45.8%) | 123 / 232 (53.0%) | −7.2 points | 0.43 |
-| Nezha | 14 / 29 (48.3%) | 131 / 251 (52.2%) | −3.9 points | 0.70 |
+| Erin | 22 / 48 (45.8%) | 123 / 232 (53.0%) | −7.2 | 0.43 |
+| Nezha | 14 / 29 (48.3%) | 131 / 251 (52.2%) | −3.9 | 0.70 |
 
 Both gaps fall within ordinary random variation. Seven points looks like a lot, but at this sample size chance alone produces swings that large: when a teammate picked Erin, the 95% confidence interval for my win rate is 32.6%–59.7%, which easily contains my overall win rate. Seen the other way, with 48 games against 232, a gap would have to be about 22 points before it could be detected reliably (80% power). So my own games alone can only say "can't tell".
 

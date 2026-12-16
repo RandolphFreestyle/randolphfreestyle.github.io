@@ -94,6 +94,15 @@ Eight items passed on real devices:
 | Data migration | All counts and amounts matched, and every photo was read back and checked |
 | Disaster-recovery drill | The backup resumed after an interruption, the stale confirmation code was rejected, and the restored data matched row by row |
 
-Six items were not tested on real devices: opening offline on the iPhone after the session expires, read volume over 24 hours, HEIC and WebP encoding on iOS, clearing local data on an identity change or a 403, and very large exports. Most are hard to reproduce with a single user or would need test data written to the production database. Four of them are covered by the local automated browser tests.
+Six items were not tested on real devices:
+
+- opening offline on the iPhone after the session expires;
+- read volume over 24 hours;
+- choosing and decoding photos on iOS, including HEIC;
+- WebP encoding on iOS;
+- clearing local data on an identity change or a 403;
+- very large exports.
+
+Most are hard to reproduce with a single user, would need test data written to the production database, or cost more to test than they are worth. Apart from the 24-hour read volume, the other five are partly covered by the local automated browser tests (Chromium, synthetic data), which is not the same as testing on an iPhone.
 
 **Known issue**: a home-screen icon added before the manifest fix opened with no keyboard for any input field. Deleting the icon and adding it again fixed it, but the root cause has not been found.
