@@ -1,78 +1,99 @@
 ---
-title: '食藏 · 家庭食品库存系统'
-description: '本地优先的家庭食品库存管理：双击一个 .cmd 文件即可运行，记录存放位置、有效期和采购记录，局域网内多设备同步。'
-stack: ['PowerShell', 'JavaScript', 'HTML/CSS', 'HTTP', 'JSON']
-heroImage: './Pantry-Demo.png'
+title: 'Shicang: A Home Pantry Inventory System'
+description: 'Moved from a double-click, LAN-only single-file app to a cloud PWA on Cloudflare: I can check what is at home from the supermarket over 4G, and nobody who is not signed in gets any data.'
+stack: ['Cloudflare Workers', 'D1', 'R2', 'Cloudflare Access', 'PWA', 'JavaScript', 'PowerShell']
 pubDate: '2026-12-13'
-order: 1
+updatedDate: '2026-12-16'
+order: 3
 draft: false
 ---
 
-## 背景
+## Background
 
-家里存放的食品缺少一份随时能查的记录：有哪些东西、放在哪里、什么时候过期，全凭记忆。食藏要解决的就是这个信息管理问题，目标是减少食物浪费和不必要的开支。
+There was no record of the food at home that anyone could check at any time: what we had, where it was, and when it would expire all lived in our heads. Shicang (食藏, "food store") solves that information problem, with the goal of cutting food waste and unnecessary spending.
 
-## 我的角色
+The first version only worked on the home network. But the moment you most need to check the pantry is when you are standing in the supermarket wondering what is left at home. So the second version moved it to the cloud.
 
-**产品负责人 / AI 辅助项目设计**
+## My role
 
-- 根据家里实际遇到的库存管理问题定义功能需求，设计使用流程；
-- 主导货架式界面的设计：商品图片、有效期标识、购买信息一目了然；
-- 提出在局域网内跨设备同步库存的需求；
-- 发现维护上的问题：每次更新应用都可能影响库存数据，于是推动把库存数据与应用本身分离存储；
-- 前后端代码由生成式 AI 实现，界面迭代和功能测试也在 AI 辅助下完成。
+**Product owner / AI-assisted project design**
 
-## 功能
+- Defined the requirements and user flows from problems we actually had at home, and led the design of the shelf-style interface;
+- Wrote the cloud-migration brief: platform, free-tier limits, security requirements and acceptance criteria, delivered in phases with a stop for review after each one;
+- Coordinated several AI models: Gemini 4 Neon High reviewed the old code, GPT 6.3 Astra did the implementation, and Claude Opus 5.5 helped write the plan and review the design;
+- Ran the acceptance tests item by item on an iPhone and a desktop browser, and recorded the measurements.
 
-- **按存储区管理**：常温、冷藏、冷冻三个区，支持搜索和按区筛选。
-- **有效期提醒**：每件食品显示剩余天数，可以筛选「7 天内到期」「已过期」「待补录」。
-- **小票批量入库**：按行粘贴购物小票，或按 JSON 格式导入（商店、日期、金额、商品明细），入库前先核对商品与金额。
-- **采购历史**：按商店、日期或商品搜索过往采购记录。
-- **商品照片**：浏览器端先把照片压缩到最长边 1200px 的 WebP 再保存。
-- **手机扫码连接**：电脑端显示局域网地址的二维码，手机扫码即可打开同一份库存。
-- **JSON 备份**：一键导出全部数据。
+## Features
 
-## 技术设计
+- **Storage zones**: room temperature, fridge and freezer, with search and filtering by zone;
+- **Expiry tracking**: each item shows the days left, with filters for "expires within 7 days", "expired" and "date missing";
+- **Bulk entry from receipts**: paste a shopping receipt line by line or import JSON, and check items and totals before saving;
+- **Purchase history**: search past purchases by store, date or item;
+- **Item photos**: compressed to WebP in the browser before upload;
+- **Backup**: one-click export.
 
-整个应用只有**一个 `.cmd` 文件**，在 Windows 上双击即可运行，不需要安装任何依赖：
+![The shelf filtered to "expired": one item is left, its card marked "expired 1 day ago"](../../assets/pantry-expired.jpg)
 
-1. 文件开头是 batch 启动器，调用系统自带的 PowerShell；
-2. PowerShell 脚本从同一个文件中读出后半段的 HTML，再用 `TcpListener` 在 8765 端口启动 HTTP 服务；
-3. 浏览器端是纯 HTML/CSS/JS 的单页应用，通过 `GET /stock` 和 `POST /stock` 两个接口读写数据。
+## v1: a single-file app on the home network
 
-库存数据单独保存在 `%LOCALAPPDATA%` 下的 JSON 文件中，与应用文件分离，更新应用不会覆盖数据。写入时先写临时文件，再用 `File.Replace` 原子替换并保留 `.bak` 备份，避免写到一半中断导致数据损坏。
+The whole app was one `.cmd` file that ran on Windows with a double-click and nothing to install. A batch launcher at the top called PowerShell, which read the HTML from the second half of the same file and served it over HTTP on port 8765. Scanning a QR code shown on the computer opened the same inventory on a phone.
 
-### 多设备同步：乐观锁
+A few design choices worth mentioning:
 
-电脑和手机可能同时修改库存。系统没有引入数据库，而是用版本号做乐观并发控制：
+- **Data kept apart from the app**: the inventory lived in a JSON file under `%LOCALAPPDATA%`, so updating the app never overwrote it. Writes went to a temporary file first and were then swapped in atomically, keeping a `.bak` copy.
+- **Optimistic locking**: every successful save produced a new version number, and the client sent the version it held in `If-Match`. A mismatch returned 409, so two devices could not silently overwrite each other.
+- **Access control**: only connections from the machine itself and private network ranges were accepted, and the first run generated an access code of 32 hexadecimal characters (from a GUID) that formed part of the URL path.
 
-- 每次保存成功后，服务器生成新的版本号（GUID），通过响应头 `X-Version` 返回；
-- 客户端保存时在 `If-Match` 头中带上自己持有的版本号；
-- 版本号不一致，说明其他设备已先行修改，服务器返回 **409 Conflict**，客户端重新拉取最新数据；
-- 客户端轮询时附带当前版本号，数据未变化则返回 **204 No Content**，避免重复传输整份数据。
+Its limits are exactly what the second version set out to fix:
 
-```powershell
-if($headers['If-Match'] -ne $version){
-  Send-PantryResponse '409 Conflict' 'text/plain' @(); continue
-}
-```
+- **A heavy page**: the HTML was about 9.9 MB, almost all of it inline base64 images, while the code itself was only about 79 KB, and it was downloaded again on every visit;
+- **Whole-file saves**: every save uploaded the complete JSON, photos included;
+- **Home network only**: the computer had to be on, and the phone had to be on the home Wi-Fi.
 
-### 安全措施
+## v2: the cloud version (live since December 2026, acceptance in progress)
 
-- 只接受本机和私有网段（192.168 / 10 / 172.16–31）的连接；
-- 首次运行时生成 32 位随机访问码，作为 URL 路径的一部分，不知道访问码就无法访问页面和数据；
-- 写请求必须满足 `Origin` 与 `Host` 一致、`Content-Type` 为 `application/json`，防止其他网页跨站提交；
-- 先校验 JSON 合法性再写入磁盘，并限制请求体大小；
-- 响应头设置 `X-Frame-Options: DENY` 和 `Referrer-Policy: no-referrer`。
+![The Shicang cloud version on a phone: a search box and storage-zone filters at the top, with shelf-style item cards below](../../assets/pantry-mobile.jpg)
 
-## 已知局限
+### Architecture
 
-- **页面体积**：HTML 约 9.9 MB，其中约 9.85 MB 是内嵌的 base64 图片，实际代码只有约 74 KB；加上响应头为 `no-store`，每次打开都会重新下载。局域网内问题不大，移动网络下不可接受。
-- **整份保存**：每次保存都上传完整的 JSON，包括所有商品照片，照片越多越慢。
-- **仅限局域网**：电脑必须保持开机；HTTP 明文传输且访问码在 URL 中，因此不能直接暴露到公网。
-- **平台依赖**：依赖 Windows 和 PowerShell，请求单线程处理。
+- **Platform**: everything runs on Cloudflare's free tier. Workers serve both the API and the static front end, D1 holds the structured data and R2 holds the photos, deployed at `pantry.randolphfreestyle.com`.
+- **Photos**: kept out of the database and out of base64. The browser compresses them to WebP (main image at most 1024px on the long edge, thumbnail at most 160px), and each one is stored in R2 under a hash of its content. Since the key only changes when the content does, responses can be cached forever.
+- **Fine-grained API**: changing one item's quantity sends a `PATCH` for that item alone instead of re-uploading everything.
+- **Concurrency control**: a `version` column on each row, with 409 on conflict. The front end shows the current value and keeps the user's draft so they can check it and resubmit.
+- **Sync**: only while the page is visible. A one-row version check comes first, and the full table is not read unless something has changed.
+- **Offline read-only**: as a PWA it can be added to the phone's home screen. Offline, it still shows the last synced inventory and thumbnails, marked "Offline · last synced at", with every write action disabled.
 
-## 改进方向
+### Security
 
-- **外出访问**：借助 Tailscale 让手机在外也能连回家中电脑，只需在 IP 白名单中加入 `100.64.0.0/10`。
-- **上云**：前端静态托管，图片拆成可缓存的独立文件；后端迁移到 Cloud Run，数据存入 Cloud Storage，用对象的 generation 号配合 `ifGenerationMatch` 保留同样的乐观锁语义，并加上登录鉴权。
+- **Two layers of authentication**: Cloudflare Access lets in only allow-listed email addresses (sign-in with an emailed one-time code), and the Worker verifies the JWT that Access issues itself, rather than relying on the layer in front.
+- **No side doors**: the `workers.dev` subdomain, version preview URLs and public R2 access are all turned off, and photos can only be read through the Worker after authentication.
+
+### Data migration and disaster recovery
+
+- **Migration**: a one-off script with a dry run, an explicit confirmation step and a read-back check. Everything in the old database came across: 14 inventory items, 1 receipt, 12 receipt lines and 70 photos, with amounts matching to the cent. Running the same script again changed nothing.
+- **Backup and restore**: a local backup command that resumes after an interruption. A restore requires a dry run of the differences plus a confirmation code, and writes a safety copy first; if the target changes after the dry run, the old confirmation code is rejected.
+
+## How it was delivered
+
+1. **Phase 0 was design only, no code.** In review I found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. So I capped the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity.
+2. **Phases 1 to 3** delivered the back end, the front end with the PWA, and then migration plus deployment docs, each with tests and a list of known issues.
+3. **Acceptance**: tested against a checklist on an iPhone over 4G and on a desktop browser, with local automated browser tests (Chromium, synthetic data) covering cases that are hard to reproduce on a real device.
+
+## Acceptance results
+
+Eight items passed on real devices:
+
+| Item | Measured result |
+|---|---|
+| Access from outside | With Wi-Fi off, on 4G only, the phone signed in and got the latest data from the server, not an old local snapshot |
+| First load | A cold start transferred 76.9 kB in total, photos included; on the second visit every image came from the cache |
+| Single edit | One tap on +1 sent exactly one `PATCH` with a 21-byte body |
+| Concurrent edits | The second saver got a 409 and kept their draft, and the first saver's change was not overwritten |
+| Access boundary | 22 kinds of anonymous request were all redirected to the sign-in page; a non-allow-listed address never received a code |
+| Bad-data isolation | An invalid record was flagged on its own while the rest of the inventory stayed readable and writable, and an incomplete export could not pass as a full backup |
+| Data migration | All counts and amounts matched, and every photo was read back and checked |
+| Disaster-recovery drill | The backup resumed after an interruption, the stale confirmation code was rejected, and the restored data matched row by row |
+
+Six items were not tested on real devices: opening offline on the iPhone after the session expires, read volume over 24 hours, HEIC and WebP encoding on iOS, clearing local data on an identity change or a 403, and very large exports. Most are hard to reproduce with a single user or would need test data written to the production database. Four of them are covered by the local automated browser tests.
+
+**Known issue**: a home-screen icon added before the manifest fix opened with no keyboard for any input field. Deleting the icon and adding it again fixed it, but the root cause has not been found.
