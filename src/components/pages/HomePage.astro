@@ -1,0 +1,187 @@
+---
+import { getCollection } from 'astro:content';
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import FormattedDate from '../FormattedDate.astro';
+import Header from '../Header.astro';
+import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import {
+	htmlLangFor,
+	LOCALE_META,
+	resolveLocalizedEntries,
+	type SitePageLocale,
+	sitePagePath,
+} from '../../i18n';
+
+interface Props {
+	lang: SitePageLocale;
+}
+
+const { lang } = Astro.props;
+const htmlLang = LOCALE_META[lang].htmlLang;
+const dateLocale = LOCALE_META[lang].dateLocale;
+
+const COPY: Record<
+	SitePageLocale,
+	{
+		description: string;
+		heading: string;
+		intro1: string;
+		intro2: string;
+		projectsHeading: string;
+		allProjects: string;
+		writingHeading: string;
+		allPosts: string;
+	}
+> = {
+	en: {
+		description: SITE_DESCRIPTION,
+		heading: "Hi, I'm Randolph.",
+		intro1:
+			"I'm an IT student in Singapore. I run small software projects where AI agents write most of the code: I define the problem, write the rules down, and check every result before it ships.",
+		intro2:
+			'This site collects those projects, with an honest account of which parts I did and which parts the AI did. Each page is in English or Chinese, whichever language the work was done in.',
+		projectsHeading: 'Selected projects',
+		allProjects: 'All projects',
+		writingHeading: 'Recent writing',
+		allPosts: 'All posts',
+	},
+	'zh-hans': {
+		description:
+			'Randolph，在新加坡就读的 IT 学生。这里记录由我定义问题、把关验收、AI agent 编写大部分代码的小型软件项目。',
+		heading: '你好，我是 Randolph。',
+		intro1:
+			'我是一名在新加坡读书的 IT 学生。我做一些由 AI agent 编写大部分代码的小型软件项目：我负责定义问题、把规则写清楚，并在每次交付前逐项检查结果。',
+		intro2:
+			'这个网站收录了这些项目，如实记录哪些部分由我完成、哪些部分由 AI 完成。每个页面使用英文或中文，取决于那项工作原本是用哪种语言做的。',
+		projectsHeading: '精选项目',
+		allProjects: '全部项目',
+		writingHeading: '近期文章',
+		allPosts: '全部文章',
+	},
+};
+
+const copy = COPY[lang];
+
+const allProjects = await getCollection('projects', (entry) => import.meta.env.DEV || !entry.data.draft);
+const projects = resolveLocalizedEntries(
+	allProjects,
+	'projects',
+	lang,
+	(a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+).slice(0, 3);
+
+const allPosts = await getCollection('blog');
+const posts = resolveLocalizedEntries(
+	allPosts,
+	'blog',
+	lang,
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+).slice(0, 3);
+
+const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
+	const resolved = htmlLangFor(entryLang, text);
+	return resolved !== htmlLang ? resolved : undefined;
+};
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+	<head>
+		<BaseHead title={SITE_TITLE} description={copy.description} lang={lang} htmlLang={htmlLang} />
+		<style>
+			.intro {
+				margin-bottom: 3em;
+			}
+			.intro p {
+				margin: 0 0 1em 0;
+			}
+			section {
+				margin-bottom: 3em;
+			}
+			.items {
+				margin: 0 0 1em 0;
+				padding: 0;
+				list-style: none;
+			}
+			.items li {
+				margin-bottom: 1.25em;
+			}
+			.items a.item-title {
+				font-weight: 700;
+				text-decoration: none;
+			}
+			.items a.item-title:hover {
+				text-decoration: underline;
+			}
+			.items p {
+				margin: 0.2em 0 0 0;
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+				line-height: 1.5;
+			}
+			.date {
+				display: inline-block;
+				min-width: 8em;
+				color: rgb(var(--gray));
+				font-size: 0.9em;
+			}
+			.more {
+				font-size: 0.9em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<div class="intro">
+				<h1>{copy.heading}</h1>
+				<p>{copy.intro1}</p>
+				<p>{copy.intro2}</p>
+			</div>
+
+			<section>
+				<h2>{copy.projectsHeading}</h2>
+				<ul class="items">
+					{
+						projects.map(({ entry: p, href, lang: entryLang }) => (
+							<li>
+								<a class="item-title" href={href} lang={itemLangAttr(entryLang, p.data.title)}>
+									{p.data.title}
+								</a>
+								<p lang={itemLangAttr(entryLang, p.data.description)}>{p.data.description}</p>
+							</li>
+						))
+					}
+				</ul>
+				<a class="more" href={sitePagePath(lang, 'projects')}>
+					{copy.allProjects} &rarr;
+				</a>
+			</section>
+
+			{
+				posts.length > 0 && (
+					<section>
+						<h2>{copy.writingHeading}</h2>
+						<ul class="items">
+							{posts.map(({ entry: post, href, lang: entryLang }) => (
+								<li>
+									<span class="date">
+										<FormattedDate date={post.data.pubDate} locale={dateLocale} />
+									</span>
+									<a class="item-title" href={href} lang={itemLangAttr(entryLang, post.data.title)}>
+										{post.data.title}
+									</a>
+								</li>
+							))}
+						</ul>
+						<a class="more" href={sitePagePath(lang, 'blog')}>
+							{copy.allPosts} &rarr;
+						</a>
+					</section>
+				)
+			}
+		</main>
+		<Footer />
+	</body>
+</html>

@@ -1,0 +1,142 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import { SITE_TITLE } from '../../consts';
+import {
+	htmlLangFor,
+	LOCALE_META,
+	resolveLocalizedEntries,
+	type SitePageLocale,
+} from '../../i18n';
+
+interface Props {
+	lang: SitePageLocale;
+}
+
+const { lang } = Astro.props;
+const htmlLang = LOCALE_META[lang].htmlLang;
+
+const COPY: Record<SitePageLocale, { title: string; description: string; heading: string; draft: string }> = {
+	en: {
+		title: `Projects | ${SITE_TITLE}`,
+		description: 'Things I have built.',
+		heading: 'Projects',
+		draft: 'DRAFT',
+	},
+	'zh-hans': {
+		title: `项目 | ${SITE_TITLE}`,
+		description: '我做过的项目。',
+		heading: '项目',
+		draft: '草稿',
+	},
+};
+
+const copy = COPY[lang];
+
+const allProjects = await getCollection('projects', (entry) => import.meta.env.DEV || !entry.data.draft);
+const projects = resolveLocalizedEntries(
+	allProjects,
+	'projects',
+	lang,
+	(a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+
+const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
+	const resolved = htmlLangFor(entryLang, text);
+	return resolved !== htmlLang ? resolved : undefined;
+};
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+	<head>
+		<BaseHead title={copy.title} description={copy.description} lang={lang} htmlLang={htmlLang} />
+		<style>
+			main {
+				width: 960px;
+			}
+			ul {
+				display: grid;
+				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+				gap: 1.5rem;
+				list-style: none;
+				margin: 0;
+				padding: 0;
+			}
+			li a {
+				display: block;
+				height: 100%;
+				padding: 1.25rem;
+				border-radius: 12px;
+				box-shadow: var(--box-shadow);
+				color: rgb(var(--gray-dark));
+				text-decoration: none;
+				transition: transform 0.2s ease;
+			}
+			li a:hover {
+				transform: translateY(-2px);
+			}
+			li img {
+				width: 100%;
+				height: auto;
+				margin-bottom: 0.75rem;
+				border-radius: 8px;
+			}
+			h2 {
+				margin: 0 0 0.25em 0;
+				font-size: 1.4em;
+				color: rgb(var(--black));
+			}
+			.desc {
+				margin: 0 0 0.75em 0;
+			}
+			.tags {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0.4em;
+			}
+			.tag {
+				padding: 0.1em 0.5em;
+				border-radius: 999px;
+				background: rgb(var(--gray-light));
+				font-size: 0.8em;
+			}
+			.draft {
+				color: #b45309;
+				font-size: 0.8em;
+				font-weight: bold;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			<h1>{copy.heading}</h1>
+			<ul>
+				{
+					projects.map(({ entry: p, href, lang: entryLang }) => (
+						<li>
+							<a href={href}>
+								{p.data.heroImage && <Image width={640} src={p.data.heroImage} alt="" />}
+								{p.data.draft && <span class="draft">{copy.draft}</span>}
+								<h2 lang={itemLangAttr(entryLang, p.data.title)}>{p.data.title}</h2>
+								<p class="desc" lang={itemLangAttr(entryLang, p.data.description)}>
+									{p.data.description}
+								</p>
+								<div class="tags">
+									{p.data.stack.map((s) => (
+										<span class="tag">{s}</span>
+									))}
+								</div>
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</main>
+		<Footer />
+	</body>
+</html>

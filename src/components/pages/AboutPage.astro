@@ -1,0 +1,176 @@
+---
+import BaseHead from '../BaseHead.astro';
+import Footer from '../Footer.astro';
+import Header from '../Header.astro';
+import { GITHUB_URL, SITE_TITLE } from '../../consts';
+import { LOCALE_META, type SitePageLocale, sitePagePath } from '../../i18n';
+
+interface Props {
+	lang: SitePageLocale;
+}
+
+const { lang } = Astro.props;
+const htmlLang = LOCALE_META[lang].htmlLang;
+const projectsHref = sitePagePath(lang, 'projects');
+const blogHref = sitePagePath(lang, 'blog');
+
+const META: Record<SitePageLocale, { title: string; description: string }> = {
+	en: {
+		title: `About | ${SITE_TITLE}`,
+		description:
+			'Randolph is a Bachelor of IT student in Singapore who builds and breaks real systems and turns messy processes into verifiable engineering workflows.',
+	},
+	'zh-hans': {
+		title: `关于 | ${SITE_TITLE}`,
+		description:
+			'Randolph 是在新加坡攻读信息技术学士（Bachelor of IT）的学生，偏好搭建和拆解真实系统，把混乱流程整理成可验证的工程工作流。',
+	},
+};
+
+const meta = META[lang];
+---
+
+<!doctype html>
+<html lang={htmlLang}>
+	<head>
+		<BaseHead title={meta.title} description={meta.description} lang={lang} htmlLang={htmlLang} />
+		<style>
+			h2 {
+				margin-top: 1.5em;
+			}
+			ul {
+				padding-left: 1.2em;
+			}
+			li {
+				margin-bottom: 0.4em;
+			}
+		</style>
+	</head>
+	<body>
+		<Header />
+		<main>
+			{
+				lang === 'zh-hans' ? (
+					<>
+						<h1>关于</h1>
+						<p>
+							我是 Randolph，目前在新加坡攻读信息技术学士（Bachelor of Information
+							Technology）。比起停留在理论上，我更喜欢搭建和拆解真实系统——弄清楚底层的运作方式、从第一性原理审视假设，并把混乱的流程整理成清晰、可验证的工程工作流。
+						</p>
+
+						<h2>近况</h2>
+						<ul>
+							<li>夯实操作系统、软件设计和数据结构基础。</li>
+							<li>设计以文件存状态、带确定性验证闭环的多模型 AI agent 工作流。</li>
+							<li>把零散的项目笔记整理成结构化的长篇技术文章。</li>
+						</ul>
+
+						<h2>站内内容</h2>
+						<p>本站内容分为两条主线：</p>
+						<ul>
+							<li>
+								<strong>
+									<a href={projectsHref}>项目</a>
+								</strong>
+								——工程复盘、调试记录与架构取舍。少写泛泛的教程，多写现实约束和验证步骤。
+							</li>
+							<li>
+								<strong>
+									<a href={blogHref}>博客</a>
+								</strong>
+								——关于历史、社会和读书的独立笔记。
+							</li>
+						</ul>
+						<p>
+							站点框架保持英文以让导航尽量轻量。首页、关于页和重点文章会陆续提供英文、简体中文与台湾繁体中文版本——面向各自读者重写，而非机器翻译。
+						</p>
+
+						<h2>屏幕之外</h2>
+						<p>离开编辑器之后，我会折腾 PC 硬件、打 FPS 游戏、读暗黑奇幻和互联网怪谈，还有喝黑咖啡。</p>
+
+						<h2>站点说明与联系</h2>
+						<p>
+							使用 <strong>Astro</strong> 构建，托管在 GitHub Pages，DNS 托管于 Cloudflare。
+						</p>
+						<p>
+							如果你在文章里发现了错误、想交流某个项目的做法，或者只是打个招呼，可以发邮件到{' '}
+							<a href="mailto:randolphthever1337@gmail.com">randolphthever1337@gmail.com</a>，也可以在{' '}
+							<a href={GITHUB_URL} target="_blank" rel="noopener">
+								GitHub
+							</a>{' '}
+							上看我的作品。
+						</p>
+					</>
+				) : (
+					<>
+						<h1>About</h1>
+						<p>
+							I'm Randolph, a Bachelor of Information Technology student based in Singapore. I prefer
+							building and breaking real systems over staying in theory—digging into how things work
+							under the hood, questioning assumptions from first principles, and turning messy processes
+							into clean, verifiable engineering workflows.
+						</p>
+
+						<h2>Now</h2>
+						<ul>
+							{/* Job-hunting slot: uncomment and fill in when applying.
+							<li><strong>Currently seeking Software Engineering / AI Engineering internships for [Term/Year].</strong></li>
+							*/}
+							<li>Deepening my fundamentals in operating systems, software design, and data structures.</li>
+							<li>
+								Designing file-backed, multi-model AI agent workflows with deterministic verification
+								loops.
+							</li>
+							<li>Turning rough project notes into structured, long-form technical write-ups.</li>
+						</ul>
+
+						<h2>What You'll Find Here</h2>
+						<p>Writing on this site splits into two tracks:</p>
+						<ul>
+							<li>
+								<strong>
+									<a href={projectsHref}>Projects</a>
+								</strong>{' '}
+								— Engineering post-mortems, debugging logs, and architectural trade-offs. Fewer generic
+								tutorials, more real constraints and verification steps.
+							</li>
+							<li>
+								<strong>
+									<a href={blogHref}>Blog</a>
+								</strong>{' '}
+								— Independent notes on history, society, and books.
+							</li>
+						</ul>
+						<p>
+							The site shell stays in English to keep navigation lightweight. Home, About, and flagship
+							pieces will be localized into English, Simplified Chinese, and Taiwan Traditional
+							Chinese—rewritten for each audience rather than machine-translated.
+						</p>
+
+						<h2>Offline</h2>
+						<p>
+							Away from the editor, I spend time tuning PC hardware, playing FPS games, reading dark
+							fantasy and internet lore, and drinking black coffee.
+						</p>
+
+						<h2>Colophon &amp; Contact</h2>
+						<p>
+							Built with <strong>Astro</strong>, hosted on GitHub Pages, with DNS on Cloudflare.
+						</p>
+						<p>
+							If you spot an error in a post, want to compare notes on a project, or just want to say
+							hi, reach me at{' '}
+							<a href="mailto:randolphthever1337@gmail.com">randolphthever1337@gmail.com</a> or find my
+							work on{' '}
+							<a href={GITHUB_URL} target="_blank" rel="noopener">
+								GitHub
+							</a>
+							.
+						</p>
+					</>
+				)
+			}
+		</main>
+		<Footer />
+	</body>
+</html>

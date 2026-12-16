@@ -11,6 +11,13 @@ export type Locale = (typeof LOCALES)[number];
 export const CHINESE_LOCALES = ['zh-hans', 'zh-hant'] as const;
 export type ChineseLocale = (typeof CHINESE_LOCALES)[number];
 
+/** Locales that have full site pages (Home, About, Projects list, Blog list). Add 'zh-hant' here when ready. */
+export const SITE_PAGE_LOCALES = ['en', 'zh-hans'] as const;
+export type SitePageLocale = (typeof SITE_PAGE_LOCALES)[number];
+export const SITE_PAGE_CHINESE_LOCALES = ['zh-hans'] as const;
+export type SitePageChineseLocale = (typeof SITE_PAGE_CHINESE_LOCALES)[number];
+export type SitePageKey = 'home' | 'about' | 'projects' | 'blog';
+
 export const LOCALE_META: Record<Locale, { label: string; htmlLang: string; dateLocale: string }> = {
 	en: { label: 'English', htmlLang: 'en', dateLocale: 'en-us' },
 	'zh-hans': { label: '简体中文', htmlLang: 'zh-Hans', dateLocale: 'zh-CN' },
@@ -65,4 +72,46 @@ export function localeFromHtmlLang(htmlLang: string): Locale {
 	if (htmlLang === 'zh-Hans') return 'zh-hans';
 	if (htmlLang === 'zh-Hant-TW') return 'zh-hant';
 	return 'en';
+}
+
+export function sitePagePath(lang: SitePageLocale, page: SitePageKey): string {
+	const prefix = lang === 'en' ? '' : `/${lang}`;
+	if (page === 'home') return prefix ? `${prefix}/` : '/';
+	return `${prefix}/${page}/`;
+}
+
+export function sitePageAlternates(page: SitePageKey): Alternates {
+	const urls: Alternates = {};
+	for (const lang of SITE_PAGE_LOCALES) {
+		urls[lang] = sitePagePath(lang, page);
+	}
+	return urls;
+}
+
+/**
+ * Resolve collection entries for a list page in `lang`:
+ * prefer the entry translated into `lang`; fall back to the default (`en`) entry and URL.
+ * Sort order is determined by the default entries so every language list matches the English order.
+ */
+export function resolveLocalizedEntries<T extends { id: string }>(
+	entries: T[],
+	section: Section,
+	lang: SitePageLocale,
+	sortDefault: (a: T, b: T) => number,
+): Array<{ entry: T; href: string; lang: Locale }> {
+	const groups = groupBySlug(entries);
+	const defaults = [...groups.entries()]
+		.filter(([, group]) => group.en)
+		.sort(([, a], [, b]) => sortDefault(a.en!, b.en!));
+
+	return defaults.map(([slug, group]) => {
+		const translated = lang !== 'en' ? group[lang] : undefined;
+		const entry = translated ?? group.en!;
+		const actualLang: Locale = translated ? lang : 'en';
+		return {
+			entry,
+			href: localePath(actualLang, section, slug),
+			lang: actualLang,
+		};
+	});
 }
