@@ -26,7 +26,7 @@
 
 ## i18n（简中内容完成后再做）
 
-- [ ] 默认 English（`/`），简中 `/zh-hans/`，繁中 `/zh-hant/`（OpenCC s2twp 自动转换）
+- [ ] 默认 English（`/`），简中 `/zh-hans/`
 - [ ] Header 右上角地球图标切换语言，停留在同一页面
 - [ ] 英文翻译：Gemini API 起草 → 人工审阅后提交
 
