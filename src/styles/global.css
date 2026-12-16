@@ -55,24 +55,24 @@ h3 {
 }
 :lang(zh-Hans) body,
 body:lang(zh-Hans) {
-	font-family: var(--font-zh-hans), var(--font-body);
+	font-family: var(--font-zh-hans), var(--font-body-zh, var(--font-body)), var(--font-body);
 	font-size: 18px;
 	line-height: 1.8;
 }
 :lang(zh-Hans) :is(h1, h2, h3, h4, h5, h6) {
-	font-family: var(--font-zh-hans), var(--font-heading);
+	font-family: var(--font-zh-hans), var(--font-heading-zh, var(--font-heading)), var(--font-heading);
 }
 :lang(zh-Hans) :is(h1, h2, h3) {
 	line-height: 1.4;
 }
 :lang(zh-Hant-TW) body,
 body:lang(zh-Hant-TW) {
-	font-family: var(--font-zh-hant), var(--font-body);
+	font-family: var(--font-zh-hant), var(--font-body-zh, var(--font-body)), var(--font-body);
 	font-size: 18px;
 	line-height: 1.8;
 }
 :lang(zh-Hant-TW) :is(h1, h2, h3, h4, h5, h6) {
-	font-family: var(--font-zh-hant), var(--font-heading);
+	font-family: var(--font-zh-hant), var(--font-heading-zh, var(--font-heading)), var(--font-heading);
 }
 :lang(zh-Hant-TW) :is(h1, h2, h3) {
 	line-height: 1.4;
