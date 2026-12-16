@@ -142,10 +142,22 @@ td {
 th {
 	border-bottom: 2px solid rgb(var(--gray));
 }
+.prose th:first-child,
+.prose td:first-child {
+	white-space: nowrap;
+}
 img {
 	max-width: 100%;
 	height: auto;
 	border-radius: 8px;
+}
+.prose img {
+	max-height: min(600px, 70vh);
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	display: block;
+	margin: 1.5em auto;
 }
 code {
 	padding: 2px 5px;
