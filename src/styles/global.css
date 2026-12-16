@@ -155,9 +155,9 @@ img {
 }
 .prose img {
 	max-height: min(600px, 70vh);
-	width: auto;
 	height: auto;
 	max-width: 100%;
+	object-fit: contain;
 	display: block;
 	margin: 1.5em auto;
 }
