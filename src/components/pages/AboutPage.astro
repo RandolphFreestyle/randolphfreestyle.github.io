@@ -2,8 +2,10 @@
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
+import LangSwitcher from '../LangSwitcher.astro';
+import LocaleRedirect from '../LocaleRedirect.astro';
 import { GITHUB_URL, SITE_TITLE } from '../../consts';
-import { LOCALE_META, type SitePageLocale, sitePagePath } from '../../i18n';
+import { LOCALE_META, sitePageAlternates, type SitePageLocale, sitePagePath } from '../../i18n';
 
 interface Props {
 	lang: SitePageLocale;
@@ -11,6 +13,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const htmlLang = LOCALE_META[lang].htmlLang;
+const alternates = sitePageAlternates('about');
 const projectsHref = sitePagePath(lang, 'projects');
 const blogHref = sitePagePath(lang, 'blog');
 
@@ -33,7 +36,14 @@ const meta = META[lang];
 <!doctype html>
 <html lang={htmlLang}>
 	<head>
-		<BaseHead title={meta.title} description={meta.description} lang={lang} htmlLang={htmlLang} />
+		{lang === 'en' && Object.keys(alternates).length > 1 && <LocaleRedirect alternates={alternates} />}
+		<BaseHead
+			title={meta.title}
+			description={meta.description}
+			lang={lang}
+			htmlLang={htmlLang}
+			alternates={alternates}
+		/>
 		<style>
 			h2 {
 				margin-top: 1.5em;
@@ -49,6 +59,7 @@ const meta = META[lang];
 	<body>
 		<Header />
 		<main>
+			<LangSwitcher current={lang} alternates={alternates} />
 			{
 				lang === 'zh-hans' ? (
 					<>

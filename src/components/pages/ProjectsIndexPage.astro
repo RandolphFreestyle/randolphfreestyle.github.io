@@ -4,11 +4,14 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
+import LangSwitcher from '../LangSwitcher.astro';
+import LocaleRedirect from '../LocaleRedirect.astro';
 import { SITE_TITLE } from '../../consts';
 import {
 	htmlLangFor,
 	LOCALE_META,
 	resolveLocalizedEntries,
+	sitePageAlternates,
 	type SitePageLocale,
 } from '../../i18n';
 
@@ -18,6 +21,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const htmlLang = LOCALE_META[lang].htmlLang;
+const alternates = sitePageAlternates('projects');
 
 const COPY: Record<SitePageLocale, { title: string; description: string; heading: string; draft: string }> = {
 	en: {
@@ -53,7 +57,14 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 <!doctype html>
 <html lang={htmlLang}>
 	<head>
-		<BaseHead title={copy.title} description={copy.description} lang={lang} htmlLang={htmlLang} />
+		{lang === 'en' && Object.keys(alternates).length > 1 && <LocaleRedirect alternates={alternates} />}
+		<BaseHead
+			title={copy.title}
+			description={copy.description}
+			lang={lang}
+			htmlLang={htmlLang}
+			alternates={alternates}
+		/>
 		<style>
 			main {
 				width: 960px;
@@ -114,6 +125,7 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 	<body>
 		<Header />
 		<main>
+			<LangSwitcher current={lang} alternates={alternates} />
 			<h1>{copy.heading}</h1>
 			<ul>
 				{
