@@ -66,6 +66,7 @@ const zhLatinFontCss =
 
 <Font cssVariable="--font-heading" />
 <Font cssVariable="--font-body" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
+{htmlLang === 'zh-Hans' && <link rel="preconnect" href="https://fonts.randolphfreestyle.com" crossorigin />}
 {htmlLang === 'zh-Hans' && <link rel="stylesheet" href="/fonts/kinghwa-oldsong.css" />}
 {htmlLang === 'zh-Hans' && <link rel="stylesheet" href="/fonts/noto-serif-sc.css" />}
 {htmlLang === 'zh-Hant-TW' && <link rel="stylesheet" href="/fonts/noto-serif-tc.css" />}
