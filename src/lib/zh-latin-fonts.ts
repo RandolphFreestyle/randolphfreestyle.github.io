@@ -20,23 +20,33 @@ interface ZhLatinAliasConfig {
 }
 
 /**
- * Optical scale factors for Latin fallback faces paired with Noto Serif SC/TC on Chinese pages.
+ * Optical scale factors for Latin fallback faces on Chinese pages.
+ * - zh-Hans pairs with KingHwa OldSong (heading 108%, body 114%).
+ * - zh-Hant-TW pairs with Noto Serif TC (heading 112%, body 120%).
  * Reuses the exact self-hosted woff2 URLs emitted by Astro's Fonts API (no duplicate files).
  */
-const ZH_LATIN_ALIASES: readonly ZhLatinAliasConfig[] = [
-	{
-		sourceVar: '--font-heading',
-		aliasFamily: 'EB Garamond ZH',
-		aliasVar: '--font-heading-zh',
-		sizeAdjust: '112%',
-	},
-	{
-		sourceVar: '--font-body',
-		aliasFamily: 'Crimson Pro ZH',
-		aliasVar: '--font-body-zh',
-		sizeAdjust: '120%',
-	},
-];
+const ZH_LATIN_SCALES: Record<'zh-Hans' | 'zh-Hant-TW', { heading: string; body: string }> = {
+	'zh-Hans': { heading: '108%', body: '114%' },
+	'zh-Hant-TW': { heading: '112%', body: '120%' },
+};
+
+function getAliasConfigs(htmlLang: 'zh-Hans' | 'zh-Hant-TW'): readonly ZhLatinAliasConfig[] {
+	const scales = ZH_LATIN_SCALES[htmlLang];
+	return [
+		{
+			sourceVar: '--font-heading',
+			aliasFamily: 'EB Garamond ZH',
+			aliasVar: '--font-heading-zh',
+			sizeAdjust: scales.heading,
+		},
+		{
+			sourceVar: '--font-body',
+			aliasFamily: 'Crimson Pro ZH',
+			aliasVar: '--font-body-zh',
+			sizeAdjust: scales.body,
+		},
+	];
+}
 
 function buildAliasRules(config: ZhLatinAliasConfig): string {
 	const faces = fontData[config.sourceVar] ?? [];
@@ -70,13 +80,16 @@ function buildAliasRules(config: ZhLatinAliasConfig): string {
 	return rules.join('');
 }
 
-let cachedCss: string | null = null;
+const cachedCss = new Map<string, string>();
 
-export function getZhLatinFontCss(): string {
-	if (cachedCss !== null) return cachedCss;
+export function getZhLatinFontCss(htmlLang: 'zh-Hans' | 'zh-Hant-TW' = 'zh-Hans'): string {
+	const existing = cachedCss.get(htmlLang);
+	if (existing !== undefined) return existing;
 
-	const faceRules = ZH_LATIN_ALIASES.map(buildAliasRules).join('');
-	const varDecls = ZH_LATIN_ALIASES.map((a) => `${a.aliasVar}:"${a.aliasFamily}"`).join(';');
-	cachedCss = `${faceRules}:root{${varDecls};}`;
-	return cachedCss;
+	const aliases = getAliasConfigs(htmlLang);
+	const faceRules = aliases.map(buildAliasRules).join('');
+	const varDecls = aliases.map((a) => `${a.aliasVar}:"${a.aliasFamily}"`).join(';');
+	const css = `${faceRules}:root{${varDecls};}`;
+	cachedCss.set(htmlLang, css);
+	return css;
 }

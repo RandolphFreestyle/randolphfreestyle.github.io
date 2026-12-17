@@ -47,7 +47,7 @@ const ogImageHeight = typeof image === 'string' ? 630 : image.height;
 const ogLocale =
 	htmlLang === 'zh-Hans' ? 'zh_CN' : htmlLang === 'zh-Hant-TW' ? 'zh_TW' : OG_LOCALE[lang];
 const zhLatinFontCss =
-	htmlLang === 'zh-Hans' || htmlLang === 'zh-Hant-TW' ? getZhLatinFontCss() : '';
+	htmlLang === 'zh-Hans' || htmlLang === 'zh-Hant-TW' ? getZhLatinFontCss(htmlLang) : '';
 ---
 
 <!-- Global Metadata -->
@@ -66,6 +66,7 @@ const zhLatinFontCss =
 
 <Font cssVariable="--font-heading" />
 <Font cssVariable="--font-body" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />
+{htmlLang === 'zh-Hans' && <link rel="stylesheet" href="/fonts/kinghwa-oldsong.css" />}
 {htmlLang === 'zh-Hans' && <link rel="stylesheet" href="/fonts/noto-serif-sc.css" />}
 {htmlLang === 'zh-Hant-TW' && <link rel="stylesheet" href="/fonts/noto-serif-tc.css" />}
 {zhLatinFontCss && <style set:html={zhLatinFontCss} />}
