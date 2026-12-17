@@ -50,7 +50,7 @@ This layout produces all 3 modes from a single run:
 - **Aggregation · Intersection:** Everything reported by both reviewers in Round 1.
 - **Meeting-room consensus:** Everything kept by both reviewers in Round 3.
 
-Because all 3 modes start from the exact same Round 1 lists, differences between them cannot come from prompt wording, sampling luck, or a different snapshot. Any difference between union, intersection, and meeting-room consensus comes solely from the discussion itself.
+Because all 3 modes start from the exact same Round 1 lists, Round 1 luck cannot explain the differences between them: union and intersection are computed from it, and the meeting room builds on it. What remains comes from Rounds 2 and 3: the discussion itself, plus whatever run-to-run variation the models show in those rounds, which a single run cannot separate.
 
 ## Results
 
