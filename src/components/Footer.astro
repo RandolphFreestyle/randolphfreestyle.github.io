@@ -1,6 +1,13 @@
 ---
 import { GITHUB_URL, SITE_TITLE } from '../consts';
+import { type Locale, rssPath } from '../i18n';
 
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const email = 'randolphthever1337@gmail.com';
 const today = new Date();
 ---
 
@@ -16,6 +23,8 @@ const today = new Date();
 				></path>
 			</svg>
 		</a>
+		<a href={rssPath(lang)}>{lang === 'zh-hans' ? 'RSS 订阅' : 'RSS'}</a>
+		<a href={`mailto:${email}`}>{email}</a>
 	</div>
 </footer>
 <style>
@@ -27,11 +36,15 @@ const today = new Date();
 	}
 	.social-links {
 		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
 		justify-content: center;
-		gap: 1em;
+		gap: 0.5em 1em;
 		margin-top: 1em;
 	}
 	.social-links a {
+		display: flex;
+		overflow-wrap: anywhere;
 		text-decoration: none;
 		color: rgb(var(--gray));
 	}
