@@ -2,6 +2,10 @@
 title: '王者荣耀个人对局数据分析'
 description: '在开源战绩看板上新增巅峰赛分析系统，按队友、敌方和对位英雄拆解对局，用统计检验区分真实差异和随机波动，并用事先定好规则的检验验证自己的直觉。'
 stack: ['TypeScript', 'Next.js', 'React', 'SQLite', 'Prisma', 'Recharts']
+status: 'active'
+models: ['Claude Code Opus 5.5', 'Claude Opus 5.5', 'GPT-6.3 Astra']
+aiScope: 'Claude Code 编写分析模块，Claude 做统计检验，GPT 按预注册文件运行检验脚本。'
+verification: '确认性检验在看数据前预注册；Claude 用导出数据独立重算了每一个数字。'
 pubDate: '2026-12-13'
 order: 2
 draft: false

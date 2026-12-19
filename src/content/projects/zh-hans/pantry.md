@@ -2,6 +2,10 @@
 title: '食藏 · 家庭食品库存系统'
 description: '从双击即可运行的局域网单文件应用，迁移到 Cloudflare 上的云端 PWA：手机在超市用 4G 也能查家里库存，未登录拿不到任何数据。'
 stack: ['Cloudflare Workers', 'D1', 'R2', 'Cloudflare Access', 'PWA', 'JavaScript', 'PowerShell']
+status: 'active'
+models: ['Gemini 4 Neon High', 'GPT-6.3 Astra', 'Claude Opus 5.5']
+aiScope: 'Gemini 审查旧代码，GPT 实现云端版本，Claude 参与写方案和审设计。'
+verification: '在 iPhone 和桌面浏览器上逐项验收，并记录实测数据。'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-16'
 order: 3

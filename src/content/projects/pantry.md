@@ -2,6 +2,10 @@
 title: 'Shicang: A Home Pantry Inventory System'
 description: 'Moved from a double-click, LAN-only single-file app to a cloud PWA on Cloudflare: I can check what is at home from the supermarket over 4G, and nobody who is not signed in gets any data.'
 stack: ['Cloudflare Workers', 'D1', 'R2', 'Cloudflare Access', 'PWA', 'JavaScript', 'PowerShell']
+status: 'active'
+models: ['Gemini 4 Neon High', 'GPT-6.3 Astra', 'Claude Opus 5.5']
+aiScope: 'Gemini reviewed the old code; GPT implemented the cloud version; Claude helped write the plan and reviewed the design.'
+verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser, with measurements recorded.'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-16'
 order: 3

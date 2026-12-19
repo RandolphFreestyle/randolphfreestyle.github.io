@@ -5,6 +5,10 @@ pubDate: 2026-12-13
 updatedDate: 2026-12-15
 role: "Project Lead · AI-Assisted Workflow Designer"
 stack: ["project management", "AI agents", "data integrity", "QA"]
+status: "archived"   
+models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini-4.1 Neon"]   
+aiScope: "Claude planned the tasks and reviewed every change; GPT carried them out; Gemini only drafted copy, with no backend access."
+verification: "Every backend change checked against a before/after diff, with JSON backups."
 order: 0
 ---
 

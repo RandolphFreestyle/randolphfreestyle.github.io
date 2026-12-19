@@ -5,6 +5,10 @@ pubDate: 2026-12-13
 updatedDate: 2026-12-15
 role: "项目负责人 · AI 辅助工作流设计"
 stack: ["项目管理", "AI agents", "数据完整性", "QA"]
+status: "archived"
+models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini-4.1 Neon"]
+aiScope: "Claude 拆分任务并审查每次改动，GPT 负责执行，Gemini 只起草文案，不接触后台。"
+verification: "每次后台改动都对照改动前后的 diff，并保留 JSON 备份。"
 order: 0
 ---
 
