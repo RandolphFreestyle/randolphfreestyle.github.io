@@ -1,6 +1,6 @@
 import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
-import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_RSS_TITLE } from '../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_RSS_DESCRIPTION, ZH_HANS_RSS_TITLE } from '../consts';
 import {
 	groupBySlug,
 	htmlLangFor,
@@ -30,7 +30,7 @@ export async function blogRss(site: URL, lang: SitePageLocale) {
 	const feedURL = new URL(rssPath(lang), site);
 	return rss({
 		title: isZh ? ZH_HANS_RSS_TITLE : SITE_TITLE,
-		description: isZh ? 'Randolph Freestyle 的简体中文博客文章。' : SITE_DESCRIPTION,
+		description: isZh ? ZH_HANS_RSS_DESCRIPTION : SITE_DESCRIPTION,
 		site: new URL(sitePagePath(lang, 'home'), site),
 		xmlns: { atom: 'http://www.w3.org/2005/Atom' },
 		customData: `<language>${isZh ? 'zh-cn' : 'en'}</language>
