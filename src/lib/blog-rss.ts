@@ -1,10 +1,31 @@
 import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_RSS_TITLE } from '../consts';
-import { localePath, rssPath, type SitePageLocale, sitePagePath, splitId } from '../i18n';
+import {
+	groupBySlug,
+	htmlLangFor,
+	LOCALE_META,
+	localePath,
+	rssPath,
+	type SitePageLocale,
+	sitePagePath,
+	splitId,
+} from '../i18n';
 
 export async function blogRss(site: URL, lang: SitePageLocale) {
-	const posts = await getCollection('blog', ({ id }) => splitId(id).lang === lang);
+	const groups = groupBySlug(await getCollection('blog'));
+	const items = [];
+	for (const group of groups.values()) {
+		const post = group[lang] ?? group.en;
+		if (!post) continue;
+
+		// A Chinese-only post lives at the default URL, even in the Chinese feed.
+		const { lang: version, slug } = splitId(post.id);
+		if (htmlLangFor(version, post.data.title) !== LOCALE_META[lang].htmlLang) continue;
+		items.push({ ...post.data, link: localePath(version, 'blog', slug) });
+	}
+	items.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+
 	const isZh = lang === 'zh-hans';
 	const feedURL = new URL(rssPath(lang), site);
 	return rss({
@@ -14,9 +35,6 @@ export async function blogRss(site: URL, lang: SitePageLocale) {
 		xmlns: { atom: 'http://www.w3.org/2005/Atom' },
 		customData: `<language>${isZh ? 'zh-cn' : 'en'}</language>
 			<atom:link href="${feedURL}" rel="self" type="application/rss+xml" />`,
-		items: posts.map((post) => ({
-			...post.data,
-			link: localePath(lang, 'blog', splitId(post.id).slug),
-		})),
+		items,
 	});
 }

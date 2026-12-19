@@ -7,11 +7,12 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import LangSwitcher from '../components/LangSwitcher.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
+import NoteLabel from '../components/NoteLabel.astro';
 import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang } from '../i18n';
 
 type Props = CollectionEntry<'blog'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
-const { id, title, description, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {} } = Astro.props;
+const { id, title, description, kind, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {} } = Astro.props;
 const htmlLang = htmlLangFor(lang, title);
 const effectiveLang = localeFromHtmlLang(htmlLang);
 const dateLocale = LOCALE_META[effectiveLang].dateLocale;
@@ -82,6 +83,7 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 				<div class="prose">
 					<div class="title">
 						<div class="date">
+							{kind === 'note' && <NoteLabel lang={effectiveLang} />}
 							<FormattedDate date={pubDate} locale={dateLocale} />
 							{updatedDate && (
 								<div class="last-updated-on">

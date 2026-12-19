@@ -7,6 +7,7 @@ import FormattedDate from '../FormattedDate.astro';
 import Header from '../Header.astro';
 import LangSwitcher from '../LangSwitcher.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
+import NoteLabel from '../NoteLabel.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import {
 	htmlLangFor,
@@ -83,22 +84,22 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 				text-decoration: none;
 				transition: 0.2s ease;
 			}
-			ul li:first-child {
+			ul li:nth-child(1 of .post) {
 				width: 100%;
 				margin-bottom: 1rem;
 				text-align: center;
 			}
-			ul li:first-child img {
+			ul li:nth-child(1 of .post) img {
 				width: 100%;
 			}
-			ul li:first-child .title {
+			ul li:nth-child(1 of .post) .title {
 				font-size: 2.369rem;
 			}
 			ul li img {
 				margin-bottom: 0.5rem;
 				border-radius: 12px;
 			}
-			ul li a {
+			ul li.post a {
 				display: block;
 			}
 			.title {
@@ -116,7 +117,40 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			ul a:hover img {
 				box-shadow: var(--box-shadow);
 			}
+			ul li.note {
+				width: 100%;
+				min-width: 0;
+				text-align: left;
+			}
+			.note a {
+				display: grid;
+				grid-template-columns: 8em minmax(0, 1fr);
+				column-gap: 1em;
+				align-items: baseline;
+			}
+			.note .title {
+				text-wrap: balance;
+			}
+			.note .date,
+			.note .summary {
+				font-size: 0.9em;
+				color: rgb(var(--gray));
+			}
+			.note .summary {
+				grid-column: 2;
+				margin: 0;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
 			@media (max-width: 720px) {
+				.note a {
+					grid-template-columns: minmax(0, 1fr);
+					padding-block: 0.5em;
+				}
+				.note .summary {
+					grid-column: 1;
+				}
 				ul {
 					gap: 0.5em;
 				}
@@ -124,10 +158,10 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 					width: 100%;
 					text-align: center;
 				}
-				ul li:first-child {
+				ul li:nth-child(1 of .post) {
 					margin-bottom: 0;
 				}
-				ul li:first-child .title {
+				ul li:nth-child(1 of .post) .title {
 					font-size: 1.563em;
 				}
 			}
@@ -141,19 +175,36 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 				<ul>
 					{
 						posts.map(({ entry: post, href, lang: entryLang }) => (
-							<li>
-								<a href={href}>
-									{post.data.heroImage && (
-										<Image width={720} height={360} src={post.data.heroImage} alt="" />
-									)}
-									<h4 class="title" lang={itemLangAttr(entryLang, post.data.title)}>
-										{post.data.title}
-									</h4>
-									<p class="date">
-										<FormattedDate date={post.data.pubDate} locale={dateLocale} />
-									</p>
-								</a>
-							</li>
+							post.data.kind === 'note' ? (
+								<li class="note">
+									<a href={href}>
+										<span class="date">
+											<FormattedDate date={post.data.pubDate} locale={dateLocale} />
+										</span>
+										<h4 class="title">
+											<NoteLabel lang={lang} />
+											<span lang={itemLangAttr(entryLang, post.data.title)}>{post.data.title}</span>
+										</h4>
+										<p class="summary" lang={itemLangAttr(entryLang, post.data.description)}>
+											{post.data.description}
+										</p>
+									</a>
+								</li>
+							) : (
+								<li class="post">
+									<a href={href}>
+										{post.data.heroImage && (
+											<Image width={720} height={360} src={post.data.heroImage} alt="" />
+										)}
+										<h4 class="title" lang={itemLangAttr(entryLang, post.data.title)}>
+											{post.data.title}
+										</h4>
+										<p class="date">
+											<FormattedDate date={post.data.pubDate} locale={dateLocale} />
+										</p>
+									</a>
+								</li>
+							)
 						))
 					}
 				</ul>

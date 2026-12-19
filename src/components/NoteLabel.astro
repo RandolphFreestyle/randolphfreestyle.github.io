@@ -1,0 +1,27 @@
+---
+import { type Locale, LOCALE_META } from '../i18n';
+
+interface Props {
+	lang: Locale;
+}
+
+const { lang } = Astro.props;
+const label = { en: 'Note', 'zh-hans': '笔记', 'zh-hant': '筆記' }[lang];
+---
+
+<span class="note-label" lang={LOCALE_META[lang].htmlLang}>{label}</span>
+
+<style>
+	.note-label {
+		display: inline-block;
+		margin-inline-end: 0.6em;
+		padding: 0.1em 0.55em;
+		border-radius: 0.3em;
+		background: rgb(var(--gray-light));
+		color: rgb(var(--gray-dark));
+		font-size: 0.8em;
+		font-weight: normal;
+		line-height: 1.4;
+		vertical-align: 0.08em;
+	}
+</style>
