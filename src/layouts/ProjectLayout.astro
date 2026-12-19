@@ -16,6 +16,10 @@ const {
 	title,
 	description,
 	stack,
+	status,
+	models,
+	aiScope,
+	verification,
 	role,
 	period,
 	repo,
@@ -32,10 +36,30 @@ const htmlLang = htmlLangFor(lang, title);
 const effectiveLang = localeFromHtmlLang(htmlLang);
 const dateLocale = LOCALE_META[effectiveLang].dateLocale;
 const labels = {
-	en: { source: 'Source code', demo: 'Live demo', updated: 'Updated' },
-	'zh-hans': { source: '源代码', demo: '在线演示', updated: '更新于' },
-	'zh-hant': { source: '原始碼', demo: '線上展示', updated: '更新於' },
+	en: {
+		source: 'Source code', demo: 'Live demo', updated: 'Updated',
+		status: 'Status', role: 'My role', verification: 'Verification',
+		states: { active: 'Active', paused: 'Paused', archived: 'Archived' },
+	},
+	'zh-hans': {
+		source: '源代码', demo: '在线演示', updated: '更新于',
+		status: '状态', role: '我负责', verification: '核验方式',
+		states: { active: '进行中', paused: '暂停', archived: '已归档' },
+	},
+	'zh-hant': {
+		source: '原始碼', demo: '線上展示', updated: '更新於',
+		status: '狀態', role: '我負責', verification: '驗證方式',
+		states: { active: '進行中', paused: '暫停', archived: '已封存' },
+	},
 }[effectiveLang];
+
+const modelList = models?.map((model) => model.trim()).filter(Boolean).join(', ');
+const details = [
+	[labels.status, [status && labels.states[status], period?.trim()].filter(Boolean).join(' · ')],
+	[labels.role, role?.trim()],
+	['AI', [modelList, aiScope?.trim()].filter(Boolean).join(' — ')],
+	[labels.verification, verification?.trim()],
+].filter(([, value]) => value);
 ---
 
 <html lang={htmlLang}>
@@ -90,9 +114,29 @@ const labels = {
 				gap: 0.5em;
 				margin-bottom: 1em;
 			}
-			.role {
-				margin: 0 0 1em 0;
+			.project-details {
+				display: grid;
+				grid-template-columns: max-content minmax(0, 1fr);
+				gap: 0.5em 1.5em;
+				margin: 0 0 2em;
+				font-size: 0.9em;
+				color: rgb(var(--gray));
+			}
+			.project-details dt {
 				font-weight: bold;
+			}
+			.project-details dd {
+				margin: 0;
+				overflow-wrap: anywhere;
+			}
+			@media (max-width: 540px) {
+				.project-details {
+					grid-template-columns: minmax(0, 1fr);
+					gap: 0;
+				}
+				.project-details dt:not(:first-child) {
+					margin-top: 0.75em;
+				}
 			}
 			.tag {
 				padding: 0.15em 0.6em;
@@ -129,13 +173,6 @@ const labels = {
 						<h1>{title}</h1>
 						<LangSwitcher current={lang} alternates={alternates} />
 						<p class="lede">{description}</p>
-						{(role || period) && (
-							<p class="role">
-								{role}
-								{role && period && ' · '}
-								{period}
-							</p>
-						)}
 						{stack.length > 0 && (
 							<div class="meta">
 								{stack.map((s) => <span class="tag">{s}</span>)}
@@ -155,6 +192,16 @@ const labels = {
 						</p>
 						<hr />
 					</div>
+					{details.length > 0 && (
+						<dl class="project-details">
+							{details.map(([label, value]) => (
+								<>
+									<dt>{label}</dt>
+									<dd>{value}</dd>
+								</>
+							))}
+						</dl>
+					)}
 					<slot />
 				</div>
 			</article>

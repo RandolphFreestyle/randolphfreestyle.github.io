@@ -27,7 +27,11 @@ const projects = defineCollection({
 			description: z.string(),
 			// Tech stack shown as tags, e.g. ['PowerShell', 'JavaScript']
 			stack: z.array(z.string()).default([]),
-			// Optional: your role and the time period, shown under the title
+			// Optional project details
+			status: z.enum(['active', 'paused', 'archived']).optional(),
+			models: z.array(z.string()).optional(),
+			aiScope: z.string().optional(),
+			verification: z.string().optional(),
 			role: z.string().optional(),
 			period: z.string().optional(),
 			// Optional links; leave out if the repo is private
