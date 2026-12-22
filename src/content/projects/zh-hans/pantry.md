@@ -7,7 +7,7 @@ models: ['GPT-6.3 Astra (Codex)', 'Claude Opus 5.5', 'Claude Code (Opus 5.5)', '
 aiScope: 'GPT（Codex）写了方案和几乎全部代码、测试；Claude 写任务书并评审 Phase 0 到 2；Claude Code 评审 Phase 3、迁移真实数据并部署；Gemini 审查旧代码。'
 verification: '在 iPhone 和桌面浏览器上逐项验收，并做过一次备份恢复演练。'
 pubDate: '2026-12-13'
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 order: 3
 draft: false
 ---

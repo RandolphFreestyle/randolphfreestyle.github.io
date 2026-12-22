@@ -7,7 +7,7 @@ models: ['GPT-6.3 Astra (Codex)', 'Claude Opus 5.5', 'Claude Code (Opus 5.5)', '
 aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Claude wrote the brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3, migrated the real data and deployed; Gemini reviewed the old code.'
 verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser, plus a backup-and-restore drill.'
 pubDate: '2026-12-13'
-updatedDate: '2026-12-22'
+updatedDate: '2026-12-23'
 order: 3
 draft: false
 ---
