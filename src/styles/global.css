@@ -179,3 +179,52 @@ hr {
 	/* added line to stop words getting smushed together (as they go onto separate lines and some screen readers do not understand line feeds as a space */
 	white-space: nowrap;
 }
+
+.entry-header { margin-bottom: 36px; }
+.entry-header img { margin-top: 20px; }
+.prose {
+	position: relative;
+	display: grid;
+	/* Prevent scrollable tables from leaving extra space in the spanned rows. */
+	grid-auto-rows: max-content;
+	grid-template-columns: var(--columns);
+	column-gap: var(--gutter);
+}
+.prose > * {
+	grid-column: 2;
+	min-width: 0;
+	margin: 0 0 20px;
+}
+.prose > :last-child, .prose :is(li, blockquote) > :last-child { margin-bottom: 0; }
+.prose :is(ul, ol) { padding-left: 1.25em; }
+.prose li + li { margin-top: 8px; }
+.prose > h3 {
+	margin-top: 12px;
+	line-height: 32px;
+}
+.prose > h2 {
+	grid-column: 1;
+	/* Let a wrapping title share the height of several short paragraphs. */
+	grid-row: span 3;
+	position: static;
+	margin: 0;
+	padding-top: 28px;
+	text-wrap: wrap;
+}
+.prose > h2::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	margin-top: -28px;
+	border-top: 1px solid var(--rule);
+}
+.prose > h2 + * {
+	margin-top: 0;
+	padding-top: 28px;
+}
+.prose > :has(+ h2) { margin-bottom: 48px; }
+@media (max-width: 720px) {
+	.prose { display: block; }
+	.prose > h2 + * { padding-top: 12px; }
+}
