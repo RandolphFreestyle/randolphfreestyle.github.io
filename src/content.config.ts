@@ -26,7 +26,7 @@ const projects = defineCollection({
 		z.object({
 			title: z.string(),
 			description: z.string(),
-			// Tech stack shown as tags, e.g. ['PowerShell', 'JavaScript']
+			// Tech stack, e.g. ['PowerShell', 'JavaScript']
 			stack: z.array(z.string()).default([]),
 			// Optional project details
 			status: z.enum(['active', 'paused', 'archived']).optional(),
@@ -40,6 +40,8 @@ const projects = defineCollection({
 			demo: z.string().url().optional(),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
+			coverImage: image().optional(),
+			coverAlt: z.string().optional(),
 			heroImage: z.optional(image()),
 			ogImage: z.optional(image()),
 			// Lower number = shown first on /projects

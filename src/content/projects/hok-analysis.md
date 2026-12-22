@@ -7,7 +7,7 @@ models: ['Claude Code (Opus 5.5)', 'Claude Opus 5.5', 'GPT-6.3 Astra']
 aiScope: 'Claude Code built the module; Claude ran the statistical tests; GPT ran the pre-registered test script.'
 verification: 'Confirmatory test pre-registered before looking at the data; Claude independently recomputed every number from the exported data.'
 pubDate: '2026-12-13'
-order: 2
+order: 1
 draft: false
 ---
 

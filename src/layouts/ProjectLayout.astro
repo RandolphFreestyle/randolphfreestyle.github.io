@@ -6,7 +6,7 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
-import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang } from '../i18n';
+import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang, PROJECT_LABELS } from '../i18n';
 
 type Props = CollectionEntry<'projects'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
@@ -34,23 +34,7 @@ const {
 const htmlLang = htmlLangFor(lang, title);
 const effectiveLang = localeFromHtmlLang(htmlLang);
 const dateLocale = LOCALE_META[effectiveLang].dateLocale;
-const labels = {
-	en: {
-		source: 'Source code', demo: 'Live demo', updated: 'Updated',
-		status: 'Status', role: 'My role', verification: 'Verification',
-		states: { active: 'Active', paused: 'Paused', archived: 'Archived' },
-	},
-	'zh-hans': {
-		source: '源代码', demo: '在线演示', updated: '更新于',
-		status: '状态', role: '我负责', verification: '核验方式',
-		states: { active: '进行中', paused: '暂停', archived: '已归档' },
-	},
-	'zh-hant': {
-		source: '原始碼', demo: '線上展示', updated: '更新於',
-		status: '狀態', role: '我負責', verification: '驗證方式',
-		states: { active: '進行中', paused: '暫停', archived: '已封存' },
-	},
-}[effectiveLang];
+const labels = PROJECT_LABELS[effectiveLang];
 
 const modelList = models?.map((model) => model.trim()).filter(Boolean).join(', ');
 const details = [

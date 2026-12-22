@@ -7,7 +7,7 @@ models: ['Claude Code (Opus 5.5)', 'Claude Opus 5.5', 'GPT-6.3 Astra']
 aiScope: 'Claude Code 编写分析模块，Claude 做统计检验，GPT 按预注册文件运行检验脚本。'
 verification: '确认性检验在看数据前预注册；Claude 用导出数据独立重算了每一个数字。'
 pubDate: '2026-12-13'
-order: 2
+order: 1
 draft: false
 ---
 

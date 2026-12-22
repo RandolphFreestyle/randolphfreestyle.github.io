@@ -1,0 +1,30 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { htmlLangFor, LOCALE_META, type Locale, type SitePageLocale } from '../i18n';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	entry: CollectionEntry<'blog'>;
+	href: string;
+	lang: Locale;
+	pageLang: SitePageLocale;
+	onHome?: boolean;
+}
+
+const { entry, href, lang, pageLang, onHome } = Astro.props;
+const { title, pubDate } = entry.data;
+const Heading = onHome ? 'h3' : 'h2';
+---
+
+<li class="archive-row">
+	<div class="meta"><FormattedDate date={pubDate} locale={LOCALE_META[pageLang].dateLocale} /></div>
+	<Heading class="post-title"><a href={href} lang={htmlLangFor(lang, title)}>{title}</a></Heading>
+</li>
+
+<style>
+	li { padding-block: 18px; }
+	.post-title {
+		font: inherit;
+		font-weight: 700;
+	}
+</style>

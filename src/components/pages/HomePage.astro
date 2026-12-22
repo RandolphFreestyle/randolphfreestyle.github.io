@@ -2,12 +2,12 @@
 import { getCollection } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
-import FormattedDate from '../FormattedDate.astro';
+import PostRow from '../PostRow.astro';
+import ProjectRow from '../ProjectRow.astro';
 import Header from '../Header.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import {
-	htmlLangFor,
 	LOCALE_META,
 	resolveLocalizedEntries,
 	sitePageAlternates,
@@ -21,7 +21,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const htmlLang = LOCALE_META[lang].htmlLang;
-const dateLocale = LOCALE_META[lang].dateLocale;
 const alternates = sitePageAlternates('home');
 
 const COPY: Record<
@@ -83,11 +82,6 @@ const posts = resolveLocalizedEntries(
 )
 	.filter(({ entry }) => entry.data.kind === 'post')
 	.slice(0, 3);
-
-const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
-	const resolved = htmlLangFor(entryLang, text);
-	return resolved !== htmlLang ? resolved : undefined;
-};
 ---
 
 <!doctype html>
@@ -102,97 +96,52 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			alternates={alternates}
 		/>
 		<style>
-			.intro {
-				margin-bottom: 3em;
+			h1 { margin-bottom: 20px; }
+			@media (min-width: 721px) {
+				h1 { font-size: 40px; }
 			}
-			.intro p {
-				margin: 0 0 1em 0;
+			section { margin-top: 48px; }
+			h2 {
+				font-size: 26px;
+				padding-bottom: 12px;
 			}
-			section {
-				margin-bottom: 3em;
-			}
-			.items {
-				margin: 0 0 1em 0;
-				padding: 0;
-				list-style: none;
-			}
-			.items li {
-				margin-bottom: 1.25em;
-			}
-			.items a.item-title {
-				font-weight: 700;
-				text-decoration: none;
-			}
-			.items a.item-title:hover {
-				text-decoration: underline;
-			}
-			.items p {
-				margin: 0.2em 0 0 0;
-				color: var(--muted);
-				font-size: 0.9em;
-				line-height: 1.5;
-			}
-			.date {
-				display: inline-block;
-				min-width: 8em;
-				color: var(--muted);
-				font-size: 0.9em;
-			}
+			.intro p:last-child { margin-bottom: 0; }
 			.more {
-				font-size: 0.9em;
+				justify-self: start;
+				margin-top: 12px;
 			}
 		</style>
 	</head>
 	<body>
 		<Header current={lang} alternates={alternates} />
 		<main>
-			<div class="intro">
-				<h1>{copy.heading}</h1>
-				<p>{copy.intro1}</p>
-				<p>{copy.intro2}</p>
+			<div class="archive-row">
+				<div class="intro right-column">
+					<h1>{copy.heading}</h1>
+					<p>{copy.intro1}</p>
+					<p>{copy.intro2}</p>
+				</div>
 			</div>
-
 			<section>
 				<h2>{copy.projectsHeading}</h2>
-				<ul class="items">
-					{
-						projects.map(({ entry: p, href, lang: entryLang }) => (
-							<li>
-								<a class="item-title" href={href} lang={itemLangAttr(entryLang, p.data.title)}>
-									{p.data.title}
-								</a>
-								<p lang={itemLangAttr(entryLang, p.data.description)}>{p.data.description}</p>
-							</li>
-						))
-					}
+				<ul class="archive-list">
+					{projects.map((item) => <ProjectRow {...item} pageLang={lang} onHome />)}
 				</ul>
-				<a class="more" href={sitePagePath(lang, 'projects')}>
-					{copy.allProjects} &rarr;
-				</a>
+				<div class="archive-row">
+					<a class="more right-column" href={sitePagePath(lang, 'projects')}>{copy.allProjects}</a>
+				</div>
 			</section>
-
-			{
-				posts.length > 0 && (
-					<section>
-						<h2>{copy.writingHeading}</h2>
-						<ul class="items">
-							{posts.map(({ entry: post, href, lang: entryLang }) => (
-								<li>
-									<span class="date">
-										<FormattedDate date={post.data.pubDate} locale={dateLocale} />
-									</span>
-									<a class="item-title" href={href} lang={itemLangAttr(entryLang, post.data.title)}>
-										{post.data.title}
-									</a>
-								</li>
-							))}
-						</ul>
-						<a class="more" href={sitePagePath(lang, 'blog')}>
-							{copy.allPosts} &rarr;
-						</a>
-					</section>
-				)
-			}
+			{posts.length > 0 && (
+				<section>
+					<h2>{copy.writingHeading}</h2>
+					<ul class="archive-list">
+						{posts.map((item) => <PostRow {...item} pageLang={lang} onHome />)}
+					</ul>
+					<div class="archive-row">
+						<a class="more right-column" href={sitePagePath(lang, 'blog')}>{copy.allPosts}</a>
+					</div>
+				</section>
+			)}
 		</main>
 		<Footer lang={lang} />
 	</body>

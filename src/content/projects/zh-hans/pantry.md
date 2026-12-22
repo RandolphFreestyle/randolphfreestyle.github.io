@@ -8,7 +8,9 @@ aiScope: 'GPT（Codex）写了方案和几乎全部代码、测试；Claude 写�
 verification: '在 iPhone 和桌面浏览器上逐项验收，并做过一次备份恢复演练。'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-23'
-order: 3
+coverImage: ../../../assets/pantry-shelf.jpg
+coverAlt: '食藏的货架界面（示例数据）：两层木质货架上摆着 14 种食品，每件标着购买日期、有效期、价格和数量'
+order: 0
 draft: false
 ---
 

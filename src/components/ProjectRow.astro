@@ -1,0 +1,49 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+import { htmlLangFor, LOCALE_META, PROJECT_LABELS, type Locale, type SitePageLocale } from '../i18n';
+import FormattedDate from './FormattedDate.astro';
+
+interface Props {
+	entry: CollectionEntry<'projects'>;
+	href: string;
+	lang: Locale;
+	pageLang: SitePageLocale;
+	onHome?: boolean;
+	draftLabel?: string;
+}
+
+const { entry, href, lang, pageLang, onHome, draftLabel } = Astro.props;
+const { title, description, pubDate, status, coverImage, coverAlt, verification, stack, draft } = entry.data;
+const labels = PROJECT_LABELS[pageLang];
+const Heading = onHome ? 'h3' : 'h2';
+---
+
+<li class="archive-row">
+	<div class="meta">
+		<FormattedDate date={pubDate} locale={LOCALE_META[pageLang].dateLocale} />
+		{status && <div class:list={{ active: status === 'active' }}>{labels.states[status]}</div>}
+		{draft && draftLabel && <strong>{draftLabel}</strong>}
+	</div>
+	<div>
+		<Heading class="project-title"><a href={href} lang={htmlLangFor(lang, title)}>{title}</a></Heading>
+		<p lang={htmlLangFor(lang, description)}>{description}</p>
+		{coverImage && <Image src={coverImage} width={680} densities={[1, 2]} alt={coverAlt ?? ''} />}
+		{verification && (
+			<p class="meta"><strong>{labels.verification}</strong> <span lang={htmlLangFor(lang, verification)}>{verification}</span></p>
+		)}
+		{!onHome && stack.length > 0 && <p class="meta">{stack.join(', ')}</p>}
+	</div>
+</li>
+
+<style>
+	li { padding-block: 28px; }
+	.project-title { font-size: 24px; line-height: 1.4; }
+	p { margin: 10px 0 0; }
+	img { margin: 18px 0; }
+	strong { color: var(--ink); }
+	.active {
+		color: var(--green);
+		font-weight: 600;
+	}
+</style>

@@ -8,7 +8,9 @@ aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Claude
 verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser, plus a backup-and-restore drill.'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-23'
-order: 3
+coverImage: ../../assets/pantry-shelf.jpg
+coverAlt: 'The Shicang shelf view with sample data: 14 food items on two wooden shelves, each with its purchase date, expiry date, price and quantity'
+order: 0
 draft: false
 ---
 

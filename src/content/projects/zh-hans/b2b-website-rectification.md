@@ -9,7 +9,7 @@ status: "archived"
 models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini 4 Neon"]
 aiScope: "Claude 拆分任务并审查每次改动，GPT 负责执行，Gemini 只起草文案，不接触后台。"
 verification: "每次后台改动都对照改动前后的 diff，并保留 JSON 备份。"
-order: 0
+order: 2
 ---
 
 ## 背景

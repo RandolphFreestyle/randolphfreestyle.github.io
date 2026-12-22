@@ -119,3 +119,21 @@ export function resolveLocalizedEntries<T extends { id: string }>(
 		};
 	});
 }
+
+export const PROJECT_LABELS = {
+	en: {
+		source: 'Source code', demo: 'Live demo', updated: 'Updated',
+		status: 'Status', role: 'My role', verification: 'Verification',
+		states: { active: 'Active', paused: 'Paused', archived: 'Archived' },
+	},
+	'zh-hans': {
+		source: '源代码', demo: '在线演示', updated: '更新于',
+		status: '状态', role: '我负责', verification: '核验方式',
+		states: { active: '进行中', paused: '暂停', archived: '已归档' },
+	},
+	'zh-hant': {
+		source: '原始碼', demo: '線上展示', updated: '更新於',
+		status: '狀態', role: '我負責', verification: '驗證方式',
+		states: { active: '進行中', paused: '暫停', archived: '已封存' },
+	},
+} as const;
