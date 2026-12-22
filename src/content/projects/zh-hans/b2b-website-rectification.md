@@ -6,7 +6,7 @@ updatedDate: 2026-12-15
 role: "项目负责人 · AI 辅助工作流设计"
 stack: ["项目管理", "AI agents", "数据完整性", "QA"]
 status: "archived"
-models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini-4.1 Neon"]
+models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini 4 Neon"]
 aiScope: "Claude 拆分任务并审查每次改动，GPT 负责执行，Gemini 只起草文案，不接触后台。"
 verification: "每次后台改动都对照改动前后的 diff，并保留 JSON 备份。"
 order: 0
@@ -26,7 +26,7 @@ order: 0
 
 我按角色分工，而不是按工具分工。我负责决定和审批；规划者把每项决定写成带通过/失败检查项的任务；执行者照任务操作；审核者检查改动前后的数据。规划和审核都由 Claude 负责，所以审核者并不独立于规划者。GPT 负责执行，Gemini 起草文案，始终没有后台权限。所有状态都存在磁盘上的文件里，不放在任何一个对话里。
 
-![工作流示意图：人负责审批，规划者写出带通过/失败检查项的任务，执行者运行任务，一个新开的审核会话检查前后 diff。所有角色通过磁盘上的文件共享状态：AGENTS.md、TASKS.md、交接记录和 JSON 备份。](../../../assets/roles-not-tools-workflow.svg)
+![工作流示意图：人负责审批，规划者写出带通过/失败检查项的任务，执行者运行任务，一个新开的审核会话检查前后 diff。所有角色通过磁盘上的文件共享状态：AGENTS.md、TASKS.md、交接记录和 JSON 备份。](../../../assets/roles-not-tools-workflow.zh-hans.svg)
 
 完整的工作流、它拦下的五次事故，以及它的不足，写在[《角色，而非工具》](/zh-hans/blog/roles-not-tools/)里。
 
