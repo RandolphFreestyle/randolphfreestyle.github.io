@@ -3,7 +3,7 @@ title: 'Honor of Kings: Personal Match Data Analysis'
 description: 'Added a Peak Tournament analysis module to an open-source match dashboard, broke games down by teammate, enemy and lane-opponent heroes, used statistical tests to separate real differences from noise, and checked a hunch with a test whose rules were fixed in advance.'
 stack: ['TypeScript', 'Next.js', 'React', 'SQLite', 'Prisma', 'Recharts']
 status: 'active'
-models: ['Claude Code Opus 5.5', 'Claude Opus 5.5', 'GPT-6.3 Astra']   
+models: ['Claude Code (Opus 5.5)', 'Claude Opus 5.5', 'GPT-6.3 Astra']   
 aiScope: 'Claude Code built the module; Claude ran the statistical tests; GPT ran the pre-registered test script.'
 verification: 'Confirmatory test pre-registered before looking at the data; Claude independently recomputed every number from the exported data.'
 pubDate: '2026-12-13'

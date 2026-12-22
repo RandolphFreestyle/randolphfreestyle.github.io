@@ -9,14 +9,14 @@ updatedDate: 2026-12-22
 
 In my [previous post](/blog/roles-not-tools/) on running AI agents across fixed roles, one limitation stood out: the same model planned and reviewed, so a single model's blind spots passed straight through. Moving to two reviewers raises a sharper question: when two AI models review the same code and disagree, is it better for an organizer to aggregate their lists mechanically, or to let them discuss their findings with each other?
 
-To test that question, I ran a small controlled experiment on a snapshot of the cloud backend for [Shicang](/projects/pantry/), my household food inventory app. I set the goal and dispatched the work. Claude served as organizer and judge—designing the test, planting bugs, writing the answer key, and grading—without reviewing. Two models sat the test: GPT-6.3 Astra (High, in Codex) and Gemini 4.1 Neon (High, in Antigravity). One caveat: GPT-6.3 Astra, working in Codex, had written most of this backend, so one reviewer was largely reviewing code its own model wrote, though in a fresh session. Gemini had written none of it.
+To test that question, I ran a small controlled experiment on a snapshot of the cloud backend for [Shicang](/projects/pantry/), my household food inventory app. I set the goal and dispatched the work. Claude served as organizer and judge—designing the test, planting bugs, writing the answer key, and grading—without reviewing. Two models sat the test: GPT-6.3 Astra (High, in Codex) and Gemini 4 Neon (High, in Antigravity). One caveat: GPT-6.3 Astra, working in Codex, had written most of this backend, so one reviewer was largely reviewing code its own model wrote, though in a fresh session. Gemini had written none of it.
 
 | | |
 | --- | --- |
 | Question | Mechanical aggregation vs. discussion when two AI reviewers disagree |
 | My role | Set the goal, dispatch the work |
 | Organizer / Judge | Claude (test design, bug injection, answer key, scoring; did not review) |
-| Reviewers | GPT-6.3 Astra (High, Codex), Gemini 4.1 Neon (High, Antigravity) |
+| Reviewers | GPT-6.3 Astra (High, Codex), Gemini 4 Neon (High, Antigravity) |
 | Codebase | [Shicang](/projects/pantry/) cloud backend snapshot: Cloudflare Workers + D1 + R2, TypeScript; 8 source files + 1 database migration (~890 lines) |
 | Test set | 12 planted bugs + 3 existing safe-pattern decoys |
 | Format | 3 rounds; ~22 minutes wall-clock time (~15 minutes in discussion) |
@@ -61,9 +61,9 @@ Because all 3 modes start from the exact same Round 1 lists, Round 1 luck cannot
 | Aggregation · Intersection | 11 | 0 | 0 |
 | Meeting-room consensus | 11 | 3 | 0 |
 
-In Round 1, GPT-6.3 Astra reported 17 items and Gemini 4.1 Neon reported 12. Both independently hit 11 of the 12 planted bugs.
+In Round 1, GPT-6.3 Astra reported 17 items and Gemini 4 Neon reported 12. Both independently hit 11 of the 12 planted bugs.
 
-GPT-6.3 Astra took about 3.4 minutes per round; Gemini 4.1 Neon took about 6.8, 9.5, and 5.6 minutes across the 3 rounds. Counted by the slower side in each round, wall-clock time was about 22 minutes, of which roughly 15 minutes were the meeting-room phase (Rounds 2 and 3).
+GPT-6.3 Astra took about 3.4 minutes per round; Gemini 4 Neon took about 6.8, 9.5, and 5.6 minutes across the 3 rounds. Counted by the slower side in each round, wall-clock time was about 22 minutes, of which roughly 15 minutes were the meeting-room phase (Rounds 2 and 3).
 
 ## What happened in the room
 
@@ -71,13 +71,13 @@ Since every mode hit 11 of 12 planted bugs, the effect of discussion showed up e
 
 ### False positives were corrected on the second exchange
 
-In Round 1, GPT-6.3 Astra had 2 false positives, including 1 decoy (flagging long-term browser caching on authenticated photos). In Round 2, Gemini 4.1 Neon replied "agree, but downgrade to low" on both. By Round 3, after reading the exchange back, both reviewers dropped both items.
+In Round 1, GPT-6.3 Astra had 2 false positives, including 1 decoy (flagging long-term browser caching on authenticated photos). In Round 2, Gemini 4 Neon replied "agree, but downgrade to low" on both. By Round 3, after reading the exchange back, both reviewers dropped both items.
 
 The actual pruning happened on the second round-trip, not the first. Across the entire discussion, 0 true bugs were abandoned.
 
 ### Real defects were adopted instead of dropped
 
-GPT-6.3 Astra found 2 real defects already present in the original code: retrying creation after deletion could insert duplicates, and ID reuse could cause an ABA-style accidental deletion. Mechanical intersection would have discarded both. By Round 3, Gemini 4.1 Neon included both in its final list.
+GPT-6.3 Astra found 2 real defects already present in the original code: retrying creation after deletion could insert duplicates, and ID reuse could cause an ABA-style accidental deletion. Mechanical intersection would have discarded both. By Round 3, Gemini 4 Neon included both in its final list.
 
 ### One new defect surfaced during discussion
 
@@ -87,7 +87,7 @@ While reading the other list in Round 2, GPT-6.3 Astra spotted 1 more real defec
 
 Because Cloudflare Access sits in front of the backend, discussion downgraded skipping the JWT audience check from high to medium, and an origin check covering only POST requests from medium to low.
 
-1 item stayed unresolved after Round 3 (length validation on a WebP transparency chunk): GPT-6.3 Astra kept it; Gemini 4.1 Neon dropped it.
+1 item stayed unresolved after Round 3 (length validation on a WebP transparency chunk): GPT-6.3 Astra kept it; Gemini 4 Neon dropped it.
 
 ### A shared blind spot
 

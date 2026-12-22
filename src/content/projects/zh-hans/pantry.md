@@ -3,11 +3,11 @@ title: '食藏 · 家庭食品库存系统'
 description: '从双击即可运行的局域网单文件应用，迁移到 Cloudflare 上的云端 PWA：手机在超市用 4G 也能查家里库存，未登录拿不到任何数据。'
 stack: ['Cloudflare Workers', 'D1', 'R2', 'Cloudflare Access', 'PWA', 'JavaScript', 'PowerShell']
 status: 'active'
-models: ['Gemini 4 Neon High', 'GPT-6.3 Astra', 'Claude Opus 5.5']
-aiScope: 'Gemini 审查旧代码，GPT 实现云端版本，Claude 参与写方案和审设计。'
-verification: '在 iPhone 和桌面浏览器上逐项验收，并记录实测数据。'
+models: ['GPT-6.3 Astra (Codex)', 'Claude Opus 5.5', 'Claude Code (Opus 5.5)', 'Gemini 4 Neon High']
+aiScope: 'GPT（Codex）写了方案和几乎全部代码、测试；Claude 写任务书并评审 Phase 0 到 2；Claude Code 评审 Phase 3、迁移真实数据并部署；Gemini 审查旧代码。'
+verification: '在 iPhone 和桌面浏览器上逐项验收，并做过一次备份恢复演练。'
 pubDate: '2026-12-13'
-updatedDate: '2026-12-16'
+updatedDate: '2026-12-22'
 order: 3
 draft: false
 ---
@@ -24,7 +24,7 @@ draft: false
 
 - 根据家里实际遇到的问题定义需求和使用流程，主导货架式界面的设计；
 - 编写上云任务书：定下平台、免费额度、安全要求和验收标准，按阶段交付，每个阶段结束后都要停下来确认；
-- 组织多个 AI 分工合作：Gemini 4 Neon High 审查旧代码，GPT 6.3 Astra 负责实现，Claude Opus 5.5 参与制定计划书和评审方案；
+- 组织多个 AI 分工合作：Gemini 4 Neon High 审查旧代码；GPT-6.3 Astra（Codex）出技术方案，写了几乎全部代码和测试；Claude Opus 5.5 写上云任务书并评审 Phase 0 到 2；Claude Code 评审 Phase 3、迁移真实数据、部署，并做了备份恢复演练；
 - 在 iPhone 和电脑上逐项完成验收，并记录实测数据。
 
 ## 功能
