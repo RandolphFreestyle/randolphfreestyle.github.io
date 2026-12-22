@@ -1,6 +1,7 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { htmlLangFor, LOCALE_META, type Locale, type SitePageLocale } from '../i18n';
+import NoteLabel from './NoteLabel.astro';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -12,13 +13,19 @@ interface Props {
 }
 
 const { entry, href, lang, pageLang, onHome } = Astro.props;
-const { title, pubDate } = entry.data;
+const { title, pubDate, kind, description } = entry.data;
 const Heading = onHome ? 'h3' : 'h2';
 ---
 
 <li class="archive-row">
 	<div class="meta"><FormattedDate date={pubDate} locale={LOCALE_META[pageLang].dateLocale} /></div>
-	<Heading class="post-title"><a href={href} lang={htmlLangFor(lang, title)}>{title}</a></Heading>
+	<div>
+		<Heading class="post-title">
+			{kind === 'note' && <NoteLabel lang={pageLang} />}
+			<a href={href} lang={htmlLangFor(lang, title)}>{title}</a>
+		</Heading>
+		{kind === 'note' && <p class="meta" lang={htmlLangFor(lang, description)}>{description}</p>}
+	</div>
 </li>
 
 <style>
@@ -27,4 +34,5 @@ const Heading = onHome ? 'h3' : 'h2';
 		font: inherit;
 		font-weight: 700;
 	}
+	p { margin: 4px 0 0; }
 </style>

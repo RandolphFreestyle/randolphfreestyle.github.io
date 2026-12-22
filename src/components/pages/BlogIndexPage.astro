@@ -1,15 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
-import FormattedDate from '../FormattedDate.astro';
 import Header from '../Header.astro';
+import PostRow from '../PostRow.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
-import NoteLabel from '../NoteLabel.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import {
-	htmlLangFor,
 	LOCALE_META,
 	resolveLocalizedEntries,
 	sitePageAlternates,
@@ -22,7 +19,6 @@ interface Props {
 
 const { lang } = Astro.props;
 const htmlLang = LOCALE_META[lang].htmlLang;
-const dateLocale = LOCALE_META[lang].dateLocale;
 const alternates = sitePageAlternates('blog');
 
 const COPY: Record<SitePageLocale, { title: string; description: string }> = {
@@ -46,11 +42,6 @@ const posts = resolveLocalizedEntries(
 	lang,
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-
-const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
-	const resolved = htmlLangFor(entryLang, text);
-	return resolved !== htmlLang ? resolved : undefined;
-};
 ---
 
 <!doctype html>
@@ -64,144 +55,16 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			htmlLang={htmlLang}
 			alternates={alternates}
 		/>
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 2rem;
-				list-style-type: none;
-				margin: 0;
-				padding: 0;
-			}
-			ul li {
-				width: calc(50% - 1rem);
-			}
-			ul li * {
-				text-decoration: none;
-				transition: 0.2s ease;
-			}
-			ul li:nth-child(1 of .post) {
-				width: 100%;
-				margin-bottom: 1rem;
-				text-align: center;
-			}
-			ul li:nth-child(1 of .post) img {
-				width: 100%;
-			}
-			ul li:nth-child(1 of .post) .title {
-				font-size: 2.369rem;
-			}
-			ul li img {
-				margin-bottom: 0.5rem;
-			}
-			ul li.post a {
-				display: block;
-			}
-			.title {
-				margin: 0;
-				color: var(--ink);
-			}
-			.date {
-				margin: 0;
-				color: var(--muted);
-			}
-			ul li a:hover h4,
-			ul li a:hover .date {
-				color: var(--green);
-			}
-			ul a:hover img {
-			}
-			ul li.note {
-				width: 100%;
-				min-width: 0;
-				text-align: left;
-			}
-			.note a {
-				display: grid;
-				grid-template-columns: 8em minmax(0, 1fr);
-				column-gap: 1em;
-				align-items: baseline;
-			}
-			.note .date,
-			.note .summary {
-				font-size: 0.9em;
-				color: var(--muted);
-			}
-			.note .summary {
-				grid-column: 2;
-				margin: 0;
-				white-space: nowrap;
-				overflow: hidden;
-				text-overflow: ellipsis;
-			}
-			@media (max-width: 720px) {
-				.note a {
-					grid-template-columns: minmax(0, 1fr);
-					padding-block: 0.5em;
-				}
-				.note .summary {
-					grid-column: 1;
-				}
-				ul {
-					gap: 0.5em;
-				}
-				ul li {
-					width: 100%;
-					text-align: center;
-				}
-				ul li:nth-child(1 of .post) {
-					margin-bottom: 0;
-				}
-				ul li:nth-child(1 of .post) .title {
-					font-size: 1.563em;
-				}
-			}
-		</style>
 	</head>
 	<body>
 		<Header current={lang} alternates={alternates} />
 		<main>
-			<section>
-				<ul>
-					{
-						posts.map(({ entry: post, href, lang: entryLang }) => (
-							post.data.kind === 'note' ? (
-								<li class="note">
-									<a href={href}>
-										<span class="date">
-											<FormattedDate date={post.data.pubDate} locale={dateLocale} />
-										</span>
-										<h4 class="title">
-											<NoteLabel lang={lang} />
-											<span lang={itemLangAttr(entryLang, post.data.title)}>{post.data.title}</span>
-										</h4>
-										<p class="summary" lang={itemLangAttr(entryLang, post.data.description)}>
-											{post.data.description}
-										</p>
-									</a>
-								</li>
-							) : (
-								<li class="post">
-									<a href={href}>
-										{post.data.heroImage && (
-											<Image width={720} height={360} src={post.data.heroImage} alt="" />
-										)}
-										<h4 class="title" lang={itemLangAttr(entryLang, post.data.title)}>
-											{post.data.title}
-										</h4>
-										<p class="date">
-											<FormattedDate date={post.data.pubDate} locale={dateLocale} />
-										</p>
-									</a>
-								</li>
-							)
-						))
-					}
-				</ul>
-			</section>
+			<div class="archive-row">
+				<h1 class="right-column">{lang === 'zh-hans' ? '博客' : 'Blog'}</h1>
+			</div>
+			<ul class="archive-list">
+				{posts.map((item) => <PostRow {...item} pageLang={lang} />)}
+			</ul>
 		</main>
 		<Footer lang={lang} />
 	</body>

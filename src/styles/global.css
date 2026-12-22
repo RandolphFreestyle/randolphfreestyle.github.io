@@ -36,6 +36,7 @@ main {
 	grid-template-columns: var(--columns);
 	column-gap: var(--gutter);
 }
+.archive-row + .archive-list { margin-top: 32px; }
 .archive-list {
 	list-style: none;
 	margin: 0;

@@ -1,13 +1,12 @@
 ---
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
+import ProjectRow from '../ProjectRow.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
 import { SITE_TITLE } from '../../consts';
 import {
-	htmlLangFor,
 	LOCALE_META,
 	resolveLocalizedEntries,
 	sitePageAlternates,
@@ -46,11 +45,6 @@ const projects = resolveLocalizedEntries(
 	lang,
 	(a, b) => a.data.order - b.data.order || b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-
-const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
-	const resolved = htmlLangFor(entryLang, text);
-	return resolved !== htmlLang ? resolved : undefined;
-};
 ---
 
 <!doctype html>
@@ -64,84 +58,15 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			htmlLang={htmlLang}
 			alternates={alternates}
 		/>
-		<style>
-			main {
-				width: 960px;
-			}
-			ul {
-				display: grid;
-				grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-				gap: 1.5rem;
-				list-style: none;
-				margin: 0;
-				padding: 0;
-			}
-			li a {
-				display: block;
-				box-sizing: border-box;
-				height: 100%;
-				padding: 1.25rem;
-				color: var(--ink);
-				text-decoration: none;
-				transition: transform 0.2s ease;
-			}
-			li a:hover {
-				transform: translateY(-2px);
-			}
-			li img {
-				width: 100%;
-				height: auto;
-				margin-bottom: 0.75rem;
-			}
-			h2 {
-				margin: 0 0 0.25em 0;
-				font-size: 1.4em;
-				color: var(--ink);
-			}
-			.desc {
-				margin: 0 0 0.75em 0;
-			}
-			.tags {
-				display: flex;
-				flex-wrap: wrap;
-				gap: 0.4em;
-			}
-			.tag {
-				padding: 0.1em 0.5em;
-				background: var(--code-bg);
-				font-size: 0.8em;
-			}
-			.draft {
-				color: #b45309;
-				font-size: 0.8em;
-				font-weight: bold;
-			}
-		</style>
 	</head>
 	<body>
 		<Header current={lang} alternates={alternates} />
 		<main>
-			<h1>{copy.heading}</h1>
-			<ul>
-				{
-					projects.map(({ entry: p, href, lang: entryLang }) => (
-						<li>
-							<a href={href}>
-								{p.data.heroImage && <Image width={640} src={p.data.heroImage} alt="" />}
-								{p.data.draft && <span class="draft">{copy.draft}</span>}
-								<h2 lang={itemLangAttr(entryLang, p.data.title)}>{p.data.title}</h2>
-								<p class="desc" lang={itemLangAttr(entryLang, p.data.description)}>
-									{p.data.description}
-								</p>
-								<div class="tags">
-									{p.data.stack.map((s) => (
-										<span class="tag">{s}</span>
-									))}
-								</div>
-							</a>
-						</li>
-					))
-				}
+			<div class="archive-row">
+				<h1 class="right-column">{copy.heading}</h1>
+			</div>
+			<ul class="archive-list">
+				{projects.map((item) => <ProjectRow {...item} pageLang={lang} draftLabel={copy.draft} />)}
 			</ul>
 		</main>
 		<Footer lang={lang} />
