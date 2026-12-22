@@ -2,13 +2,14 @@
 title: "Two AIs Reviewing Code: Let Them Debate, or Aggregate Independently?"
 description: "A controlled experiment comparing mechanical aggregation against a three-round multi-agent review room on a real Cloudflare Workers backend with 12 planted bugs and 3 decoys."
 pubDate: 2026-12-17
+updatedDate: 2026-12-22
 ---
 
 ## Overview
 
 In my [previous post](/blog/roles-not-tools/) on running AI agents across fixed roles, one limitation stood out: the same model planned and reviewed, so a single model's blind spots passed straight through. Moving to two reviewers raises a sharper question: when two AI models review the same code and disagree, is it better for an organizer to aggregate their lists mechanically, or to let them discuss their findings with each other?
 
-To test that question, I ran a small controlled experiment on a snapshot of the cloud backend for [Shicang](/projects/pantry/), my household food inventory app. I set the goal and dispatched the work. Claude served as organizer and judge—designing the test, planting bugs, writing the answer key, and grading—without reviewing. Two models sat the test: GPT-6.3 Astra (High, in Codex) and Gemini 4.1 Neon (High, in Antigravity). Neither had written the codebase; the original code was written by Claude Code.
+To test that question, I ran a small controlled experiment on a snapshot of the cloud backend for [Shicang](/projects/pantry/), my household food inventory app. I set the goal and dispatched the work. Claude served as organizer and judge—designing the test, planting bugs, writing the answer key, and grading—without reviewing. Two models sat the test: GPT-6.3 Astra (High, in Codex) and Gemini 4.1 Neon (High, in Antigravity). One caveat: GPT-6.3 Astra, working in Codex, had written most of this backend, so one reviewer was largely reviewing code its own model wrote, though in a fresh session. Gemini had written none of it.
 
 | | |
 | --- | --- |
@@ -98,6 +99,7 @@ After Round 2, Claude predicted that the meeting room would only add items and n
 
 ## Limitations
 
+- **One reviewer was the main author.** GPT-6.3 Astra wrote most of the original backend, which may have affected both the extra defects it found there and the ones it missed. The 12 planted bugs were added afterwards by Claude. An earlier version of this post said that Claude Code wrote the original code and that neither reviewer had worked on it; that was wrong.
 - **Single run.** The experiment ran only once.
 - **Ceiling effect.** Both reviewers already hit 11 of 12 planted bugs in Round 1, leaving little room for discussion to improve recall on the planted set.
 - **Visible seams.** Single-line edits left unused parameters or code contradicting comments, lowering difficulty.
