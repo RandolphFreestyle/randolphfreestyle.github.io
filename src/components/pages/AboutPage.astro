@@ -43,25 +43,16 @@ const meta = META[lang];
 			htmlLang={htmlLang}
 			alternates={alternates}
 		/>
-		<style>
-			h2 {
-				margin-top: 1.5em;
-			}
-			ul {
-				padding-left: 1.2em;
-			}
-			li {
-				margin-bottom: 0.4em;
-			}
-		</style>
 	</head>
 	<body>
 		<Header current={lang} alternates={alternates} />
 		<main>
+			<div class="archive-row entry-header">
+				<h1 class="right-column">{lang === 'zh-hans' ? '关于' : 'About'}</h1>
+			</div>
 			{
 				lang === 'zh-hans' ? (
-					<>
-						<h1>关于</h1>
+					<div class="prose">
 						<p>
 							我是 Randolph，目前在新加坡攻读信息技术学士（Bachelor of Information
 							Technology）。比起停留在理论上，我更喜欢搭建和拆解真实系统——弄清楚底层的运作方式、从第一性原理审视假设，并把混乱的流程整理成清晰、可验证的工程工作流。
@@ -111,10 +102,9 @@ const meta = META[lang];
 							</a>{' '}
 							上看我的作品。
 						</p>
-					</>
+					</div>
 				) : (
-					<>
-						<h1>About</h1>
+					<div class="prose">
 						<p>
 							I'm Randolph, a Bachelor of Information Technology student based in Singapore. I prefer
 							building and breaking real systems over staying in theory—digging into how things work
@@ -181,7 +171,7 @@ const meta = META[lang];
 							</a>
 							.
 						</p>
-					</>
+					</div>
 				)
 			}
 		</main>

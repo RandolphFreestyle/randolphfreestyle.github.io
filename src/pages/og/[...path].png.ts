@@ -197,8 +197,8 @@ export const GET: APIRoute = async ({ props }) => {
 				height: 630,
 				display: 'flex',
 				flexDirection: 'column',
-				backgroundColor: '#e5e9f0',
-				color: '#0f1219',
+				backgroundColor: '#ffffff',
+				color: '#1c1c1c',
 				fontFamily,
 			},
 			children: [
@@ -208,7 +208,7 @@ export const GET: APIRoute = async ({ props }) => {
 						style: {
 							width: 1200,
 							height: 8,
-							backgroundColor: '#2337ff',
+							backgroundColor: '#1f5c46',
 						},
 					},
 				},
@@ -232,7 +232,7 @@ export const GET: APIRoute = async ({ props }) => {
 											style: {
 												width: 56,
 												height: 4,
-												backgroundColor: '#2337ff',
+												backgroundColor: '#1f5c46',
 											},
 										},
 									}
@@ -245,7 +245,7 @@ export const GET: APIRoute = async ({ props }) => {
 												width: 1040,
 												fontSize: 30,
 												fontWeight: 700,
-												color: '#0f1219',
+												color: '#1c1c1c',
 												letterSpacing: '0.01em',
 											},
 											children: SITE_TITLE,
@@ -270,7 +270,7 @@ export const GET: APIRoute = async ({ props }) => {
 													fontSize: titleFontSize,
 													fontWeight: 700,
 													lineHeight: isDefault ? 1.15 : isCjk ? 1.38 : 1.24,
-													color: '#0f1219',
+													color: '#1c1c1c',
 													overflow: 'hidden',
 													textOverflow: 'ellipsis',
 													lineClamp: 3,
@@ -291,7 +291,7 @@ export const GET: APIRoute = async ({ props }) => {
 																fontSize: 30,
 																fontWeight: 400,
 																lineHeight: 1.45,
-																color: '#222939',
+																color: '#1c1c1c',
 																overflow: 'hidden',
 																textOverflow: 'ellipsis',
 																lineClamp: 3,
@@ -317,7 +317,7 @@ export const GET: APIRoute = async ({ props }) => {
 										paddingTop: 22,
 										fontSize: 26,
 										fontWeight: 400,
-										color: '#60739f',
+										color: '#5b605d',
 									},
 									children: [
 										{
