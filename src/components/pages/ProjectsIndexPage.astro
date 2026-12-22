@@ -82,9 +82,7 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 				box-sizing: border-box;
 				height: 100%;
 				padding: 1.25rem;
-				border-radius: 12px;
-				box-shadow: var(--box-shadow);
-				color: rgb(var(--gray-dark));
+				color: var(--ink);
 				text-decoration: none;
 				transition: transform 0.2s ease;
 			}
@@ -95,12 +93,11 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 				width: 100%;
 				height: auto;
 				margin-bottom: 0.75rem;
-				border-radius: 8px;
 			}
 			h2 {
 				margin: 0 0 0.25em 0;
 				font-size: 1.4em;
-				color: rgb(var(--black));
+				color: var(--ink);
 			}
 			.desc {
 				margin: 0 0 0.75em 0;
@@ -112,8 +109,7 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			}
 			.tag {
 				padding: 0.1em 0.5em;
-				border-radius: 999px;
-				background: rgb(var(--gray-light));
+				background: var(--code-bg);
 				font-size: 0.8em;
 			}
 			.draft {

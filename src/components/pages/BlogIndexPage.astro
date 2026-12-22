@@ -97,25 +97,23 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			}
 			ul li img {
 				margin-bottom: 0.5rem;
-				border-radius: 12px;
 			}
 			ul li.post a {
 				display: block;
 			}
 			.title {
 				margin: 0;
-				color: rgb(var(--black));
+				color: var(--ink);
 			}
 			.date {
 				margin: 0;
-				color: rgb(var(--gray));
+				color: var(--muted);
 			}
 			ul li a:hover h4,
 			ul li a:hover .date {
-				color: var(--accent);
+				color: var(--green);
 			}
 			ul a:hover img {
-				box-shadow: var(--box-shadow);
 			}
 			ul li.note {
 				width: 100%;
@@ -131,7 +129,7 @@ const itemLangAttr = (entryLang: SitePageLocale | 'zh-hant', text: string) => {
 			.note .date,
 			.note .summary {
 				font-size: 0.9em;
-				color: rgb(var(--gray));
+				color: var(--muted);
 			}
 			.note .summary {
 				grid-column: 2;
