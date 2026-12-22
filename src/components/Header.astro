@@ -1,124 +1,61 @@
 ---
-import { GITHUB_URL, SITE_TITLE } from '../consts';
-import { SITE_PAGE_LOCALES, sitePagePath, type SitePageKey, type SitePageLocale } from '../i18n';
+import { SITE_TITLE } from '../consts';
+import { type Alternates, type Locale, sitePagePath } from '../i18n';
 import HeaderLink from './HeaderLink.astro';
+import LangSwitcher from './LangSwitcher.astro';
 
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const rawPathname = Astro.url.pathname.startsWith(base)
-	? Astro.url.pathname.slice(base.length) || '/'
-	: Astro.url.pathname;
-const firstSegment = rawPathname.split('/').filter(Boolean)[0] ?? '';
-const navLocale: SitePageLocale = (SITE_PAGE_LOCALES as readonly string[]).includes(firstSegment)
-	? (firstSegment as SitePageLocale)
-	: 'en';
+interface Props {
+	current: Locale;
+	alternates: Alternates;
+}
 
-const NAV_LABELS: Record<SitePageLocale, Record<SitePageKey, string>> = {
-	en: {
-		home: 'Home',
-		projects: 'Projects',
-		blog: 'Blog',
-		about: 'About',
-	},
-	'zh-hans': {
-		home: '首页',
-		projects: '项目',
-		blog: '博客',
-		about: '关于',
-	},
-};
-
-const labels = NAV_LABELS[navLocale];
-const navItems: Array<{ key: SitePageKey; href: string; label: string }> = (
-	['home', 'projects', 'blog', 'about'] as const
-).map((key) => ({
-	key,
-	href: sitePagePath(navLocale, key),
-	label: labels[key],
-}));
+const { current, alternates } = Astro.props;
+const navLocale = current === 'zh-hans' ? 'zh-hans' : 'en';
+const labels = navLocale === 'zh-hans'
+	? { projects: '项目', blog: '博客', about: '关于' }
+	: { projects: 'Projects', blog: 'Blog', about: 'About' };
 ---
 
 <header>
+	<a class="site-name" href={sitePagePath(navLocale, 'home')}>{SITE_TITLE}</a>
 	<nav>
-		<h2>
-			<a href={sitePagePath(navLocale, 'home')}>{SITE_TITLE}</a>
-		</h2>
-		<div class="internal-links">
-			{navItems.map((item) => <HeaderLink href={item.href}>{item.label}</HeaderLink>)}
-		</div>
-		<div class="social-links">
-			<a href={GITHUB_URL} target="_blank" rel="noopener">
-				<span class="sr-only">GitHub</span>
-				<svg viewBox="0 0 16 16" aria-hidden="true" width="32" height="32">
-					<path
-						fill="currentColor"
-						d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.012 8.012 0 0 0 16 8c0-4.42-3.58-8-8-8z"
-					></path>
-				</svg>
-			</a>
-		</div>
+		{(['projects', 'blog', 'about'] as const).map((key) => (
+			<HeaderLink href={sitePagePath(navLocale, key)}>{labels[key]}</HeaderLink>
+		))}
 	</nav>
+	<LangSwitcher current={current} alternates={alternates} />
 </header>
 <style>
-	header {
-		margin: 0;
-		padding: 0 1em;
-		background: white;
-	}
-	h2 {
-		margin: 0;
-		font-size: 1em;
-	}
-
-	h2 a,
-	h2 a.active {
-		text-decoration: none;
-	}
-	nav {
+	header, nav {
 		display: flex;
 		align-items: center;
-		justify-content: space-between;
+		gap: 28px;
 	}
-	nav a {
-		padding: 1em 0.5em;
+	header {
+		padding-block: 14px;
+		border-bottom: 1px solid var(--ink);
+	}
+	header :global(a) {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+	}
+	.site-name {
+		margin-right: auto;
+		font: 600 22px/1.2 var(--font-heading);
 		color: var(--ink);
-		border-bottom: 4px solid transparent;
 		text-decoration: none;
 	}
-	nav a.active {
-		text-decoration: none;
-		border-bottom-color: var(--green);
-	}
-	.social-links,
-	.social-links a {
-		display: flex;
-	}
+	.site-name:hover { color: var(--green); }
 	@media (max-width: 720px) {
 		header {
-			padding: 0 0.75em;
+			flex-wrap: wrap;
+			gap: 0 8px;
+			padding-block: 8px;
 		}
 		nav {
-			flex-direction: column;
-			align-items: center;
-		}
-		h2 a {
-			display: inline-block;
-			padding: 0.45em 0.5em 0.1em 0.5em;
-			border-bottom: none;
-			white-space: nowrap;
-		}
-		.internal-links {
-			display: flex;
-			flex-wrap: nowrap;
-			justify-content: center;
-			gap: 0.25em;
-		}
-		.internal-links a {
-			padding: 0.4em 0.55em;
-			font-size: 0.85em;
-			white-space: nowrap;
-		}
-		.social-links {
-			display: none;
+			order: 1;
+			flex-basis: 100%;
 		}
 	}
 </style>

@@ -2,7 +2,6 @@
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
-import LangSwitcher from '../LangSwitcher.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
 import { GITHUB_URL, SITE_TITLE } from '../../consts';
 import { LOCALE_META, sitePageAlternates, type SitePageLocale, sitePagePath } from '../../i18n';
@@ -57,9 +56,8 @@ const meta = META[lang];
 		</style>
 	</head>
 	<body>
-		<Header />
+		<Header current={lang} alternates={alternates} />
 		<main>
-			<LangSwitcher current={lang} alternates={alternates} />
 			{
 				lang === 'zh-hans' ? (
 					<>

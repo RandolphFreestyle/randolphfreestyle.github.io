@@ -16,16 +16,12 @@ const target = stripLocale(hrefNoBase);
 const isActive = target === '/' ? pathname === '/' : pathname.startsWith(target);
 ---
 
-<a href={href} class:list={[className, { active: isActive }]} {...props}>
+<a href={href} class={className} aria-current={isActive ? 'page' : undefined} {...props}>
 	<slot />
 </a>
 <style>
-	a {
-		display: inline-block;
-		text-decoration: none;
-	}
-	a.active {
-		font-weight: bolder;
-		text-decoration: underline;
+	a[aria-current] {
+		font-weight: 600;
+		color: var(--green);
 	}
 </style>

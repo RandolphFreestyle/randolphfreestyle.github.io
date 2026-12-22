@@ -7,24 +7,19 @@ interface Props {
 }
 
 const { current, alternates } = Astro.props;
-const available = LOCALES.filter((lang) => alternates[lang]);
+const available = LOCALES.filter((lang) => lang !== current && alternates[lang]);
 ---
 
 {
-	available.length > 1 && (
+	available.length > 0 && (
 		<>
 			<nav class="lang-switcher" aria-label="Language">
-				{available.map((lang) =>
-					lang === current ? (
-						<span class="lang is-current" aria-current="page">
-							{LOCALE_META[lang].label}
-						</span>
-					) : (
-						<a class="lang" href={alternates[lang]} hreflang={LOCALE_META[lang].htmlLang} data-set-lang={lang}>
-							{LOCALE_META[lang].label}
-						</a>
-					),
-				)}
+				{available.map((lang) => (
+					<a href={alternates[lang]} hreflang={LOCALE_META[lang].htmlLang}
+						lang={LOCALE_META[lang].htmlLang} data-set-lang={lang}>
+						{LOCALE_META[lang].label}
+					</a>
+				))}
 			</nav>
 			<script is:inline>
 				// Remember a manual choice so LocaleRedirect never sends the visitor back.
@@ -43,18 +38,7 @@ const available = LOCALES.filter((lang) => alternates[lang]);
 <style>
 	.lang-switcher {
 		display: flex;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: 0.5em;
-		margin: 0 0 1em 0;
-		font-size: 0.9em;
-	}
-	.lang {
-		padding: 0.1em 0.6em;
-		text-decoration: none;
-	}
-	.is-current {
-		background: var(--code-bg);
-		font-weight: bold;
+		gap: 12px;
+		font-size: 16px;
 	}
 </style>
