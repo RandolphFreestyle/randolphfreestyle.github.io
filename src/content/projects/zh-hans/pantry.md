@@ -8,8 +8,8 @@ aiScope: 'GPT（Codex）写了方案和几乎全部代码、测试；Claude 写�
 verification: '在 iPhone 和桌面浏览器上逐项验收，并做过一次备份恢复演练。'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-23'
-coverImage: ../../../assets/pantry-shelf.jpg
-coverAlt: '食藏的货架界面（示例数据）：两层木质货架上摆着 14 种食品，每件标着购买日期、有效期、价格和数量'
+coverImage: ../../../assets/pantry-desktop.jpg
+coverAlt: '食藏云端版的桌面界面（示例数据）：两层木质货架上摆着 14 种食品，卡片上标着购买日期、有效期、剩余天数、价格和数量'
 order: 0
 draft: false
 ---
@@ -40,6 +40,8 @@ draft: false
 
 ![按「已过期」筛选后，货架上只剩一件商品，卡片上标着「已过期 1 天」](../../../assets/pantry-expired.jpg)
 
+*图中为示例数据。*
+
 ## v1：局域网单文件版
 
 整个应用只有一个 `.cmd` 文件，在 Windows 上双击就能运行，不需要安装任何东西：文件开头是 batch 启动器，调用 PowerShell 从同一个文件里读出后半段的 HTML，再在 8765 端口启动 HTTP 服务；手机扫电脑上显示的二维码，就能打开同一份库存。
@@ -59,6 +61,8 @@ draft: false
 ## v2：云端版（2026 年 12 月上线，验收中）
 
 ![食藏云端版的手机界面：顶部是搜索框和存储区筛选，下面是货架式的商品卡片](../../../assets/pantry-mobile.jpg)
+
+*图中为示例数据。*
 
 ### 架构
 

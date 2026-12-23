@@ -8,8 +8,8 @@ aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Claude
 verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser, plus a backup-and-restore drill.'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-23'
-coverImage: ../../assets/pantry-shelf.jpg
-coverAlt: 'The Shicang shelf view with sample data: 14 food items on two wooden shelves, each with its purchase date, expiry date, price and quantity'
+coverImage: ../../assets/pantry-desktop-en.jpg
+coverAlt: 'The Shicang cloud version on a desktop, with sample data and interface text translated from Chinese: 14 food items on two wooden shelves, with purchase and expiry dates, days left, price and quantity'
 order: 0
 draft: false
 ---
@@ -38,7 +38,9 @@ The first version only worked on the home network. But the moment you most need 
 - **Item photos**: compressed to WebP in the browser before upload;
 - **Backup**: one-click export.
 
-![The shelf filtered to "expired": one item is left, its card marked "expired 1 day ago"](../../assets/pantry-expired.jpg)
+![The shelf filtered to "expired": one item is left, its card marked "expired 1 day ago"](../../assets/pantry-expired-en.jpg)
+
+*Sample data. The app's interface is in Chinese; the text is translated here for illustration.*
 
 ## v1: a single-file app on the home network
 
@@ -58,7 +60,9 @@ Its limits are exactly what the second version set out to fix:
 
 ## v2: the cloud version (live since December 2026, acceptance in progress)
 
-![The Shicang cloud version on a phone: a search box and storage-zone filters at the top, with shelf-style item cards below](../../assets/pantry-mobile.jpg)
+![The Shicang cloud version on a phone: a search box and storage-zone filters at the top, with shelf-style item cards below](../../assets/pantry-mobile-en.jpg)
+
+*Sample data. The app's interface is in Chinese; the text is translated here for illustration.*
 
 ### Architecture
 
