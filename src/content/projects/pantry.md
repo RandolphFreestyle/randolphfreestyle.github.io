@@ -25,7 +25,7 @@ The first version only worked on the home network. But the moment you most need 
 **Product owner / AI-assisted project design**
 
 - Defined the requirements and user flows from problems we actually had at home, and led the design of the shelf-style interface;
-- Wrote the cloud-migration brief: platform, free-tier limits, security requirements and acceptance criteria, delivered in phases with a stop for review after each one;
+- Set the hard requirement, checking the home inventory from a phone in the supermarket, and chose to move to the cloud because of it; decided the date format, how sample data was handled and the scope of acceptance testing, and did the setup in the Cloudflare dashboard;
 - Coordinated several AI models: Gemini 4 Neon High reviewed the old code; GPT-6.3 Astra (Codex) wrote the technical design and nearly all the code and tests; Claude Opus 5.5 wrote the migration brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3, migrated the real data, deployed and ran a backup-and-restore drill;
 - Ran the acceptance tests item by item on an iPhone and a desktop browser, and recorded the measurements.
 
@@ -85,7 +85,7 @@ Its limits are exactly what the second version set out to fix:
 
 ## How it was delivered
 
-1. **Phase 0 was design only, no code.** In review I found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. So I capped the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity.
+1. **Phase 0 was design only, no code.** In review, Claude found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. I accepted its recommendation to cap the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity.
 2. **Phases 1 to 3** delivered the back end, the front end with the PWA, and then migration plus deployment docs, each with tests and a list of known issues.
 3. **Acceptance**: tested against a checklist on an iPhone over 4G and on a desktop browser, with local automated browser tests (Chromium, synthetic data) covering cases that are hard to reproduce on a real device.
 
