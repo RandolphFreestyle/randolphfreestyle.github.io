@@ -9,7 +9,7 @@ verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser,
 pubDate: '2026-12-13'
 updatedDate: '2026-12-23'
 coverImage: ../../assets/pantry-desktop-en.jpg
-coverAlt: 'The Shicang cloud version on a desktop, with sample data and interface text translated from Chinese: 14 food items on two wooden shelves, with purchase and expiry dates, days left, price and quantity'
+coverAlt: 'The Shicang cloud version on a desktop, with sample data: 14 food items on two wooden shelves, with purchase and expiry dates, days left, price and quantity'
 order: 0
 draft: false
 ---
@@ -40,7 +40,7 @@ The first version only worked on the home network. But the moment you most need 
 
 ![The shelf filtered to "expired": one item is left, its card marked "expired 1 day ago"](../../assets/pantry-expired-en.jpg)
 
-*Sample data. The app's interface is in Chinese; the text is translated here for illustration.*
+*Sample data.*
 
 ## v1: a single-file app on the home network
 
@@ -62,7 +62,7 @@ Its limits are exactly what the second version set out to fix:
 
 ![The Shicang cloud version on a phone: a search box and storage-zone filters at the top, with shelf-style item cards below](../../assets/pantry-mobile-en.jpg)
 
-*Sample data. The app's interface is in Chinese; the text is translated here for illustration.*
+*Sample data.*
 
 ### Architecture
 
