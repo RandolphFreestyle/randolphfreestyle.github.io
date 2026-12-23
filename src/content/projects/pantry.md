@@ -58,7 +58,7 @@ Its limits are exactly what the second version set out to fix:
 - **Whole-file saves**: every save uploaded the complete JSON, photos included;
 - **Home network only**: the computer had to be on, and the phone had to be on the home Wi-Fi.
 
-## v2: the cloud version (live since December 2026, acceptance in progress)
+## v2: the cloud version (live since December 2026, acceptance complete)
 
 ![The Shicang cloud version on a phone: a search box and storage-zone filters at the top, with shelf-style item cards below](../../assets/pantry-mobile-en.jpg)
 
