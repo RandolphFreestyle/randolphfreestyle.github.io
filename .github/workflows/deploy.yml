@@ -16,8 +16,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install, build, and upload
+      - name: Install, build, check, and upload
         uses: withastro/action@v6
+        with:
+          build-cmd: npm run build && node scripts/check-dist.mjs
 
   deploy:
     needs: build
