@@ -16,7 +16,7 @@ draft: false
 
 ## Background
 
-There was no record of the food at home that anyone could check at any time: what we had, where it was, and when it would expire all lived in our heads. Shicang (食藏, "food store") solves that information problem, with the goal of cutting food waste and unnecessary spending.
+There was no record of the food at home that anyone could check at any time: what we had, where it was, and when it would expire all lived in our heads. Shicang (食藏, "food store"; shown as "Pantry" in its English interface) solves that information problem, with the goal of cutting food waste and unnecessary spending.
 
 The first version only worked on the home network. But the moment you most need to check the pantry is when you are standing in the supermarket wondering what is left at home. So the second version moved it to the cloud.
 
