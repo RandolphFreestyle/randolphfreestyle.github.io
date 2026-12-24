@@ -4,6 +4,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
+import { zhFonts } from './scripts/zh-fonts.mjs';
 
 /** Wrap every Markdown-generated <table> in <div class="table-wrap"> for horizontal scrolling on narrow viewports. */
 const wrapTablesPlugin = {
@@ -31,7 +32,7 @@ export default defineConfig({
 			hastPlugins: [wrapTablesPlugin],
 		}),
 	},
-	integrations: [mdx(), sitemap()],
+	integrations: [mdx(), sitemap(), zhFonts],
 	fonts: [
 		{
 			provider: fontProviders.google(),
