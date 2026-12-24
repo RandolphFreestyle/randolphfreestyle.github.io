@@ -6,6 +6,17 @@ import { tokens } from './html.mjs';
 const king = 'kinghwa-oldsong';
 const sc = 'noto-serif-sc';
 const tc = 'noto-serif-tc';
+const manifest = new URL('./common-fonts.json', import.meta.url);
+
+function commonCss() {
+	const slices = JSON.parse(readFileSync(manifest, 'utf8'));
+	return slices.map(({ file, unicodeRange }) => {
+		if (!/^[a-f0-9]{64}\.woff2$/.test(file)) throw new Error('Invalid common font file ' + file);
+		return '@font-face{font-family:"KingHwa OldSong";src:url("https://fonts.randolphfreestyle.com/kinghwa/' +
+			file + '") format("woff2");font-style:normal;font-weight:400;font-display:swap;unicode-range:' +
+			unicodeRange + ';}';
+	}).join('\n');
+}
 
 function parseSheet(css) {
 	const rules = [];
@@ -87,13 +98,27 @@ function inlinePage(html, { lang, links, chars }, load) {
 	return html;
 }
 
-export function inlineFonts(root) {
+// Shared with the offline generator. Never count Traditional Chinese or Latin-only pages.
+export function simplifiedPages(root) {
+	const coverage = parseSheet(readFileSync(join(root, 'fonts', king + '.css'), 'utf8')).weights.get('400');
+	const pages = [];
+	for (const file of readdirSync(root, { recursive: true }).sort()) {
+		if (!file.endsWith('.html')) continue;
+		const { lang, chars } = pageInfo(readFileSync(join(root, file), 'utf8'));
+		if (lang === 'zh-Hans') pages.push([...chars].map(ch => ch.codePointAt(0)).filter(n => coverage.has(n)));
+	}
+	return pages;
+}
+
+export function inlineFonts(root, useCommon = process.env.ZH_COMMON_FONTS === '1') {
 	const cache = new Map();
 	function load(name) {
 		if (!cache.has(name)) {
 			try {
 				const css = readFileSync(join(root, 'fonts', name + '.css'), 'utf8');
-				cache.set(name, parseSheet(css));
+				// Append for last-declaration priority, leaving the old ranges intact for new text.
+				const original = parseSheet(css);
+				cache.set(name, useCommon && name === king ? parseSheet(css + '\n' + commonCss()) : original);
 			} catch (error) {
 				throw new Error(name + '.css: ' + error.message);
 			}

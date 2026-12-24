@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Run python scripts/build-common-fonts after npm run build. Needs fontTools and Brotli."""
+import hashlib
+import io
+import json
+import subprocess
+from itertools import combinations
+from pathlib import Path
+
+from fontTools import subset
+from fontTools.ttLib import TTFont
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCE = Path(r"D:\dev\fonts-src")
+TTF = SOURCE / "京華老宋体_KingHwa_OldSong 1.001.ttf"
+OUTPUT = SOURCE / "common"
+MANIFEST = ROOT / "scripts/common-fonts.json"
+
+
+def group_pages(pages):
+    # Group by the exact set of pages that would download each character.
+    common, rare = set(), {}
+    for code in sorted(set().union(*pages)):
+        users = frozenset(i for i, page in enumerate(pages) if code in page)
+        if len(users) >= 3:
+            common.add(code)
+        else:
+            rare.setdefault(users, set()).add(code)
+    if not common:
+        raise ValueError("No common simplified characters found in dist")
+
+    # Merge the pair adding the fewest unused glyphs across all page loads.
+    def overhead(pair):
+        a, b = pair
+        return len(a - b) * len(rare[b]) + len(b - a) * len(rare[a])
+
+    while len(rare) > 6:
+        a, b = min(combinations(rare, 2), key=overhead)
+        merged = rare.pop(a) | rare.pop(b)
+        rare.setdefault(a | b, set()).update(merged)
+    # Keep the shortest page (currently the archive) from paying for the
+    # rest of the shared vocabulary. Both slices still contain only 3+ page hits.
+    small = min(pages, key=len) & common
+    return [group for group in (small, common - small, *rare.values()) if group]
+
+
+def unicode_range(codes):
+    intervals = []
+    for n in sorted(codes):
+        if intervals and intervals[-1][1] + 1 == n:
+            intervals[-1][1] = n
+        else:
+            intervals.append([n, n])
+    return ",".join(f"U+{a:X}" if a == b else f"U+{a:X}-{b:X}" for a, b in intervals)
+
+
+def make_slice(codes):
+    # Match the original slices' hinting, layout tables and name records.
+    options = subset.Options()
+    options.layout_features = ["*"]
+    options.hinting = True
+    options.ignore_missing_unicodes = False
+    options.bidi_closure = False
+    with TTFont(TTF, recalcTimestamp=False) as font:
+        subsetter = subset.Subsetter(options)
+        subsetter.populate(unicodes=codes)
+        subsetter.subset(font)
+        font.flavor = "woff2"
+        data = io.BytesIO()
+        font.save(data)
+    with TTFont(io.BytesIO(data.getvalue())) as check:
+        if set(check.getBestCmap()) != codes:
+            raise ValueError("Unexpected WOFF2 coverage")
+    return data.getvalue()
+
+
+def main():
+    script = """import { simplifiedPages } from './scripts/zh-fonts.mjs';
+                console.log(JSON.stringify(simplifiedPages('dist')));"""
+    pages = json.loads(subprocess.check_output(["node", "--input-type=module", "-e", script], cwd=ROOT))
+    groups = group_pages([set(page) for page in pages])
+    OUTPUT.mkdir(exist_ok=True)
+    manifest = []
+    for codes in groups:
+        data = make_slice(codes)
+        name = hashlib.sha256(data).hexdigest() + ".woff2"
+        target = OUTPUT / name
+        if not target.exists():
+            target.write_bytes(data)
+        if target.read_bytes() != data:
+            raise ValueError(f"Content mismatch in {name}")
+        print(name, len(codes), "code points,", len(data), "bytes")
+        manifest.append({"file": name, "unicodeRange": unicode_range(codes)})
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    main()
