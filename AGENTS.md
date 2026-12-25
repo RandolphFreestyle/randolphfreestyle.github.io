@@ -27,6 +27,15 @@ Consult these guides before working on related tasks:
 - 有译文时，用相同的文件名放在对应语言子目录中，例如 `src/content/blog/zh-hans/`。
 - 短记录在 frontmatter 中设 `kind: note`。省略 `kind` 时默认为 `post`。如果 note 有译文，译文的 frontmatter 里也要写 `kind: note`。
 
+## 开发新功能之前
+
+从头开发一个不熟悉的功能之前，先在 GitHub 上找类似的开源项目：
+
+- 确认项目仍在积极维护，并且有明确的许可证。
+- 比较它们的实现方式、依赖项，以及遇到过哪些问题。
+- 借鉴有效的设计。许可证不兼容，或者无法确认代码来源时，不要复制代码。
+- 小功能不用查：自己写几十行就够、做法也清楚的，直接写。
+
 ## Task handoff (Claude ↔ executors)
 
 - Task briefs from Claude live in `tasks/inbox/`. When asked to run one, read the whole file before starting and follow its guardrails.
