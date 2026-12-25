@@ -4,7 +4,7 @@ description: 'Moved from a double-click, LAN-only single-file app to a cloud PWA
 stack: ['Cloudflare Workers', 'D1', 'R2', 'Cloudflare Access', 'Workers AI', 'Serper', 'PWA', 'JavaScript', 'PowerShell']
 status: 'active'
 models: ['GPT-6.3 Astra (Codex)', 'Claude Opus 5.5', 'Claude Code (Opus 5.5)', 'Gemini 4 Neon High']
-aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Gemini reviewed the old code and built the glass interface together with GPT, then wrote the purchase records for items added one at a time; Claude wrote the brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3 and later updates, migrated the real data and deployed.'
+aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Gemini reviewed the old code and built the glass interface together with GPT, then wrote the purchase records for items added one at a time; GPT built receipt scanning, which Claude Code reviewed and corrected; Claude wrote the brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3 and later updates, migrated the real data and deployed.'
 verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser, plus a full backup restored to a temporary online environment and checked row by row.'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-25'
@@ -34,6 +34,7 @@ The first version only worked on the home network. But the moment you most need 
 - **Storage zones**: room temperature, fridge and freezer, with search and filtering by zone;
 - **Expiry tracking**: each item shows the days left (there are no push reminders), with filters for "expires within 7 days", "expired" and "date missing";
 - **Bulk entry from receipts**: paste a shopping receipt line by line or import JSON, and check items and totals before saving;
+- **Receipt scanning**: take or choose a photo and frame the item rows. AI reads them into a review page, and nothing is saved until you confirm. For each shop, the app remembers the name, unit and zone you last confirmed for a product and fills them in next time;
 - **Purchase history**: search past purchases by store, date or item. Typing a food name in the main search box also lists each earlier purchase with its date, store, quantity, amount paid and unit price, and tapping one opens the receipt. Food added one at a time is recorded too if you enter the store, and older items can have their purchase added later;
 - **Item photos**: no need to take one: pick from candidate images found online. Your own photos can still be uploaded, and are compressed to WebP in the browser first;
 - **Backup**: one-click export;
@@ -72,6 +73,7 @@ Its limits are exactly what the second version set out to fix:
 - **Platform**: everything runs on Cloudflare's free tier except photo search, which calls an outside service, Serper. Workers serve both the API and the static front end, D1 holds the structured data and R2 holds the photos, deployed at `pantry.randolphfreestyle.com`.
 - **Photos**: kept out of the database and out of base64. The browser compresses them to WebP (main image at most 1024px on the long edge, thumbnail at most 160px), and each one is stored in R2 under a hash of its content. Since the key only changes when the content does, responses can be cached forever.
 - **Photo search**: the Worker calls Serper and sends only the food name, region and language. The region is always Singapore; the language is Simplified Chinese if the name contains Chinese characters and English otherwise. The key stays on the server. A person always picks the image, and the chosen one is stored in my own R2 bucket. Searches are capped at 40 a day, failed ones included, with at most 2 successful searches per food name. Before building it, I tested the hit rate on 16 real foods: Chinese names found 13, English names 15, and the two together all 16.
+- **Receipt scanning**: the phone crops and re-encodes the photo first, so only the framed part is uploaded, and Qwen 3.8 27B on Workers AI reads it. The app does not store receipt photos. Scans are capped at 20 a day and usually took 8 to 11 seconds in tests with synthetic receipts. The AI only copies the printed numbers. Code works out the discounts and checks the result against the printed total, and anything that does not add up is marked for review. At first the AI was asked for the price before discount, and it gave two different wrong prices for the same item in two scans, which led to the current approach.
 - **Fine-grained API**: changing one item's quantity sends a `PATCH` for that item alone instead of re-uploading everything.
 - **Concurrency control**: a `version` column on each row, with 409 on conflict. The front end shows the current value and keeps the user's draft so they can check it and resubmit.
 - **Sync**: only while the page is visible. A one-row version check comes first, and the full table is not read unless something has changed.
@@ -89,7 +91,7 @@ Its limits are exactly what the second version set out to fix:
 
 ## How it was delivered
 
-1. **Phase 0 was design only, no code.** In review, Claude found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. I accepted its recommendation to cap the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity. By late December 2026 it had grown to 8 tables and 22 endpoints: 1 table and 2 endpoints for the English names, 2 tables and 5 endpoints for photo search, and 1 endpoint each for purchase search and for adding a purchase record later.
+1. **Phase 0 was design only, no code.** In review, Claude found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. I accepted its recommendation to cap the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity. By late December 2026 it had grown to 10 tables and 24 endpoints: 1 table and 2 endpoints for the English names, 2 tables and 5 endpoints for photo search, 1 endpoint each for purchase search and for adding a purchase record later, and 2 tables and 2 endpoints for receipt scanning.
 2. **Phases 1 to 3** delivered the back end, the front end with the PWA, and then migration plus deployment docs, each with tests and a list of known issues.
 3. **Acceptance**: tested against a checklist on an iPhone over 4G and on a desktop browser, with local automated browser tests (Chromium, synthetic data) covering cases that are hard to reproduce on a real device.
 
@@ -108,7 +110,7 @@ Eight items passed on real devices:
 | Data migration | All counts and amounts matched, and every photo was read back and checked |
 | Disaster-recovery drill | The backup resumed after an interruption, the stale confirmation code was rejected, and the restored data matched row by row |
 
-These eight were measured before the bilingual interface (December 23), before automatic translation, the glass interface, photo search and purchase search (December 24), and before purchase records for items added one at a time (December 25). Later updates all went through the automated tests. I also tried the glass interface, photo search, purchase search and adding purchase records on an iPhone and found no problems, but did not repeat this checklist. The app now also switches to a new release on its own, which I have checked on an iPhone.
+These eight were measured before the bilingual interface (December 23), before automatic translation, the glass interface, photo search and purchase search (December 24), and before purchase records for items added one at a time and receipt scanning (December 25). Later updates all went through the automated tests. I also tried the glass interface, photo search, purchase search and adding purchase records on an iPhone and found no problems, but did not repeat this checklist. Receipt scanning read one real receipt before launch, with all 10 items and the total correct; it has not been tried on a new receipt since going live. The app now also switches to a new release on its own, which I have checked on an iPhone.
 
 Six items were not tested on real devices:
 
@@ -125,4 +127,5 @@ Most are hard to reproduce with a single user, would need test data written to t
 
 - a home-screen icon added before the manifest fix opened with no keyboard for any input field. Deleting the icon and adding it again fixed it, but the root cause has not been found;
 - food added one at a time without a store does not show up in past purchases until its purchase is added;
+- one scan that framed a whole receipt failed to read all the items. The exact cause has not been found; the format check is now less strict and failure reasons are logged;
 - automatic translation is sometimes wrong and has to be corrected by hand. In a trial run it turned 空心菜 (water spinach) into "Bok choy".
