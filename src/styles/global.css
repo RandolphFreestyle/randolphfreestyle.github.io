@@ -139,6 +139,11 @@ main img:not(.prose img) { box-sizing: border-box; border: 1px solid var(--rule)
 	object-fit: contain;
 	margin-inline: auto;
 }
+/* Name the fonts: on Chinese pages Windows maps bare `monospace` to NSimSun, which is thin and hard to read. */
+code, pre {
+	font-family: Consolas, ui-monospace, 'SF Mono', Menlo, 'Roboto Mono', 'DejaVu Sans Mono', var(--font-zh-hans), monospace;
+	font-size: 0.85em;
+}
 code {
 	padding: 2px 0.3125rem;
 	background: var(--code-bg);
