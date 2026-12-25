@@ -41,7 +41,7 @@ The first version only worked on the home network. But the moment you most need 
 - **Bilingual interface**: switch between Simplified Chinese and English at any time, including offline;
 - **Automatic English names**: food names entered in Chinese are translated by Cloudflare Workers AI (Llama 3.3 70B) after the item is saved, so a failed translation never blocks saving. Any translation can be edited by hand, and search matches both languages.
 
-![The shelf filtered to "expired": one item is left, its card marked "expired 1 day ago"](../../assets/pantry-expired-en.jpg)
+![The Expired filter leaves only avocados marked "Expired 1 day ago" on the shelf. The glass top bar has Backup and Add food buttons, and the glass bottom bar has storage-zone filters and a search button.](../../assets/pantry-expired-en.jpg)
 
 *Sample data.*
 
@@ -63,7 +63,7 @@ Its limits are exactly what the second version set out to fix:
 
 ## v2: the cloud version (live since December 2026, acceptance complete)
 
-![The Shicang cloud version on a phone: a search box and storage-zone filters at the top, with shelf-style item cards below](../../assets/pantry-mobile-en.jpg)
+![Pantry on a phone with Backup and Add food in the glass top bar. Wooden shelves show foods and expiry dates above a glass bottom bar with storage-zone filters and a search button.](../../assets/pantry-mobile-en.jpg)
 
 *Sample data.*
 
