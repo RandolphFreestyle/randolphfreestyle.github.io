@@ -4,7 +4,7 @@ description: 'Moved from a double-click, LAN-only single-file app to a cloud PWA
 stack: ['Cloudflare Workers', 'D1', 'R2', 'Cloudflare Access', 'Workers AI', 'Serper', 'PWA', 'JavaScript', 'PowerShell']
 status: 'active'
 models: ['GPT-6.3 Astra (Codex)', 'Claude Opus 5.5', 'Claude Code (Opus 5.5)', 'Gemini 4 Neon High']
-aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Gemini reviewed the old code and built the glass interface together with GPT; Claude wrote the brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3 and later updates, migrated the real data and deployed.'
+aiScope: 'GPT (Codex) wrote the design and nearly all the code and tests; Gemini reviewed the old code and built the glass interface together with GPT, then wrote the purchase records for items added one at a time; Claude wrote the brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3 and later updates, migrated the real data and deployed.'
 verification: 'Item-by-item acceptance tests on an iPhone and a desktop browser, plus a full backup restored to a temporary online environment and checked row by row.'
 pubDate: '2026-12-13'
 updatedDate: '2026-12-25'
@@ -26,7 +26,7 @@ The first version only worked on the home network. But the moment you most need 
 
 - Defined the requirements and user flows from problems we actually had at home, and led the design of the shelf-style interface;
 - Set the hard requirement, checking the home inventory from a phone in the supermarket, and chose to move to the cloud because of it; decided the date format, how sample data was handled and the scope of acceptance testing, and did the setup in the Cloudflare dashboard;
-- Coordinated several AI models: Gemini 4 Neon High reviewed the old code and later helped build the glass interface; GPT-6.3 Astra (Codex) wrote the technical design and nearly all the code and tests; Claude Opus 5.5 wrote the migration brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3, migrated the real data, deployed and ran a backup-and-restore drill;
+- Coordinated several AI models: Gemini 4 Neon High reviewed the old code and later helped build the glass interface and wrote the purchase records for items added one at a time; GPT-6.3 Astra (Codex) wrote the technical design and nearly all the code and tests; Claude Opus 5.5 wrote the migration brief and reviewed Phases 0 to 2; Claude Code reviewed Phase 3, migrated the real data, deployed and ran a backup-and-restore drill;
 - Ran the acceptance tests item by item on an iPhone and a desktop browser, and recorded the measurements.
 
 ## Features
@@ -34,7 +34,7 @@ The first version only worked on the home network. But the moment you most need 
 - **Storage zones**: room temperature, fridge and freezer, with search and filtering by zone;
 - **Expiry tracking**: each item shows the days left, with filters for "expires within 7 days", "expired" and "date missing";
 - **Bulk entry from receipts**: paste a shopping receipt line by line or import JSON, and check items and totals before saving;
-- **Purchase history**: search past purchases by store, date or item. Typing a food name in the main search box also lists each earlier purchase with its date, store, quantity, amount paid and unit price, and tapping one opens the receipt;
+- **Purchase history**: search past purchases by store, date or item. Typing a food name in the main search box also lists each earlier purchase with its date, store, quantity, amount paid and unit price, and tapping one opens the receipt. Food added one at a time is recorded too if you enter the store, and older items can have their purchase added later;
 - **Item photos**: no need to take one: pick from candidate images found online. Your own photos can still be uploaded, and are compressed to WebP in the browser first;
 - **Backup**: one-click export;
 - **Glass interface**: on phones, the top bar, bottom bar and dialogs use frosted glass, while food cards and forms stay opaque;
@@ -89,7 +89,7 @@ Its limits are exactly what the second version set out to fix:
 
 ## How it was delivered
 
-1. **Phase 0 was design only, no code.** In review, Claude found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. I accepted its recommendation to cap the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity. By late December 2026 it had grown to 8 tables and 21 endpoints: 1 table and 2 endpoints for the English names, 2 tables and 5 endpoints for photo search, and 1 endpoint for purchase search.
+1. **Phase 0 was design only, no code.** In review, Claude found that the design followed the failure model of a multi-tenant SaaS, while the real users are one household of at most five people. I accepted its recommendation to cap the scope at 5 tables and 13 endpoints: full-database restore moved to D1 Time Travel plus a local script, and the in-app job queue, idempotency table and quota system were cut. The old system's biggest problem was code that only ever grew, and the new one should not start out carrying that much complexity. By late December 2026 it had grown to 8 tables and 22 endpoints: 1 table and 2 endpoints for the English names, 2 tables and 5 endpoints for photo search, and 1 endpoint each for purchase search and for adding a purchase record later.
 2. **Phases 1 to 3** delivered the back end, the front end with the PWA, and then migration plus deployment docs, each with tests and a list of known issues.
 3. **Acceptance**: tested against a checklist on an iPhone over 4G and on a desktop browser, with local automated browser tests (Chromium, synthetic data) covering cases that are hard to reproduce on a real device.
 
@@ -108,7 +108,7 @@ Eight items passed on real devices:
 | Data migration | All counts and amounts matched, and every photo was read back and checked |
 | Disaster-recovery drill | The backup resumed after an interruption, the stale confirmation code was rejected, and the restored data matched row by row |
 
-These eight were measured before the bilingual interface (December 23) and before automatic translation, the glass interface, photo search and purchase search (December 24). Later updates all went through the automated tests. I also tried the glass interface, photo search and purchase search on an iPhone and found no problems, but did not repeat this checklist. The app now also switches to a new release on its own, which I have checked on an iPhone.
+These eight were measured before the bilingual interface (December 23), before automatic translation, the glass interface, photo search and purchase search (December 24), and before purchase records for items added one at a time (December 25). Later updates all went through the automated tests. I also tried the glass interface, photo search, purchase search and adding purchase records on an iPhone and found no problems, but did not repeat this checklist. The app now also switches to a new release on its own, which I have checked on an iPhone.
 
 Six items were not tested on real devices:
 
@@ -124,5 +124,5 @@ Most are hard to reproduce with a single user, would need test data written to t
 **Known issues**:
 
 - a home-screen icon added before the manifest fix opened with no keyboard for any input field. Deleting the icon and adding it again fixed it, but the root cause has not been found;
-- earlier purchases can only be found for food added through bulk entry, which keeps the receipt; items added one at a time do not show up;
+- food added one at a time without a store does not show up in past purchases until its purchase is added;
 - automatic translation is sometimes wrong and has to be corrected by hand. In a trial run it turned 空心菜 (water spinach) into "Bok choy".
