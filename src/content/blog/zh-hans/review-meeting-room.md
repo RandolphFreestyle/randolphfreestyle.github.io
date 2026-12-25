@@ -1,15 +1,22 @@
 ---
-title: "两个 AI 审代码：让它们开会，还是由我来汇总？"
+title: "两个 AI 审代码：让它们开会，还是直接汇总？"
 description: "一次对照实验：在埋入 12 个 bug 和 3 个诱饵的真实 Cloudflare Workers 后端快照上，比较机械汇总与三轮多 agent 代码审查「会议室」的效果。"
 pubDate: 2026-12-17
-updatedDate: 2026-12-22
+updatedDate: 2026-12-25
+keyFinding: "三种方式都抓到了 12 个埋点中的 11 个，差别在其他地方：讨论后，2 条误报都被去掉，原代码的真缺陷留下 3 个；并集是 2 个，交集是 0 个。实验只跑了一次，讨论多花了约 15 分钟。"
 ---
 
 ## 概述
 
 在[上一篇](/zh-hans/blog/roles-not-tools/)写多 agent 固定角色分工的文章里，有一个明显的短板：规划和审核由同一个模型担任，单一模型的盲区会直接漏过去。换成两个审查者后，随之出现一个更具体的问题：当两个 AI 同审一份代码、结论有分歧时，是由组织者机械汇总更好，还是让它们互相讨论更好？
 
+<div class="noted">
+
 为了验证这个问题，我拿[食藏](/zh-hans/projects/pantry/)（我的家庭食品库存 App）云端版后端的一份快照做了一次小型对照实验。我负责定目标、派活；Claude 担任组织者兼裁判——负责出题、埋 bug、写答案、判分，不下场答题；两位考生是 GPT-6.3 Astra（High，在 Codex 里跑）和 Gemini 4 Neon（High，在 Antigravity 里跑）。需要说明一点：这份后端的大部分代码是 GPT-6.3 Astra 在 Codex 里写的，所以其中一位考生审的基本是同一个模型自己写的代码，只是换了新会话。Gemini 没有写过这份代码。
+
+<aside><strong>2026年12月22日更正</strong> 本文最初写成两位考生都没写过这份代码。<a href="https://github.com/RandolphFreestyle/randolphfreestyle.github.io/commit/b02e3b69ac01f542832082d93a4a7ee90e48f49d">查看改动</a></aside>
+
+</div>
 
 | | |
 | --- | --- |
@@ -61,7 +68,13 @@ Claude 还标出了 3 个诱饵——它们是原代码本来就有的写法，�
 | 汇总·交集 | 11 | 0 | 0 |
 | 会议室共识 | 11 | 3 | 0 |
 
+<div class="noted">
+
 第 1 轮中，GPT-6.3 Astra 报了 17 条，Gemini 4 Neon 报了 12 条，两人各自都命中了 12 个埋点里的 11 个。
+
+<aside><strong>怎么判分</strong> 由 1 位裁判判定，而且不是盲评：它知道每份清单是谁写的。<a href="#局限">见局限</a></aside>
+
+</div>
 
 用时方面，GPT-6.3 Astra 每轮约 3.4 分钟；Gemini 4 Neon 三轮分别约 6.8、9.5、5.6 分钟。按较慢的一方计，墙钟时间约 22 分钟，其中会议室阶段（第 2、3 轮）约 15 分钟。
 

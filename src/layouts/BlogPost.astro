@@ -11,10 +11,11 @@ import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlL
 
 type Props = CollectionEntry<'blog'>['data'] & { id: string; lang?: Locale; alternates?: Alternates };
 
-const { id, title, description, kind, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {} } = Astro.props;
+const { id, title, description, kind, keyFinding, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {} } = Astro.props;
 const htmlLang = htmlLangFor(lang, title);
 const effectiveLang = localeFromHtmlLang(htmlLang);
 const dateLocale = LOCALE_META[effectiveLang].dateLocale;
+const keyFindingLabel = { en: 'Key finding', 'zh-hans': '结论', 'zh-hant': '結論' }[effectiveLang];
 const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant': '更新於' }[effectiveLang];
 ---
 
@@ -47,6 +48,7 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 					</div>
 					<div>
 						<h1>{title}</h1>
+						{keyFinding && <p class="key-finding"><strong>{keyFindingLabel}</strong> {keyFinding}</p>}
 						{heroImage && <Image width={680} src={heroImage} alt="" />}
 					</div>
 				</header>

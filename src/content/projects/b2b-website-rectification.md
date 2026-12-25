@@ -1,8 +1,8 @@
 ---
 title: "Rectifying a B2B Export Website with a Multi-AI Workflow"
-description: "How I cleaned up an OEM manufacturer's bilingual product site with AI agents in separate planner, executor and verifier roles, and every backend change checked against a before/after diff."
+description: "I led the cleanup of an OEM manufacturer's English and Chinese product sites, cutting each from 218 listings to 38 product pages with nothing deleted by mistake. AI agents planned, executed and reviewed the work, and every backend change was checked against a before/after diff."
 pubDate: 2026-12-13
-updatedDate: 2026-12-15
+updatedDate: '2026-12-25'
 role: "Project Lead · AI-Assisted Workflow Designer"
 stack: ["project management", "AI agents", "data integrity", "QA"]
 status: "archived"   
@@ -32,11 +32,17 @@ The full workflow, the five incidents it caught, and where it fell short are in 
 
 ## Results
 
+<div class="noted">
+
 - **Catalogue:** each site went from 218 product listings to 38 product pages over two rounds of deletion (218 → 135 → 38), removing 180 duplicate or unsupportable listings per site with nothing deleted by mistake.
 - **Structure:** products rebuilt into three top-level categories with subcategories. The homepage category cards now show real category descriptions instead of a random product's summary.
 - **Compliance:** certification and regulatory claims removed wherever no document supported them. Going through the scanned company documents also turned up a real regulatory filing for one product line, which gave the site a claim it could make.
 - **Consistency:** brand fields unified across 72 pages. Misleading trade terms such as a wrongly listed L/C payment option were cleared. Product attributes were made consistent across both sites.
 - **New content:** new product pages, a factory/OEM page, and exhibition news in both languages.
+
+<aside><strong>Evidence</strong> Every page was backed up before deletion, and each batch was checked ID by ID. <a href="/blog/roles-not-tools/#what-the-records-show">What the records show</a></aside>
+
+</div>
 
 ## Rules about the source data
 

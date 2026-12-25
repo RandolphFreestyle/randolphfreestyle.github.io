@@ -2,6 +2,8 @@
 title: "Roles, Not Tools: Running AI Agents on a Live Website Without Losing Control"
 description: "A human-supervised multi-agent workflow I designed and ran for six weeks to clean up a manufacturer's bilingual corporate website. What worked, what broke, and what I'd automate next."
 pubDate: 2026-12-15
+updatedDate: 2026-12-25
+keyFinding: "Of 29 queued tasks, 6 hit a stop condition at least once. Nothing was deleted by mistake during the cleanup. The checks still had a gap: one edit passed review but changed a field visitors never see."
 ---
 
 ## Overview
@@ -85,7 +87,13 @@ From the task queue (19 Nov – 11 Dec 2026):
 | Closed and handed to the vendor (platform limits) | 2 |
 | Tasks that hit a stop condition at least once | 6 |
 
+<div class="noted">
+
 Before the queue existed, duplicate listings were removed in batches. Management reviewed the deletion plan and delegated approval to me, and I approved each batch separately. The first round, on 12–13 November, took each language version from 218 listings to 135. By late November each version was down to 38 product pages. Every page was backed up before deletion, and each batch was reconciled ID by ID against the approved list.
+
+<aside><strong>Outcome</strong> What the cleanup delivered, beyond these counts: <a href="/projects/b2b-website-rectification/#results">project results</a></aside>
+
+</div>
 
 These numbers come from my own records. They are not a benchmark, and I have no baseline to compare them with.
 
@@ -117,7 +125,13 @@ The workflow verified that the task was done right. Nobody verified that it was 
 
 ### 4. The reviewer was wrong too
 
+<div class="noted">
+
 The follow-up task paused on its first run. My own scan of the live site, which the task was based on, used a case-sensitive pattern. It mistook a sentence in the body text for a specification field. The executor found that the page did not match the task's description and stopped, as the task told it to.
+
+<aside><strong>Follow-up</strong> I later tested two separate reviewers on the same code: <a href="/blog/review-meeting-room/">Two AIs Reviewing Code</a></aside>
+
+</div>
 
 **Lesson:** the checking code needs checking. A stop condition on the executor side caught an error on the planning side.
 

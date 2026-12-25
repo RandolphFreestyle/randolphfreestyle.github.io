@@ -1,12 +1,13 @@
 ---
 title: 'Honor of Kings: Personal Match Data Analysis'
-description: 'Added a Peak Tournament analysis module to an open-source match dashboard, broke games down by teammate, enemy and lane-opponent heroes, used statistical tests to separate real differences from noise, and checked a hunch with a test whose rules were fixed in advance.'
+description: 'I added a Peak Tournament analysis module to an open-source match dashboard, then tested a hunch that we win less when teammates pick meta heroes. A pre-registered test on 468 games from five friends found no association (p = 0.91).'
 stack: ['TypeScript', 'Next.js', 'React', 'SQLite', 'Prisma', 'Recharts']
 status: 'active'
 models: ['Claude Code (Opus 5.5)', 'Claude Opus 5.5', 'GPT-6.3 Astra']   
 aiScope: 'Claude Code built the module; Claude ran the statistical tests; GPT ran the pre-registered test script.'
 verification: 'Confirmatory test pre-registered before looking at the data; Claude independently recomputed every number from the exported data.'
 pubDate: '2026-12-13'
+updatedDate: '2026-12-25'
 order: 1
 draft: false
 ---
@@ -63,11 +64,23 @@ Both gaps fall within ordinary random variation. Seven points looks like a lot, 
 | 2 | 176 | 59.1% |
 | 3 or more | 66 | 59.1% |
 
+<div class="noted">
+
 The result: **no association found**. Each extra listed hero on the team changes the odds of winning by a factor of 1.01 (95% CI 0.84–1.22), p = 0.91, and the win rate is essentially flat. Adding account fixed effects, so that each player is compared only with their own average, leaves the conclusion unchanged. If the effect exists at all, it is small.
+
+<aside><strong>How it was checked</strong> The hypothesis, hero list and method were fixed in a file before the results were seen. Claude then recomputed every number from the exported data.</aside>
+
+</div>
 
 ### 2. Lane opponents: significant alone, not significant together
 
+<div class="noted">
+
 The module's lane-opponent page lists 32 heroes I faced at least twice (another 5 that I met only once are left out).
+
+<aside><strong>Method</strong> Correcting for many tests at once: <a href="https://doi.org/10.1111/j.2517-6161.1995.tb02031.x">Benjamini and Hochberg, 1995</a></aside>
+
+</div>
 
 - Against **Zhang Fei** I won 17 of 21 games (81.0%), compared with 49.4% in all other games; tested on its own, p = 0.006.
 - But that is the best result picked out of 32. With all 32 heroes tested together, the Benjamini-Hochberg-corrected p is about 0.19, which is not significant; the Bonferroni threshold would be p < 0.0016. The honest reading is "one of 32 tests will look significant", not "I counter Zhang Fei".

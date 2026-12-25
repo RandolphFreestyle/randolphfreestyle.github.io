@@ -2,14 +2,21 @@
 title: "Two AIs Reviewing Code: Let Them Debate, or Aggregate Independently?"
 description: "A controlled experiment comparing mechanical aggregation against a three-round multi-agent review room on a real Cloudflare Workers backend with 12 planted bugs and 3 decoys."
 pubDate: 2026-12-17
-updatedDate: 2026-12-22
+updatedDate: 2026-12-25
+keyFinding: "All three methods caught 11 of the 12 planted bugs. Discussion did better on the rest: it dropped both false positives and kept 3 real bugs already in the code, against 2 for the union and 0 for the intersection. This was a single run, and the discussion took about 15 extra minutes."
 ---
 
 ## Overview
 
 In my [previous post](/blog/roles-not-tools/) on running AI agents across fixed roles, one limitation stood out: the same model planned and reviewed, so a single model's blind spots passed straight through. Moving to two reviewers raises a sharper question: when two AI models review the same code and disagree, is it better for an organizer to aggregate their lists mechanically, or to let them discuss their findings with each other?
 
+<div class="noted">
+
 To test that question, I ran a small controlled experiment on a snapshot of the cloud backend for [Shicang](/projects/pantry/), my household food inventory app. I set the goal and dispatched the work. Claude served as organizer and judge—designing the test, planting bugs, writing the answer key, and grading—without reviewing. Two models sat the test: GPT-6.3 Astra (High, in Codex) and Gemini 4 Neon (High, in Antigravity). One caveat: GPT-6.3 Astra, working in Codex, had written most of this backend, so one reviewer was largely reviewing code its own model wrote, though in a fresh session. Gemini had written none of it.
+
+<aside><strong>Correction, Dec 22, 2026</strong> This post first said that neither reviewer had worked on this code. <a href="https://github.com/RandolphFreestyle/randolphfreestyle.github.io/commit/b02e3b69ac01f542832082d93a4a7ee90e48f49d">See the change</a></aside>
+
+</div>
 
 | | |
 | --- | --- |
@@ -61,7 +68,13 @@ Because all 3 modes start from the exact same Round 1 lists, Round 1 luck cannot
 | Aggregation · Intersection | 11 | 0 | 0 |
 | Meeting-room consensus | 11 | 3 | 0 |
 
+<div class="noted">
+
 In Round 1, GPT-6.3 Astra reported 17 items and Gemini 4 Neon reported 12. Both independently hit 11 of the 12 planted bugs.
+
+<aside><strong>How it was scored</strong> One judge, not blind: it knew who wrote each list. <a href="#limitations">Limitations</a></aside>
+
+</div>
 
 GPT-6.3 Astra took about 3.4 minutes per round; Gemini 4 Neon took about 6.8, 9.5, and 5.6 minutes across the 3 rounds. Counted by the slower side in each round, wall-clock time was about 22 minutes, of which roughly 15 minutes were the meeting-room phase (Rounds 2 and 3).
 

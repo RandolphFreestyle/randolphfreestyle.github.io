@@ -5,12 +5,12 @@
  */
 
 :root {
-	--paper: #ffffff;
+	--paper: #faf8f3;
 	--ink: #1c1c1c;
 	--muted: #5b605d;
-	--rule: #d5dad7;
+	--rule: #dad7cd;
 	--green: #1f5c46;
-	--code-bg: #eef2f0;
+	--code-bg: #f0ede4;
 	--columns: 200px minmax(0, 1fr);
 	--gutter: 48px;
 	--small: 17px;
@@ -63,6 +63,7 @@ h1, h2, h3 {
 :root:lang(zh) {
 	--small: 16px;
 }
+:lang(zh) .noted > aside { font-size: 15px; line-height: 1.65; }
 :lang(zh-Hans) body,
 body:lang(zh-Hans) {
 	font-family: var(--font-zh-hans), var(--font-body-zh, var(--font-body)), var(--font-body);
@@ -128,6 +129,8 @@ img {
 	max-width: 100%;
 	height: auto;
 }
+/* Screenshots have white edges; keep them from bleeding into the paper colour. */
+main img:not([src$=".svg"]) { box-sizing: border-box; border: 1px solid var(--rule); }
 .prose img {
 	max-height: min(600px, 70vh);
 	object-fit: contain;
@@ -164,6 +167,7 @@ hr {
 
 .entry-header { margin-bottom: 36px; }
 .entry-header img { margin-top: 20px; }
+.key-finding { margin: 14px 0 0; }
 .prose {
 	position: relative;
 	display: grid;
@@ -206,7 +210,29 @@ hr {
 	padding-top: 28px;
 }
 .prose > :has(+ h2) { margin-bottom: 48px; }
+/* A claim with its source or caveat beside it: left column on wide screens, right below it on phones. */
+.noted { position: relative; }
+.noted > :not(aside) { margin-block: 0; }
+.noted > aside {
+	position: absolute;
+	top: 4px;
+	left: calc(-200px - var(--gutter));
+	width: 200px;
+	color: var(--muted);
+	font-size: 16px;
+	line-height: 1.5;
+}
+.noted > aside strong { display: block; color: var(--ink); }
+/* Clear the section title when the claim opens a section. */
+.prose > h2 + .noted > aside { top: 72px; }
 @media (max-width: 720px) {
 	.prose { display: block; }
 	.prose > h2 + * { padding-top: 12px; }
+	.noted > aside {
+		position: static;
+		width: auto;
+		margin-top: 10px;
+		padding-left: 14px;
+		border-left: 1px solid var(--rule);
+	}
 }
