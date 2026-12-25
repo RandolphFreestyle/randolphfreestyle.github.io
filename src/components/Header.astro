@@ -29,29 +29,29 @@ const labels = navLocale === 'zh-hans'
 	header, nav {
 		display: flex;
 		align-items: center;
-		gap: 28px;
+		gap: 1.75rem;
 	}
 	header {
-		padding-block: 14px;
+		padding-block: 0.875rem;
 		border-bottom: 1px solid var(--ink);
 	}
 	header :global(a) {
 		display: inline-flex;
 		align-items: center;
-		min-height: 44px;
+		min-height: 2.75rem;
 	}
 	.site-name {
 		margin-right: auto;
-		font: 600 22px/1.2 var(--font-heading);
+		font: 600 1.375rem/1.2 var(--font-heading);
 		color: var(--ink);
 		text-decoration: none;
 	}
 	.site-name:hover { color: var(--green); }
-	@media (max-width: 720px) {
+	@media (max-width: 45em) {
 		header {
 			flex-wrap: wrap;
-			gap: 0 8px;
-			padding-block: 8px;
+			gap: 0 0.5rem;
+			padding-block: 0.5rem;
 		}
 		nav {
 			order: 1;

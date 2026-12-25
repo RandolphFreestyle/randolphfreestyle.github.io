@@ -10,6 +10,7 @@ pubDate: '2026-12-13'
 updatedDate: '2026-12-25'
 coverImage: ../../../assets/pantry-desktop.jpg
 coverAlt: '食藏云端版的桌面界面（示例数据）：两层木质货架上摆着 14 种食品，卡片上标着购买日期、有效期、剩余天数、价格和数量'
+coverCaption: '图中为示例数据。'
 order: 0
 draft: false
 ---

@@ -11,9 +11,9 @@
 	--rule: #dad7cd;
 	--green: #1f5c46;
 	--code-bg: #f0ede4;
-	--columns: 200px minmax(0, 1fr);
-	--gutter: 48px;
-	--small: 17px;
+	--columns: 12.5rem minmax(0, 1fr);
+	--gutter: 3rem;
+	--small: 1.0625rem;
 	--font-zh-hans: 'KingHwa OldSong', 'Noto Serif SC';
 	--font-zh-hant: 'Noto Serif TC';
 }
@@ -21,23 +21,23 @@ body {
 	margin: 0;
 	background: var(--paper);
 	color: var(--ink);
-	font: 20px/1.6 var(--font-body);
+	font: 1.25rem/1.6 var(--font-body);
 	overflow-wrap: anywhere;
 	text-autospace: normal;
 }
 body > header, main, body > footer {
-	width: min(928px, 100% - 40px);
+	width: min(58rem, 100% - 40px);
 	margin-inline: auto;
 }
 main {
-	padding-block: 56px 72px;
+	padding-block: 3.5rem 4.5rem;
 }
 .archive-row {
 	display: grid;
 	grid-template-columns: var(--columns);
 	column-gap: var(--gutter);
 }
-.archive-row + .archive-list { margin-top: 32px; }
+.archive-row + .archive-list { margin-top: 2rem; }
 .archive-list {
 	list-style: none;
 	margin: 0;
@@ -62,13 +62,13 @@ h1, h2, h3 {
 	text-wrap: balance;
 }
 :root:lang(zh) {
-	--small: 16px;
+	--small: 1rem;
 }
-:lang(zh) .noted > aside { font-size: 15px; line-height: 1.65; }
+:lang(zh) .noted > aside { font-size: 0.9375rem; line-height: 1.65; }
 :lang(zh-Hans) body,
 body:lang(zh-Hans) {
 	font-family: var(--font-zh-hans), var(--font-body-zh, var(--font-body)), var(--font-body);
-	font-size: 18px;
+	font-size: 1.125rem;
 	line-height: 1.8;
 }
 :lang(zh-Hans) :is(h1, h2, h3, h4, h5, h6) {
@@ -77,15 +77,15 @@ body:lang(zh-Hans) {
 :lang(zh-Hant-TW) body,
 body:lang(zh-Hant-TW) {
 	font-family: var(--font-zh-hant), var(--font-body-zh, var(--font-body)), var(--font-body);
-	font-size: 18px;
+	font-size: 1.125rem;
 	line-height: 1.8;
 }
 :lang(zh-Hant-TW) :is(h1, h2, h3, h4, h5, h6) {
 	font-family: var(--font-zh-hant), var(--font-heading-zh, var(--font-heading)), var(--font-heading);
 }
-h1 { font-size: 38px; }
-h2 { font-size: 22px; line-height: 32px; }
-h3 { font-size: 20px; }
+h1 { font-size: 2.375rem; }
+h2 { font-size: 1.375rem; line-height: 2rem; }
+h3 { font-size: 1.25rem; }
 strong, b { font-weight: 700; }
 
 a {
@@ -103,7 +103,7 @@ a:hover { color: var(--ink); }
 	outline: 2px solid var(--green);
 	outline-offset: 3px;
 }
-p { margin: 0 0 20px; }
+p { margin: 0 0 1.25rem; }
 p, li, blockquote { text-wrap: pretty; }
 .table-wrap {
 	overflow-x: auto;
@@ -112,12 +112,12 @@ table {
 	width: 100%;
 	border-collapse: collapse;
 	border-block: 1px solid var(--ink);
-	font-size: 16px;
+	font-size: 1rem;
 	overflow-wrap: normal;
 }
 thead:not(:has(th:not(:empty))) { display: none; }
 th, td {
-	padding: 8px 12px;
+	padding: 0.5rem 0.75rem;
 	text-align: left;
 	vertical-align: top;
 }
@@ -135,42 +135,42 @@ img {
    Images in .prose are letterboxed by max-height, so a border there would frame empty space. */
 main img:not(.prose img) { box-sizing: border-box; border: 1px solid var(--rule); }
 .prose img {
-	max-height: min(600px, 70vh);
+	max-height: min(37.5rem, 70vh);
 	object-fit: contain;
 	margin-inline: auto;
 }
 code {
-	padding: 2px 5px;
+	padding: 2px 0.3125rem;
 	background: var(--code-bg);
 }
 pre {
-	padding: 20px;
+	padding: 1.25rem;
 	overflow-x: auto;
 	overflow-wrap: normal;
 }
 pre > code { all: unset; }
 blockquote {
 	margin: 0;
-	padding-left: 20px;
+	padding-left: 1.25rem;
 	color: var(--muted);
 }
 hr {
 	border: none;
 	border-top: 1px solid var(--rule);
 }
-@media (max-width: 720px) {
-	h1 { font-size: 32px; }
-	main { padding-block: 36px 48px; }
+@media (max-width: 45em) {
+	h1 { font-size: 2rem; }
+	main { padding-block: 2.25rem 3rem; }
 	.archive-row {
 		grid-template-columns: minmax(0, 1fr);
-		row-gap: 8px;
+		row-gap: 0.5rem;
 	}
 	.right-column { grid-column: 1; }
 }
 
-.entry-header { margin-bottom: 36px; }
-.entry-header img { margin-top: 20px; }
-.key-finding { margin: 14px 0 0; }
+.entry-header { margin-bottom: 2.25rem; }
+.entry-header img { margin-top: 1.25rem; }
+.key-finding { margin: 0.875rem 0 0; }
 .prose {
 	position: relative;
 	display: grid;
@@ -182,15 +182,15 @@ hr {
 .prose > * {
 	grid-column: 2;
 	min-width: 0;
-	margin: 0 0 20px;
+	margin: 0 0 1.25rem;
 }
 .prose > :last-child, .prose :is(li, blockquote) > :last-child { margin-bottom: 0; }
 .prose :is(ul, ol) { padding-left: 1.25em; }
-.prose li + li { margin-top: 8px; }
+.prose li + li { margin-top: 0.5rem; }
 /* Sit closer to the text below than to the text above. */
 .prose > h3 {
-	margin-block: 20px 10px;
-	line-height: 32px;
+	margin-block: 1.25rem 0.625rem;
+	line-height: 2rem;
 }
 .prose > h2 {
 	grid-column: 1;
@@ -198,7 +198,7 @@ hr {
 	grid-row: span 3;
 	position: static;
 	margin: 0;
-	padding-top: 28px;
+	padding-top: 1.75rem;
 	text-wrap: wrap;
 }
 .prose > h2::before {
@@ -206,44 +206,44 @@ hr {
 	position: absolute;
 	left: 0;
 	right: 0;
-	margin-top: -28px;
+	margin-top: -1.75rem;
 	border-top: 1px solid var(--rule);
 }
 .prose > h2 + * {
 	margin-top: 0;
-	padding-top: 28px;
+	padding-top: 1.75rem;
 }
-.prose > :has(+ h2) { margin-bottom: 48px; }
+.prose > :has(+ h2) { margin-bottom: 3rem; }
 /* About 72 characters a line in English. Tables and images keep the full column. */
 :root:not(:lang(zh)) :is(.key-finding, .right-column > p, .prose > :is(p, ul, ol, blockquote):not(:has(img)), .noted > :is(p, ul, ol)) {
 	box-sizing: border-box;
-	max-width: 600px;
+	max-width: 37.5rem;
 }
 /* A claim with its source or caveat beside it: left column on wide screens, right below it on phones. */
 .noted { position: relative; }
 .noted > :not(aside) { margin-block: 0; }
 .noted > aside {
 	position: absolute;
-	top: 4px;
-	left: calc(-200px - var(--gutter));
-	width: 200px;
+	top: 0.25rem;
+	left: calc(-12.5rem - var(--gutter));
+	width: 12.5rem;
 	color: var(--muted);
-	font-size: 16px;
+	font-size: 1rem;
 	line-height: 1.5;
 }
 .noted > aside strong { display: block; color: var(--ink); }
 /* Clear the section title when the claim opens a section. */
-.prose > h2 + .noted > aside { top: 72px; }
-@media (max-width: 720px) {
+.prose > h2 + .noted > aside { top: 4.5rem; }
+@media (max-width: 45em) {
 	.prose { display: block; }
-	.prose > h2 + * { padding-top: 12px; }
+	.prose > h2 + * { padding-top: 0.75rem; }
 	/* Margins collapse here, unlike in the grid above. */
-	.prose > :not(h2) + h3 { margin-top: 36px; }
+	.prose > :not(h2) + h3 { margin-top: 2.25rem; }
 	.noted > aside {
 		position: static;
 		width: auto;
-		margin-top: 10px;
-		padding-left: 14px;
+		margin-top: 0.625rem;
+		padding-left: 0.875rem;
 		border-left: 1px solid var(--rule);
 	}
 }

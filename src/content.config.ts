@@ -43,6 +43,7 @@ const projects = defineCollection({
 			updatedDate: z.coerce.date().optional(),
 			coverImage: image().optional(),
 			coverAlt: z.string().optional(),
+			coverCaption: z.string().optional(),
 			heroImage: z.optional(image()),
 			ogImage: z.optional(image()),
 			// Lower number = shown first on /projects

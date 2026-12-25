@@ -10,6 +10,7 @@ pubDate: '2026-12-13'
 updatedDate: '2026-12-25'
 coverImage: ../../assets/pantry-desktop-en.jpg
 coverAlt: 'The Shicang cloud version on a desktop, with sample data: 14 food items on two wooden shelves, with purchase and expiry dates, days left, price and quantity'
+coverCaption: 'Sample data.'
 order: 0
 draft: false
 ---

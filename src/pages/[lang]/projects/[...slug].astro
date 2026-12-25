@@ -17,9 +17,9 @@ export async function getStaticPaths() {
 type Props = { project: CollectionEntry<'projects'>; lang: ChineseLocale; alternates: Alternates };
 
 const { project, lang, alternates } = Astro.props;
-const { Content } = await render(project);
+const { Content, headings } = await render(project);
 ---
 
-<ProjectLayout {...project.data} id={project.id} lang={lang} alternates={alternates}>
+<ProjectLayout {...project.data} id={project.id} lang={lang} alternates={alternates} headings={headings}>
 	<Content />
 </ProjectLayout>

@@ -1,0 +1,43 @@
+---
+import type { MarkdownHeading } from 'astro';
+import { type Locale, TOC_LABELS } from '../i18n';
+
+interface Props {
+	headings: MarkdownHeading[];
+	lang: Locale;
+	/** Sections that follow the Markdown body. */
+	extra?: { slug: string; text: string }[];
+}
+
+const { headings, lang, extra = [] } = Astro.props;
+const sections = headings.filter(({ depth }) => depth === 2);
+---
+
+{/* Short pages are quicker to scroll than to navigate. */}
+{sections.length >= 5 && (
+	<nav class="archive-row" aria-labelledby="contents">
+		<div class="meta" id="contents">{TOC_LABELS[lang]}</div>
+		<ol>
+			{[...sections, ...extra].map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+		</ol>
+	</nav>
+)}
+<style>
+	nav { margin-bottom: 2.25rem; }
+	ol {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 1.5rem;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+		font-size: var(--small);
+	}
+	a {
+		display: inline-block;
+		padding-block: 0.125rem;
+		color: var(--green);
+		text-decoration: underline;
+	}
+	a:hover { color: var(--ink); }
+</style>
