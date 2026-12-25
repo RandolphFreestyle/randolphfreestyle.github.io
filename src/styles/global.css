@@ -23,6 +23,7 @@ body {
 	color: var(--ink);
 	font: 20px/1.6 var(--font-body);
 	overflow-wrap: anywhere;
+	text-autospace: normal;
 }
 body > header, main, body > footer {
 	width: min(928px, 100% - 40px);
@@ -103,6 +104,7 @@ a:hover { color: var(--ink); }
 	outline-offset: 3px;
 }
 p { margin: 0 0 20px; }
+p, li, blockquote { text-wrap: pretty; }
 .table-wrap {
 	overflow-x: auto;
 }
@@ -185,8 +187,9 @@ hr {
 .prose > :last-child, .prose :is(li, blockquote) > :last-child { margin-bottom: 0; }
 .prose :is(ul, ol) { padding-left: 1.25em; }
 .prose li + li { margin-top: 8px; }
+/* Sit closer to the text below than to the text above. */
 .prose > h3 {
-	margin-top: 12px;
+	margin-block: 20px 10px;
 	line-height: 32px;
 }
 .prose > h2 {
@@ -211,6 +214,11 @@ hr {
 	padding-top: 28px;
 }
 .prose > :has(+ h2) { margin-bottom: 48px; }
+/* About 72 characters a line in English. Tables and images keep the full column. */
+:root:not(:lang(zh)) :is(.key-finding, .right-column > p, .prose > :is(p, ul, ol, blockquote):not(:has(img)), .noted > :is(p, ul, ol)) {
+	box-sizing: border-box;
+	max-width: 600px;
+}
 /* A claim with its source or caveat beside it: left column on wide screens, right below it on phones. */
 .noted { position: relative; }
 .noted > :not(aside) { margin-block: 0; }
@@ -229,6 +237,8 @@ hr {
 @media (max-width: 720px) {
 	.prose { display: block; }
 	.prose > h2 + * { padding-top: 12px; }
+	/* Margins collapse here, unlike in the grid above. */
+	.prose > :not(h2) + h3 { margin-top: 36px; }
 	.noted > aside {
 		position: static;
 		width: auto;
