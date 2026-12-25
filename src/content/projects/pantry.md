@@ -16,7 +16,7 @@ draft: false
 
 ## Background
 
-There was no record of the food at home that anyone could check at any time: what we had, where it was, and when it would expire all lived in our heads. Shicang (食藏, "food store"; shown as "Pantry" in its English interface) solves that information problem, with the goal of cutting food waste and unnecessary spending.
+There was no record of the food at home that anyone could check at any time: what we had, where it was, and when it would expire all lived in our heads. Shicang (食藏, "food store"; shown as "Pantry" in its English interface) solves that information problem, with the goal of cutting food waste and unnecessary spending. The idea started with a box of instant noodles; [that story is a separate post](/blog/unseen-noodles/).
 
 The first version only worked on the home network. But the moment you most need to check the pantry is when you are standing in the supermarket wondering what is left at home. So the second version moved it to the cloud.
 
@@ -32,7 +32,7 @@ The first version only worked on the home network. But the moment you most need 
 ## Features
 
 - **Storage zones**: room temperature, fridge and freezer, with search and filtering by zone;
-- **Expiry tracking**: each item shows the days left, with filters for "expires within 7 days", "expired" and "date missing";
+- **Expiry tracking**: each item shows the days left (there are no push reminders), with filters for "expires within 7 days", "expired" and "date missing";
 - **Bulk entry from receipts**: paste a shopping receipt line by line or import JSON, and check items and totals before saving;
 - **Purchase history**: search past purchases by store, date or item. Typing a food name in the main search box also lists each earlier purchase with its date, store, quantity, amount paid and unit price, and tapping one opens the receipt. Food added one at a time is recorded too if you enter the store, and older items can have their purchase added later;
 - **Item photos**: no need to take one: pick from candidate images found online. Your own photos can still be uploaded, and are compressed to WebP in the browser first;
