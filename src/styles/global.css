@@ -129,8 +129,9 @@ img {
 	max-width: 100%;
 	height: auto;
 }
-/* Screenshots have white edges; keep them from bleeding into the paper colour. */
-main img:not([src$=".svg"]) { box-sizing: border-box; border: 1px solid var(--rule); }
+/* Cover screenshots have white edges; keep them from bleeding into the paper colour.
+   Images in .prose are letterboxed by max-height, so a border there would frame empty space. */
+main img:not(.prose img) { box-sizing: border-box; border: 1px solid var(--rule); }
 .prose img {
 	max-height: min(600px, 70vh);
 	object-fit: contain;
