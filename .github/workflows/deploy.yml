@@ -16,10 +16,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7
-      - name: Install, build, check, and upload
+      - name: Install, build, check, test, and upload
         uses: withastro/action@v6
         with:
-          build-cmd: ZH_COMMON_FONTS=1 npm run build && node scripts/check-dist.mjs
+          build-cmd: ZH_COMMON_FONTS=1 npm run build -- --force && node scripts/check-dist.mjs && npm test
 
   deploy:
     needs: build

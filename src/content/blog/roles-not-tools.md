@@ -79,7 +79,7 @@ Agents regularly ran out of quota mid-task. Because state was on disk, a fresh s
 
 From the task queue (19 Nov – 11 Dec 2026):
 
-| | Count |
+| Item | Count |
 | --- | --- |
 | Tasks queued | 29 |
 | Completed | 24 |

@@ -1,0 +1,40 @@
+---
+// GitHub Pages serves this file for every unknown address, so it cannot know the visitor's language: show both.
+import BaseHead from '../components/BaseHead.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { SITE_TITLE } from '../consts';
+import { LOCALE_META, sitePagePath } from '../i18n';
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<BaseHead title={`Page not found | ${SITE_TITLE}`} description="There is no page at this address." noindex />
+		<style>
+			h1 { margin-bottom: 1.25rem; }
+			.zh {
+				margin-top: 2rem;
+				font-size: 1.125rem;
+				line-height: 1.8;
+			}
+		</style>
+	</head>
+	<body>
+		<Header current="en" alternates={{}} />
+		<main>
+			<div class="archive-row">
+				<div class="right-column">
+					<h1>Page not found</h1>
+					<p>There is no page at this address. The link may be mistyped, or the page may have moved.</p>
+					<p><a href={sitePagePath('en', 'home')}>Go to the home page</a></p>
+					<div class="zh" lang={LOCALE_META['zh-hans'].htmlLang}>
+						<p>这个网址没有对应的页面。可能是链接写错了，也可能是页面换了位置。</p>
+						<p><a href={sitePagePath('zh-hans', 'home')}>回到中文首页</a></p>
+					</div>
+				</div>
+			</div>
+		</main>
+		<Footer lang="en" />
+	</body>
+</html>

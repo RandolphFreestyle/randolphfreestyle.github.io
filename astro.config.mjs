@@ -6,7 +6,8 @@ import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 import { zhFonts } from './scripts/zh-fonts.mjs';
 
-/** Wrap every Markdown-generated <table> in <div class="table-wrap"> for horizontal scrolling on narrow viewports. */
+/** Wrap every Markdown-generated <table> in <div class="table-wrap"> for horizontal scrolling on narrow viewports.
+ *  It takes focus so the arrow keys can scroll it too, like Astro's code blocks. */
 const wrapTablesPlugin = {
 	name: 'wrap-tables',
 	element: {
@@ -16,7 +17,7 @@ const wrapTablesPlugin = {
 			return {
 				type: 'element',
 				tagName: 'div',
-				properties: { className: ['table-wrap'] },
+				properties: { className: ['table-wrap'], tabIndex: 0 },
 				children: [node],
 			};
 		},

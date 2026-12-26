@@ -18,6 +18,8 @@ interface Props {
 	lang?: Locale;
 	alternates?: Alternates;
 	htmlLang?: string;
+	/** For pages without an address of their own, such as the 404 page. */
+	noindex?: boolean;
 }
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -38,6 +40,7 @@ const {
 	lang = 'en',
 	alternates = {},
 	htmlLang,
+	noindex = false,
 } = Astro.props;
 const alternateLinks = Object.entries(alternates) as [Locale, string][];
 const imagePath = typeof image === 'string' ? image : image.src;
@@ -73,7 +76,7 @@ const zhLatinFontCss =
 {zhLatinFontCss && <style set:html={zhLatinFontCss} />}
 
 <!-- Canonical URL -->
-<link rel="canonical" href={canonicalURL} />
+{noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalURL} />}
 {
 	alternateLinks.length > 1 && (
 		<>
