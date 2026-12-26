@@ -76,7 +76,7 @@ const en: Demo = {
 				{
 					lane: 'me',
 					text: 'This was before the task queue. Management reviews the deletion plan and delegates approval to me. I approve each batch.',
-					adds: [{ name: 'Approved list', detail: 'What may be deleted' }, { name: 'Backups', detail: 'Every page, before deletion' }],
+					adds: [{ name: 'Approved list', detail: 'What may be deleted' }, { name: 'Backups', detail: 'Text of every page, before deletion' }],
 				},
 				{ lane: 'gpt', text: 'GPT deletes duplicates on the Chinese site. Checkbox selections carry over between pages of results.' },
 				{ lane: 'gpt', text: 'GPT reports the batch complete.', adds: [{ name: 'GPT’s report', detail: 'Batch complete' }] },
@@ -128,10 +128,10 @@ const en: Demo = {
 					adds: [{ name: 'Task', detail: 'Six summaries, one line each' }],
 				},
 				{ lane: 'gpt', text: 'GPT makes the edits. The task executes cleanly.', adds: [{ name: 'Edits', detail: 'Clean' }] },
-				{ lane: 'claude', text: 'Claude reviews the change, and it passes.', adds: [{ name: 'Review', detail: 'Passed' }] },
+				{ lane: 'gpt', text: 'GPT reads the pages back. Everything matches the task.', adds: [{ name: 'Read-back', detail: 'Matches the task' }] },
 				{
 					lane: 'me',
-					text: 'Days later I check the live pages. The duplicate is still there.',
+					text: 'Days later Claude and I both look at the live pages. The duplicate is still there.',
 					adds: [{ name: 'Live page', detail: 'Duplicate still shown', bad: true }],
 					stop: 'Still on the live page',
 				},
@@ -147,8 +147,8 @@ const en: Demo = {
 			label: '4. The reviewer was wrong too',
 			steps: [
 				{
-					lane: 'me',
-					text: 'My scan of the live site uses a case-sensitive pattern. It mistakes a sentence in the body text for a specification field.',
+					lane: 'claude',
+					text: 'Claude scans the live site with a case-sensitive pattern. It mistakes a sentence in the body text for a specification field, and I miss it too.',
 					adds: [{ name: 'Scan', detail: 'Reports a specification field' }],
 				},
 				{ lane: 'claude', text: 'Claude writes the follow-up task from that scan.', adds: [{ name: 'Task', detail: 'Based on the scan' }] },
@@ -228,7 +228,7 @@ const zhHans: Demo = {
 				{
 					lane: 'me',
 					text: '这时还没有任务队列。管理层审阅删除计划并授权给我，每一批由我审批。',
-					adds: [{ name: '批准清单', detail: '哪些可以删' }, { name: '备份', detail: '每个页面删除前都有' }],
+					adds: [{ name: '批准清单', detail: '哪些可以删' }, { name: '备份', detail: '每个页面的文字资料，删除前都有' }],
 				},
 				{ lane: 'gpt', text: 'GPT 在中文站删除重复项。勾选状态会在结果翻页之间保留下来。' },
 				{ lane: 'gpt', text: 'GPT 报告这一批已完成。', adds: [{ name: 'GPT 的报告', detail: '这一批已完成' }] },
@@ -280,10 +280,10 @@ const zhHans: Demo = {
 					adds: [{ name: '任务', detail: '六个摘要，各删一行' }],
 				},
 				{ lane: 'gpt', text: 'GPT 完成修改，执行干净。', adds: [{ name: '修改', detail: '没有异常' }] },
-				{ lane: 'claude', text: 'Claude 审核改动，通过。', adds: [{ name: '审核', detail: '通过' }] },
+				{ lane: 'gpt', text: 'GPT 回读页面，结果和任务一致。', adds: [{ name: '回读', detail: '和任务一致' }] },
 				{
 					lane: 'me',
-					text: '几天后我去看线上页面，重复的那行还在。',
+					text: '几天后 Claude 和我都看了线上页面，重复的那行还在。',
 					adds: [{ name: '线上页面', detail: '仍显示重复内容', bad: true }],
 					stop: '线上还在',
 				},
@@ -299,8 +299,8 @@ const zhHans: Demo = {
 			label: '4. 审核者也会错',
 			steps: [
 				{
-					lane: 'me',
-					text: '我扫描线上网站时用的模式区分大小写，把正文里的一句话误认成了规格字段。',
+					lane: 'claude',
+					text: 'Claude 扫描线上网站时用的模式区分大小写，把正文里的一句话误认成了规格字段，我也没看出来。',
 					adds: [{ name: '扫描结果', detail: '报告有规格字段' }],
 				},
 				{ lane: 'claude', text: 'Claude 根据这次扫描写后续任务。', adds: [{ name: '任务', detail: '依据是这次扫描' }] },

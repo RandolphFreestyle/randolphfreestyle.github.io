@@ -1,14 +1,14 @@
 ---
 title: "Rectifying a B2B Export Website with a Multi-AI Workflow"
-description: "I led the cleanup of an OEM manufacturer's English and Chinese product sites, cutting each from 218 listings to 38 product pages with nothing deleted by mistake. AI agents planned, executed and reviewed the work, and every backend change was checked against a before/after diff."
+description: "I led the cleanup of an OEM manufacturer's English and Chinese product sites, cutting each from 218 listings to 37 product pages with nothing deleted by mistake. AI agents planned, executed and reviewed the work, with the closest review on deletions, large batches and public wording."
 pubDate: 2026-12-13
-updatedDate: '2026-12-25'
+updatedDate: '2026-12-26'
 role: "Project Lead · AI-Assisted Workflow Designer"
 stack: ["project management", "AI agents", "data integrity", "QA"]
 status: "archived"   
 models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini 4 Neon"]   
-aiScope: "Claude planned the tasks and reviewed every change; GPT carried them out; Gemini only drafted copy, with no backend access."
-verification: "Every backend change checked against a before/after diff, with JSON backups."
+aiScope: "Claude planned the tasks and reviewed changes by risk; GPT carried them out; Gemini only drafted copy, with no backend access."
+verification: "Edits read back after saving. Deletions, batches over 10 pages and public wording reviewed against before/after data; single-page, single-field edits spot-checked."
 order: 2
 ---
 
@@ -28,19 +28,19 @@ I split the work by role, not by tool. I decided and approved. A planner turned 
 
 ![Diagram of the workflow: the human approves, the planner writes a task with pass/fail checks, the executor runs it, and a fresh verifier session checks the before/after diff. All roles share state through files on disk: AGENTS.md, TASKS.md, handoff notes and JSON backups.](../../assets/roles-not-tools-workflow.svg)
 
-The full workflow, the five incidents it caught, and where it fell short are in [Roles, Not Tools](/blog/roles-not-tools/).
+The full workflow, five incidents along the way, and where it fell short are in [Roles, Not Tools](/blog/roles-not-tools/).
 
 ## Results
 
 <div class="noted">
 
-- **Catalogue:** each site went from 218 product listings to 38 product pages over two rounds of deletion (218 → 135 → 38), removing 180 duplicate or unsupportable listings per site with nothing deleted by mistake.
+- **Catalogue:** each site went from 218 product listings to 37 product pages. 183 duplicate, unsupportable or out-of-range listings per site were deleted in six approved batches, with nothing deleted by mistake, and two new pages were added.
 - **Structure:** products rebuilt into three top-level categories with subcategories. The homepage category cards now show real category descriptions instead of a random product's summary.
-- **Compliance:** certification and regulatory claims removed wherever no document supported them. Going through the scanned company documents also turned up a real regulatory filing for one product line, which gave the site a claim it could make.
+- **Compliance:** certification and regulatory claims removed wherever no document supported them.
 - **Consistency:** brand fields unified across 72 pages. Misleading trade terms such as a wrongly listed L/C payment option were cleared. Product attributes were made consistent across both sites.
 - **New content:** new product pages, a factory/OEM page, and exhibition news in both languages.
 
-<aside><strong>Evidence</strong> Every page was backed up before deletion, and each batch was checked ID by ID. <a href="/blog/roles-not-tools/#what-the-records-show">What the records show</a></aside>
+<aside><strong>Evidence</strong> The text data of every page was saved as JSON before deletion (images were not all copied), and each batch was checked ID by ID. <a href="/blog/roles-not-tools/#what-the-records-show">What the records show</a></aside>
 
 </div>
 
@@ -57,4 +57,6 @@ Get a single product master sheet, owned by the sales team, signed off before to
 
 ## Takeaway
 
-AI agents did the work quickly. The project only worked because the rules were written down, each agent's scope was narrow, and every claim of success had to survive a diff.
+AI agents did the work quickly. The project only worked because the rules were written down, each agent's scope was narrow, and a claim of success counted only with evidence behind it.
+
+*Corrected on 26 December 2026 against the original records: the final page and deletion counts, the scope of review and backups, and a compliance result that should not have been listed.*

@@ -3,7 +3,7 @@ title: "Roles, Not Tools: Running AI Agents on a Live Website Without Losing Con
 description: "A human-supervised multi-agent workflow I designed and ran for six weeks to clean up a manufacturer's bilingual corporate website. What worked, what broke, and what I'd automate next."
 pubDate: 2026-12-15
 updatedDate: 2026-12-26
-keyFinding: "Of 29 queued tasks, 6 hit a stop condition at least once. Nothing was deleted by mistake during the cleanup. The checks still had a gap: one edit passed review but changed a field visitors never see."
+keyFinding: "Of 29 queued tasks, 6 hit a stop condition at least once. Nothing was deleted by mistake during the cleanup. The checks still had a gap: one edit passed its checks but changed a field visitors never see."
 ---
 
 import WorkflowDemo from '../../components/WorkflowDemo.astro';
@@ -97,7 +97,7 @@ From the task queue (19 Nov – 11 Dec 2026):
 
 <div class="noted">
 
-Before the queue existed, duplicate listings were removed in batches. Management reviewed the deletion plan and delegated approval to me, and I approved each batch separately. The first round, on 12–13 November, took each language version from 218 listings to 135. By late November each version was down to 38 product pages. Every page was backed up before deletion, and each batch was reconciled ID by ID against the approved list.
+Before the queue existed, duplicate listings were removed in batches. Management reviewed the deletion plan and delegated approval to me, and I approved each batch separately. The first round, on 12–13 November, took each language version from 218 listings to 135. By late November each version was down to 37 product pages. The text data of every page was saved before deletion, though not every image, and each batch was reconciled ID by ID against the approved list.
 
 <aside><strong>Outcome</strong> What the cleanup delivered, beyond these counts: <a href="/projects/b2b-website-rectification/#results">project results</a></aside>
 
@@ -125,7 +125,7 @@ A pre-publish check flagged text on the homepage. The executor had read the live
 
 ### 3. Correct change, zero effect
 
-One task removed a duplicated line from six product summaries. It executed cleanly and passed review. Days later I checked the live pages and the duplicate was still there. The template never displays that summary field. What visitors see comes from other fields.
+One task removed a duplicated line from six product summaries. It executed cleanly, and the read-back matched the task. Days later Claude and I both looked at the live pages, and the duplicate was still there. The template never displays that summary field. What visitors see comes from other fields.
 
 The workflow verified that the task was done right. Nobody verified that it was the right task.
 
@@ -135,7 +135,7 @@ The workflow verified that the task was done right. Nobody verified that it was 
 
 <div class="noted">
 
-The follow-up task paused on its first run. My own scan of the live site, which the task was based on, used a case-sensitive pattern. It mistook a sentence in the body text for a specification field. The executor found that the page did not match the task's description and stopped, as the task told it to.
+The follow-up task paused on its first run. The task was based on Claude's scan of the live site, which I had looked over too. The scan used a case-sensitive pattern and mistook a sentence in the body text for a specification field. Neither of us noticed. The executor found that the page did not match the task's description and stopped, as the task told it to.
 
 <aside><strong>Follow-up</strong> I later tested two separate reviewers on the same code: <a href="/blog/review-meeting-room/">Two AIs Reviewing Code</a></aside>
 
@@ -175,7 +175,7 @@ Being specific about what this is not:
 | Planned | Status |
 | --- | --- |
 | A fixed review script run on every task: field-level diff against the allowed list, banned-claims list, read-back equals expected value | Planned |
-| Route by risk: read-only and low-risk edits skip the full loop | Planned |
+| Route by risk: read-only and low-risk edits skip the full loop (so far only the review varies with risk) | Planned |
 | Scripted dispatch: the planner calls the executor directly; a human approves only listed actions | Planned |
 | Two planners drafting independently for large changes, then compared | Planned |
 | Reproduce the five incidents against a mock admin panel as test cases | Planned |
@@ -185,3 +185,5 @@ The last item is the one I care about most. These five failures are a ready-made
 ---
 
 *Confidentiality: this case study is based on a real project. The company, platform, products, domains, people and backend details are withheld. No real contact details, IDs or screenshots are shown.*
+
+*Corrected on 26 December 2026 against the original records: each site ended with 37 product pages, not 38; the backups covered text, not every image; and incidents 3 and 4 now credit Claude's check and scan as well as mine. The edit in incident 3 passed its read-back; I found no record of a separate review.*
