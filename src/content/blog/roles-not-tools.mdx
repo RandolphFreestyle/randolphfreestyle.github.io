@@ -2,9 +2,11 @@
 title: "Roles, Not Tools: Running AI Agents on a Live Website Without Losing Control"
 description: "A human-supervised multi-agent workflow I designed and ran for six weeks to clean up a manufacturer's bilingual corporate website. What worked, what broke, and what I'd automate next."
 pubDate: 2026-12-15
-updatedDate: 2026-12-25
+updatedDate: 2026-12-26
 keyFinding: "Of 29 queued tasks, 6 hit a stop condition at least once. Nothing was deleted by mistake during the cleanup. The checks still had a gap: one edit passed review but changed a field visitors never see."
 ---
+
+import WorkflowDemo from '../../components/WorkflowDemo.astro';
 
 ## Overview
 
@@ -49,6 +51,10 @@ The idea behind it: **roles define responsibilities; models fill roles.** In pra
 
 ### Task lifecycle
 
+Pick the normal run, or one of the [five things that went wrong](#five-things-that-went-wrong-and-how-they-were-caught) below, and step through it. It replays what this post describes; no AI is running.
+
+<WorkflowDemo lang="en">
+
 ```
 Me (goal + approval)
   → Claude writes task Tn into a shared queue file
@@ -62,6 +68,8 @@ Me (goal + approval)
   → I ask the vendor to publish
   → Claude spot-checks the live site
 ```
+
+</WorkflowDemo>
 
 ### State lives in files, not in chat
 
