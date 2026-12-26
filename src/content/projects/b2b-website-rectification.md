@@ -34,7 +34,7 @@ The full workflow, five incidents along the way, and where it fell short are in 
 
 <div class="noted">
 
-- **Catalogue:** each site went from 218 product listings to 37 product pages. 183 duplicate, unsupportable or out-of-range listings per site were deleted in six approved batches, with nothing deleted by mistake, and two new pages were added. In the first round I approved 83 of the 155 groups I reviewed and held back the rest until the business team had confirmed them.
+- **Catalogue:** each site went from 218 product listings to 37 product pages. 183 duplicate, unsupportable or out-of-range listings per site were deleted in six approved batches, with nothing deleted by mistake, and two new pages were added. In the first round I reviewed 155 groups, each being the English and Chinese page of one product. I approved 83 and held back the rest until the business team had confirmed them.
 - **Structure:** products rebuilt into three top-level categories with subcategories. The homepage category cards now show real category descriptions instead of a random product's summary.
 - **Compliance:** certification and regulatory claims removed wherever no document supported them.
 - **Consistency:** brand fields unified across 72 pages. Misleading trade terms such as a wrongly listed L/C payment option were cleared. Product attributes were made consistent across both sites.

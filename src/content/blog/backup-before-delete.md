@@ -25,7 +25,7 @@ Once it had stopped, I came at it from the other end: if a page did get deleted 
 
 The admin panel keeps a list of deleted products, pages can be restored from it, and the vendor confirmed that the list is never emptied. So the first way back from a wrong deletion would be that list, not pasting a page together again from my copy. My own backup was mainly for looking up what a page used to say, and for rebuilding the content if the panel could not restore it. For both, the text matters most.
 
-So I gave up on backing up the images. Of the 185 groups I had approved 83 so far, or 166 pages. GPT saved the complete JSON for each one, and finished that evening.
+So I gave up on backing up the images. Of the 185 groups I had reviewed 155 so far and approved 83, or 166 pages. GPT saved the complete JSON for each one, and finished that evening.
 
 The price was that if the panel ever failed to restore a page, its images might be gone as well.
 
