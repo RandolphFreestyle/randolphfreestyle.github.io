@@ -187,6 +187,26 @@ function inspectFeed(file) {
 	}
 }
 
+// Versions of one post are grouped by path, so they must agree on kind and
+// share a default version. Neither mistake breaks the build.
+function inspectBlog() {
+	const dir = 'src/content/blog';
+	const kinds = new Map();
+	for (const path of readdirSync(dir, { recursive: true })) {
+		if (!/\.mdx?$/.test(path)) continue;
+		const front = readFileSync(join(dir, path), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+		const kind = front.match(/^kind:\s*["']?(\w+)/m)?.[1] ?? 'post';
+		kinds.set(path.replaceAll('\\', '/').replace(/\.mdx?$/, ''), kind);
+	}
+	for (const [id, kind] of kinds) {
+		const slug = id.replace(/^zh-han[st]\//, '');
+		if (slug === id) continue;
+		const original = kinds.get(slug);
+		if (!original) fail(dir + '/' + id, 'no default version, move it to ' + dir + '/ if it has one language');
+		else if (original !== kind) fail(dir + '/' + id, 'kind is ' + kind + ' but the default version is ' + original);
+	}
+}
+
 // Collect targets before following cross-page anchors.
 for (const file of files) {
 	if (!/\.(html|svg)$/.test(file)) continue;
@@ -199,6 +219,7 @@ for (const file of pages) inspectPage(file);
 for (const file of files) if (file.endsWith('.css')) checkCss(file, read(file));
 inspectSitemap('sitemap-index.xml', true);
 for (const file of ['rss.xml', 'zh-hans/rss.xml']) inspectFeed(file);
+inspectBlog();
 
 if (errors.size) {
 	for (const error of errors) console.error(error);
