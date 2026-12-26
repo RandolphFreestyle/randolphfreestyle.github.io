@@ -11,6 +11,8 @@ const files = new Set(readdirSync(root, { recursive: true, withFileTypes: true }
 const pages = [...files].filter(file => file.endsWith('.html'));
 const ids = new Map();
 const errors = new Set();
+const warnings = [];
+const maxSlices = 12;
 const read = file => readFileSync(join(root, file), 'utf8');
 const fail = (file, problem) => errors.add(file + ': ' + problem);
 
@@ -92,6 +94,9 @@ function inspectPage(file) {
 			check(file, attrs.content ?? '', 'social image');
 		}
 	}
+	// New text falls back to the large original slices, so nothing breaks, but the page slowly gets heavier.
+	const slices = new Set(read(file).match(/fonts\.randolphfreestyle\.com\/kinghwa\/[a-f0-9]{64}/g)).size;
+	if (slices > maxSlices) warnings.push(file + ' downloads up to ' + slices + ' KingHwa slices');
 	if (headings !== 1) fail(file, 'expected one h1, got ' + headings);
 	if (!title.trim()) fail(file, 'missing or empty title');
 }
@@ -221,6 +226,11 @@ inspectSitemap('sitemap-index.xml', true);
 for (const file of ['rss.xml', 'zh-hans/rss.xml']) inspectFeed(file);
 inspectBlog();
 
+if (warnings.length) {
+	// GitHub Actions shows ::warning:: lines on the run page. This never blocks a deploy.
+	console.log('::warning::Chinese pages are getting heavy: ' + warnings.join('; ') +
+		'. Run scripts/build-common-fonts, then upload the new slices.');
+}
 if (errors.size) {
 	for (const error of errors) console.error(error);
 	process.exitCode = 1;
