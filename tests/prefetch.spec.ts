@@ -1,4 +1,10 @@
-import { expect, test } from '@playwright/test';
+import { type BrowserContext, expect, test } from '@playwright/test';
+
+// Keep results independent of the font CDN.
+const blockExternal = (context: BrowserContext) =>
+	context.route((url) => url.hostname !== 'localhost', (route) => route.abort());
+
+test.beforeEach(({ context }) => blockExternal(context));
 
 test('every page tells the browser to prerender its links, except the language switch', async ({ page }) => {
 	for (const path of ['/', '/zh-hans/blog/roles-not-tools/', '/404.html']) {
@@ -28,11 +34,14 @@ test('browsers that cannot prerender fetch the pages behind visible links, once 
 
 test('the cover image loads first and suits the screen', async ({ browser }) => {
 	const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3 });
+	await blockExternal(context);
 	const page = await context.newPage();
 	await page.goto('http://localhost:4321/zh-hans/projects/pantry/');
 	const cover = page.locator('figure img');
 	await expect(cover).toHaveAttribute('fetchpriority', 'high');
 	await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.currentSrc)).toContain('.avif');
+	// A broken image reports a width of 0, so check that it decoded before checking its size.
+	await expect.poll(() => cover.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
 	expect(await cover.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeLessThanOrEqual(360);
 	await context.close();
 });
