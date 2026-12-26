@@ -28,6 +28,8 @@ const wrapTablesPlugin = {
 export default defineConfig({
 	site: 'https://randolphfreestyle.com',
 	trailingSlash: 'always',
+	// Under 3 KB compressed on the largest page: cheaper than another round trip before the first paint.
+	build: { inlineStylesheets: 'always' },
 	markdown: {
 		processor: satteri({
 			hastPlugins: [wrapTablesPlugin],

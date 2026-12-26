@@ -6,6 +6,7 @@ import type { ImageMetadata } from 'astro';
 import { SITE_TITLE, ZH_HANS_RSS_TITLE } from '../consts';
 import { Font } from 'astro:assets';
 import { type Alternates, LOCALE_META, type Locale, rssPath } from '../i18n';
+import Prefetch from './Prefetch.astro';
 import { getZhLatinFontCss } from '../lib/zh-latin-fonts';
 
 interface Props {
@@ -66,6 +67,7 @@ const zhLatinFontCss =
 	href={new URL(rssPath(lang), Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
+<Prefetch />
 
 <Font cssVariable="--font-heading" />
 <Font cssVariable="--font-body" preload={[{ weight: 400, style: 'normal', subset: 'latin' }]} />

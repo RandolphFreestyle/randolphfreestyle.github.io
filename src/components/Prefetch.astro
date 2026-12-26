@@ -1,0 +1,41 @@
+---
+// Gets the next page ready before it is asked for.
+// Chrome and Edge render it in the background once a link is hovered or pressed. Safari and Firefox cannot, so they
+// fetch the HTML of visible links into the HTTP cache, which GitHub Pages lets them keep for 10 minutes.
+// Language links are left out: LocaleRedirect must run after the click has stored the choice.
+const rules = {
+	prerender: [{
+		where: {
+			and: [
+				{ href_matches: '/*' },
+				{ not: { href_matches: '/*.xml' } },
+				{ not: { selector_matches: '[data-set-lang], [href^="#"]' } },
+			],
+		},
+		eagerness: 'moderate',
+	}],
+};
+---
+
+<script is:inline type="speculationrules" set:html={JSON.stringify(rules)} />
+<script is:inline>
+	// Not a check for speculation rules: Safari 27.3 reports support but cannot prerender.
+	if (!('prerendering' in document) && 'IntersectionObserver' in window) {
+		addEventListener('load', function () {
+			var seen = [location.pathname];
+			var observer = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (!entry.isIntersecting) return;
+					var link = entry.target;
+					observer.unobserve(link);
+					if (seen.indexOf(link.pathname) >= 0) return;
+					seen.push(link.pathname);
+					fetch(link.pathname, { priority: 'low' }).catch(function () {});
+				});
+			});
+			document.querySelectorAll('a[href^="/"]:not([data-set-lang])').forEach(function (link) {
+				if (link.pathname.slice(-1) === '/') observer.observe(link);
+			});
+		});
+	}
+</script>

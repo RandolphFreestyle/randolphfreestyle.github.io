@@ -1,6 +1,6 @@
 ---
-import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
+import Cover from './Cover.astro';
 import { htmlLangFor, LOCALE_META, PROJECT_LABELS, type Locale, type SitePageLocale } from '../i18n';
 import FormattedDate from './FormattedDate.astro';
 
@@ -28,7 +28,7 @@ const Heading = onHome ? 'h3' : 'h2';
 	<div>
 		<Heading class="project-title"><a href={href} lang={htmlLangFor(lang, title)}>{title}</a></Heading>
 		<p lang={htmlLangFor(lang, description)}>{description}</p>
-		{coverImage && <Image src={coverImage} width={680} densities={[1, 2]} alt={coverAlt ?? ''} />}
+		{coverImage && <div class="cover"><Cover src={coverImage} alt={coverAlt ?? ''} /></div>}
 		{verification && (
 			<p class="meta"><strong>{labels.verification}</strong> <span lang={htmlLangFor(lang, verification)}>{verification}</span></p>
 		)}
@@ -40,7 +40,7 @@ const Heading = onHome ? 'h3' : 'h2';
 	li { padding-block: 1.75rem; }
 	.project-title { font-size: 1.5rem; line-height: 1.4; }
 	p { margin: 0.625rem 0 0; }
-	img { margin: 1.125rem 0; }
+	.cover { margin: 1.125rem 0; }
 	strong { color: var(--ink); }
 	.active {
 		color: var(--green);
