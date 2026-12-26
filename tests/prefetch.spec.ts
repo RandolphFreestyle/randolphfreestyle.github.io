@@ -24,8 +24,10 @@ test('browsers that cannot prerender fetch the pages behind visible links, once 
 	});
 	await page.goto('/');
 	await expect.poll(() => fetched).toContain('/projects/');
+	const last = (await page.locator('main a[href^="/blog/"]:not([href="/blog/"])').last().getAttribute('href'))!;
+	expect(fetched).not.toContain(last);
 	await page.evaluate(() => scrollTo(0, document.body.scrollHeight));
-	await expect.poll(() => fetched).toContain('/blog/roles-not-tools/');
+	await expect.poll(() => fetched).toContain(last);
 	expect(new Set(fetched).size).toBe(fetched.length);
 	expect(fetched).not.toContain('/');
 	expect(fetched).not.toContain('/zh-hans/');

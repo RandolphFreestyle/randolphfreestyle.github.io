@@ -34,13 +34,14 @@ The full workflow, five incidents along the way, and where it fell short are in 
 
 <div class="noted">
 
-- **Catalogue:** each site went from 218 product listings to 37 product pages. 183 duplicate, unsupportable or out-of-range listings per site were deleted in six approved batches, with nothing deleted by mistake, and two new pages were added.
+- **Catalogue:** each site went from 218 product listings to 37 product pages. 183 duplicate, unsupportable or out-of-range listings per site were deleted in six approved batches, with nothing deleted by mistake, and two new pages were added. In the first round I approved 83 of the 155 groups I reviewed and held back the rest until the business team had confirmed them.
 - **Structure:** products rebuilt into three top-level categories with subcategories. The homepage category cards now show real category descriptions instead of a random product's summary.
 - **Compliance:** certification and regulatory claims removed wherever no document supported them.
 - **Consistency:** brand fields unified across 72 pages. Misleading trade terms such as a wrongly listed L/C payment option were cleared. Product attributes were made consistent across both sites.
 - **New content:** new product pages, a factory/OEM page, and exhibition news in both languages.
+- **Not recovered:** 14 image files across three products were damaged early on. The vendor could not restore them, the cause was never proved, and the pages now use new pictures.
 
-<aside><strong>Evidence</strong> The text data of every page was saved as JSON before deletion (images were not all copied), and each batch was checked ID by ID. <a href="/blog/roles-not-tools/#what-the-records-show">What the records show</a></aside>
+<aside><strong>Evidence</strong> The text data of every page was saved as JSON before deletion (images were not all copied), and each batch was checked ID by ID. <a href="/blog/roles-not-tools/#what-the-records-show">What the records show</a> · <a href="/blog/backup-before-delete/">Why only text</a></aside>
 
 </div>
 
@@ -59,4 +60,4 @@ Get a single product master sheet, owned by the sales team, signed off before to
 
 AI agents did the work quickly. The project only worked because the rules were written down, each agent's scope was narrow, and a claim of success counted only with evidence behind it.
 
-*Corrected on 26 December 2026 against the original records: the final page and deletion counts, the scope of review and backups, and a compliance result that should not have been listed.*
+*Corrected on 26 December 2026 against the original records: the final page and deletion counts, the scope of review and backups, and a compliance result that should not have been listed. Added the same day: the first-round approvals and the 14 damaged image files.*

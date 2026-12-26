@@ -183,6 +183,11 @@ const en: Demo = {
 				},
 				{ lane: 'me', text: 'I hand the change to the vendor.' },
 				{ lane: 'vendor', text: 'The vendor adds the numbers to the footer template.' },
+				{
+					lane: null,
+					text: 'Later, management points out that the Chinese site shows the number of a contact who exists only on the English site. Claude’s task had asked for both sites. The vendor corrects it.',
+					adds: [{ name: 'Chinese footer', detail: 'A number from the wrong site', bad: true }],
+				},
 			],
 			lesson: 'A successful save is not a successful change. Read back what was stored.',
 		},
@@ -335,6 +340,11 @@ const zhHans: Demo = {
 				},
 				{ lane: 'me', text: '我把这项改动转交给服务商。' },
 				{ lane: 'vendor', text: '服务商把号码加进页脚模板。' },
+				{
+					lane: null,
+					text: '后来管理层指出，中文站上有一个只属于英文站联系人的号码。Claude 写任务时要求两个站都加。服务商随后改正。',
+					adds: [{ name: '中文站页脚', detail: '号码加错了站', bad: true }],
+				},
 			],
 			lesson: '保存成功不等于改动成功。要把实际存下来的内容读回来。',
 		},

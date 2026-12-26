@@ -97,11 +97,15 @@ From the task queue (19 Nov – 11 Dec 2026):
 
 <div class="noted">
 
-Before the queue existed, duplicate listings were removed in batches. Management reviewed the deletion plan and delegated approval to me, and I approved each batch separately. The first round, on 12–13 November, took each language version from 218 listings to 135. By late November each version was down to 37 product pages. The text data of every page was saved before deletion, though not every image, and each batch was reconciled ID by ID against the approved list.
+Before the queue existed, duplicate listings were removed in batches. Management reviewed the deletion plan and delegated approval to me, and I approved each batch separately. The first round, on 12–13 November, took each language version from 218 listings to 135. For that round I went through 155 groups with their pictures, one group being the English and Chinese page of the same product. I approved 83 and held 72 back until the business team had confirmed them. By late November each version was down to 37 product pages. The text data of every page was saved before deletion, though not every image, and each batch was reconciled ID by ID against the approved list.
 
 <aside><strong>Outcome</strong> What the cleanup delivered, beyond these counts: <a href="/projects/b2b-website-rectification/#results">project results</a></aside>
 
 </div>
+
+Something was lost, though, before any of these rules existed. In early November three products were saved in an older version of the admin panel, and 14 of their image files stopped opening. The vendor judged the files damaged and beyond recovery. Whether that save caused it was never proved. From then on edits were saved only in the new panel, with the image IDs written down first.
+
+How I settled on text-only backups is a story of its own: [Know How You'd Restore Before You Decide What to Back Up](/blog/backup-before-delete/).
 
 These numbers come from my own records. They are not a benchmark, and I have no baseline to compare them with.
 
@@ -147,7 +151,20 @@ The follow-up task paused on its first run. The task was based on Claude's scan 
 
 To add two mobile numbers to the footer, GPT edited the phone field on the English site. The save succeeded. After a reload the field held the two existing landline numbers followed by a bare `+86`. The admin panel had cut the value at about 25 characters without an error. GPT restored the original value, confirmed the form matched the backup, and left the Chinese site untouched. I handed the change to the vendor, who added the numbers to the footer template.
 
+That brought a second mistake. The Chinese site's footer now showed the number of a contact who exists only on the English site, and management pointed it out on 25 December. Claude had written the task for both sites and missed a record from 19 November saying that the Chinese site has no such contact. I passed the request on without catching it either. The vendor has since corrected it. Phone changes now start from a table of person, number and site, and each site is checked separately.
+
 **Lesson:** a successful save is not a successful change. Read back what was stored.
+
+## A stop condition can be wrong too
+
+Stopping too easily has a cost as well. The task that unified the brand field across 72 pages said to stop on any mismatch. After 25 pages, one save did not take effect, and the remaining 47 pages, that one included, all waited. Nothing else on the page had changed. It only needed another try.
+
+Claude then split the stop condition in two:
+
+- **The save did not take effect, and no other field changed:** retry once. If it fails again, mark the page and carry on with the next.
+- **Another field changed:** stop at once.
+
+The same task stopped once more after that, because the platform had copied the new brand into a page's SEO description. That was a stop worth having: someone had to look before deciding the change was expected. All 72 pages ended up with the right value, 3 of which had it from the start.
 
 ## What I did and what the AI did
 
@@ -187,3 +204,5 @@ The last item is the one I care about most. These five failures are a ready-made
 *Confidentiality: this case study is based on a real project. The company, platform, products, domains, people and backend details are withheld. No real contact details, IDs or screenshots are shown.*
 
 *Corrected on 26 December 2026 against the original records: each site ended with 37 product pages, not 38; the backups covered text, not every image; and incidents 3 and 4 now credit Claude's check and scan as well as mine. The edit in incident 3 passed its read-back; I found no record of a separate review.*
+
+*Added the same day: how many groups I approved in the first round, the 14 damaged image files, the two-level stop condition, and what happened after incident 5.*
