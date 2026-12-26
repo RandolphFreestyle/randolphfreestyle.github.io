@@ -50,11 +50,12 @@ for (const v of versions) {
 		await expect(page.getByText(v.first).first()).toBeVisible();
 	});
 
-	test(`${v.path} is accessible on every step at phone and desktop widths`, async ({ page }) => {
-		await page.goto(v.path);
-		for (const width of [360, 1280]) {
-			await page.setViewportSize({ width, height: 900 });
-			for (let route = 0; route < 6; route++) {
+	// One test per route and width: together they take close to the 30 s limit even on a fast machine.
+	for (const width of [360, 1280]) {
+		for (let route = 0; route < 6; route++) {
+			test(`${v.path} route ${route} is accessible on every step at ${width}px`, async ({ page }) => {
+				await page.setViewportSize({ width, height: 900 });
+				await page.goto(v.path);
 				await page.getByRole('group', { name: v.group }).getByRole('radio').nth(route).check();
 				for (;;) {
 					const { violations } = await new AxeBuilder({ page }).include('.workflow-demo').analyze();
@@ -63,9 +64,9 @@ for (const v of versions) {
 					if (await button(page, v.again).isVisible()) break;
 					await button(page, v.next).click();
 				}
-			}
+			});
 		}
-	});
+	}
 }
 
 test('the whole demo works from the keyboard and announces each step', async ({ page }) => {
@@ -83,6 +84,9 @@ test('the whole demo works from the keyboard and announces each step', async ({ 
 	await page.keyboard.press('Enter');
 	await expect(page.locator('.workflow-demo [role=status]')).toContainText('Step 2 of 7');
 	await expect(button(page, 'Next step')).toBeFocused();
+	// A new route starts silent: no leftover step from the old one for a screen reader to find.
+	await page.getByRole('radio').nth(2).check();
+	await expect(page.locator('.workflow-demo [role=status]')).toBeEmpty();
 });
 
 test('a route the browser restored after a reload matches what is shown', async ({ page }) => {

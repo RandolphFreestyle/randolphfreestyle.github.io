@@ -105,6 +105,7 @@ const x = (lane: Lane | null) => (lane ? LANES.indexOf(lane) + 0.5 : LANES.lengt
 				// Some browsers restore the last choice on reload, so read it instead of assuming the first.
 				route = Math.max(0, radios.findIndex(function (radio) { return radio.checked; }));
 				at = 0;
+				status.textContent = '';
 				show(false);
 			}
 
