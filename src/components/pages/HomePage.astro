@@ -81,7 +81,8 @@ const posts = resolveLocalizedEntries(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 )
 	.filter(({ entry }) => entry.data.kind === 'post')
-	.slice(0, 3);
+	// The newest three, plus one post that stays however old it gets.
+	.filter(({ entry }, i) => i < 3 || entry.id.split('/').at(-1) === 'roles-not-tools');
 ---
 
 <!doctype html>

@@ -37,3 +37,15 @@ test('an unknown address shows the site’s own 404 page in both languages', asy
 	await expect(main.locator('a[href="/"]')).toBeVisible();
 	await expect(main.locator('a[href="/zh-hans/"]')).toBeVisible();
 });
+
+for (const prefix of ['', '/zh-hans']) {
+	test(`${prefix}/ always lists Roles, Not Tools, once, next to the newest posts`, async ({ page }) => {
+		await page.goto(`${prefix}/`);
+		const posts = page.getByRole('main').locator(`h3 a[href^="${prefix}/blog/"]`);
+		const listed = await posts.evaluateAll((links) => links.map((link) => link.getAttribute('href')));
+		expect(listed.filter((href) => href === `${prefix}/blog/roles-not-tools/`)).toHaveLength(1);
+		await page.goto(`${prefix}/blog/`);
+		const newest = await page.getByRole('main').locator('h2 a').first().getAttribute('href');
+		expect(listed[0]).toBe(newest);
+	});
+}
