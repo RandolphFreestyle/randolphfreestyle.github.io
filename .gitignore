@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # agent task handoff (internal, never commit)
 tasks/
+
+# browser test output
+test-results/

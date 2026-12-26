@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "test": "playwright test"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.5.0",
@@ -20,5 +21,9 @@
     "astro": "^7.5.1",
     "satori": "^0.65.0",
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
   }
 }
