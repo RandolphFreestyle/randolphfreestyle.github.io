@@ -11,6 +11,8 @@ const blog = defineCollection({
 			title: z.string(),
 			description: z.string(),
 			kind: z.enum(['post', 'note']).default('post'),
+			// Drafts show on the dev server and are left out of the built site
+			draft: z.boolean().default(false),
 			keyFinding: z.string().optional(),
 			// Transform string to Date object
 			pubDate: z.coerce.date(),

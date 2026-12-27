@@ -212,6 +212,22 @@ function inspectBlog() {
 	}
 }
 
+// A draft that reaches the built site is published, wherever it leaks.
+function inspectDrafts() {
+	for (const section of ['blog', 'projects']) {
+		const dir = 'src/content/' + section;
+		for (const path of readdirSync(dir, { recursive: true })) {
+			if (!/\.mdx?$/.test(path)) continue;
+			const front = readFileSync(join(dir, path), 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+			if (!/^draft:\s*true\b/m.test(front)) continue;
+			const [, lang = '', slug] = path.replaceAll('\\', '/').match(/^(zh-han[st]\/)?(.+)\.mdx?$/);
+			for (const file of [lang + section + '/' + slug + '/index.html', 'og/' + section + '/' + lang + slug + '.png']) {
+				if (files.has(file)) fail(file, 'draft was published');
+			}
+		}
+	}
+}
+
 // Collect targets before following cross-page anchors.
 for (const file of files) {
 	if (!/\.(html|svg)$/.test(file)) continue;
@@ -225,6 +241,7 @@ for (const file of files) if (file.endsWith('.css')) checkCss(file, read(file));
 inspectSitemap('sitemap-index.xml', true);
 for (const file of ['rss.xml', 'zh-hans/rss.xml']) inspectFeed(file);
 inspectBlog();
+inspectDrafts();
 
 if (warnings.length) {
 	// GitHub Actions shows ::warning:: lines on the run page. This never blocks a deploy.

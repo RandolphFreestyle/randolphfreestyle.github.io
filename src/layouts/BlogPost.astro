@@ -13,7 +13,7 @@ import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlL
 
 type Props = CollectionEntry<'blog'>['data'] & { id: string; lang?: Locale; alternates?: Alternates; headings?: MarkdownHeading[] };
 
-const { id, title, description, kind, keyFinding, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {}, headings = [] } = Astro.props;
+const { id, title, description, kind, draft, keyFinding, pubDate, updatedDate, heroImage, ogImage, lang = 'en', alternates = {}, headings = [] } = Astro.props;
 const htmlLang = htmlLangFor(lang, title);
 const effectiveLang = localeFromHtmlLang(htmlLang);
 const dateLocale = LOCALE_META[effectiveLang].dateLocale;
@@ -47,6 +47,7 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 						{updatedDate && (
 							<div>{updatedLabel} <FormattedDate date={updatedDate} locale={dateLocale} /></div>
 						)}
+						{draft && <strong>DRAFT — 不会出现在线上站点</strong>}
 					</div>
 					<div>
 						<h1>{title}</h1>

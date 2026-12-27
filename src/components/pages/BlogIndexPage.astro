@@ -1,5 +1,4 @@
 ---
-import { getCollection } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
@@ -12,6 +11,7 @@ import {
 	sitePageAlternates,
 	type SitePageLocale,
 } from '../../i18n';
+import { getBlogPosts } from '../../lib/blog-posts';
 
 interface Props {
 	lang: SitePageLocale;
@@ -35,7 +35,7 @@ const COPY: Record<SitePageLocale, { title: string; description: string }> = {
 
 const copy = COPY[lang];
 
-const allPosts = await getCollection('blog');
+const allPosts = await getBlogPosts();
 const posts = resolveLocalizedEntries(
 	allPosts,
 	'blog',

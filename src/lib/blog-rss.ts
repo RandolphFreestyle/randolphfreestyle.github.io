@@ -1,4 +1,3 @@
-import { getCollection } from 'astro:content';
 import rss from '@astrojs/rss';
 import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_RSS_DESCRIPTION, ZH_HANS_RSS_TITLE } from '../consts';
 import {
@@ -11,9 +10,10 @@ import {
 	sitePagePath,
 	splitId,
 } from '../i18n';
+import { getBlogPosts } from './blog-posts';
 
 export async function blogRss(site: URL, lang: SitePageLocale) {
-	const groups = groupBySlug(await getCollection('blog'));
+	const groups = groupBySlug(await getBlogPosts());
 	const items = [];
 	for (const group of groups.values()) {
 		const post = group[lang] ?? group.en;

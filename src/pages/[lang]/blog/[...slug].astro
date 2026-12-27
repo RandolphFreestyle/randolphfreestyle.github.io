@@ -1,11 +1,12 @@
 ---
 // Translated posts: /zh-hans/blog/<slug>/ and /zh-hant/blog/<slug>/
-import { type CollectionEntry, getCollection, render } from 'astro:content';
+import { type CollectionEntry, render } from 'astro:content';
 import { type Alternates, alternatesFor, CHINESE_LOCALES, type ChineseLocale, groupBySlug } from '../../../i18n';
 import BlogPost from '../../../layouts/BlogPost.astro';
+import { getBlogPosts } from '../../../lib/blog-posts';
 
 export async function getStaticPaths() {
-	const groups = groupBySlug(await getCollection('blog'));
+	const groups = groupBySlug(await getBlogPosts());
 	return [...groups].flatMap(([slug, group]) =>
 		CHINESE_LOCALES.filter((lang) => group[lang]).map((lang) => ({
 			params: { lang, slug },

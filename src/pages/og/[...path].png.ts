@@ -6,6 +6,7 @@ import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
 import { htmlLangFor, splitId } from '../../i18n';
+import { getBlogPosts } from '../../lib/blog-posts';
 
 const TTF_UA =
 	'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1';
@@ -93,7 +94,7 @@ interface CardProps {
 
 export const getStaticPaths: GetStaticPaths = async () => {
 	const [blogEntries, projectEntries] = await Promise.all([
-		getCollection('blog'),
+		getBlogPosts(),
 		getCollection('projects', ({ data }) => !data.draft),
 	]);
 

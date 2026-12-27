@@ -13,6 +13,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - 只有一种语言的博客文章或笔记，一律放在 `src/content/blog/` 根目录作为默认版本，即使正文是中文。中文标题应包含汉字，页面和 RSS 会据此识别语言。
 - 有译文时，用相同的文件名放在对应语言子目录中，例如 `src/content/blog/zh-hans/`。
 - 短记录在 frontmatter 中设 `kind: note`。省略 `kind` 时默认为 `post`。
+- 没写完的文章在 frontmatter 中设 `draft: true`，只在 dev server 里显示，不会发布。项目页也一样。
 
 ## 开发新功能之前
 
