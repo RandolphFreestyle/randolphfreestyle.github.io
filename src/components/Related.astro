@@ -1,0 +1,72 @@
+---
+import { LOCALE_META, type Locale, RELATED_LABELS } from '../i18n';
+import type { RelatedItem } from '../lib/related';
+
+interface Props {
+	items: RelatedItem[];
+	lang: Locale;
+}
+
+const { items, lang } = Astro.props;
+const label = lang === 'zh-hant' ? undefined : RELATED_LABELS[lang];
+const pageHtmlLang = LOCALE_META[lang].htmlLang;
+---
+
+{label && items.length > 0 && (
+	<nav class="archive-row related" aria-labelledby="related-heading">
+		<div class="meta related-label" id="related-heading">{label}</div>
+		<ul>
+			{items.map((item) => (
+				<li>
+					<a href={item.href} lang={item.htmlLang} hreflang={item.htmlLang}>{item.title}</a>
+					<span class="meta kind" lang={pageHtmlLang}>{item.kindLabel}</span>
+				</li>
+			))}
+		</ul>
+	</nav>
+)}
+
+<style>
+	.related {
+		margin-top: 3rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--rule);
+	}
+	.related-label {
+		padding-top: 0.4375rem;
+	}
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	li {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.25rem 1.25rem;
+	}
+	a {
+		display: block;
+		flex: 1 1 auto;
+		min-width: 0;
+		box-sizing: border-box;
+		min-height: 2.75rem;
+		padding-block: 0.375rem;
+		color: var(--green);
+		text-decoration: underline;
+		text-underline-offset: 0.15em;
+	}
+	a:hover {
+		color: var(--ink);
+	}
+	.kind {
+		flex-shrink: 0;
+		white-space: nowrap;
+	}
+	@media (max-width: 45em) {
+		.related-label {
+			padding-top: 0;
+		}
+	}
+</style>

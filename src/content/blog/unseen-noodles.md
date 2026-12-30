@@ -2,6 +2,9 @@
 title: "Shicang: Noodles I Can't See Are Noodles I Don't Have"
 description: "I kept a box of instant noodles, forgot what was at the bottom, and most of it expired. That is why I built Shicang, and why it still has a test to pass."
 pubDate: 2026-12-25
+related:
+  - projects/pantry
+  - blog/review-meeting-room
 ---
 
 I have a lot of instant noodles, all in one big cardboard box. The ones that went in first are at the bottom, where I can't see them, so I forget to eat them. Some of the others I don't like that much. Sometimes I look in, see nothing I really want, and go and eat something else.

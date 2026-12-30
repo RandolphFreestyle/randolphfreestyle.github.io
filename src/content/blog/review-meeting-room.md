@@ -4,6 +4,9 @@ description: "A controlled experiment comparing mechanical aggregation against a
 pubDate: 2026-12-17
 updatedDate: 2026-12-25
 keyFinding: "All three methods caught 11 of the 12 planted bugs. Discussion did better on the rest: it dropped both false positives and kept 3 real bugs already in the code, against 2 for the union and 0 for the intersection. This was a single run, and the discussion took about 15 extra minutes."
+related:
+  - blog/roles-not-tools
+  - projects/pantry
 ---
 
 ## Overview

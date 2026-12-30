@@ -10,6 +10,9 @@ pubDate: '2026-12-13'
 updatedDate: '2026-12-25'
 order: 1
 draft: false
+related:
+  - blog/review-meeting-room
+  - blog/roles-not-tools
 ---
 
 ## Background

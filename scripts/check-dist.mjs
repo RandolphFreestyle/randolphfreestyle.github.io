@@ -4,6 +4,12 @@ import { decode, tokens } from './html.mjs';
 
 const root = 'dist';
 const site = new URL('https://randolphfreestyle.com');
+const siteOrigin = site.href;
+const personId = siteOrigin + '#person';
+const websiteId = siteOrigin + '#website';
+const githubUrl = 'https://github.com/RandolphFreestyle';
+const isoDateTime = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
+const forbiddenPersonFields = ['email', 'alumniOf', 'affiliation', 'address', 'homeLocation', 'jobTitle', 'image'];
 const kinghwa = /^https:\/\/fonts\.randolphfreestyle\.com\/kinghwa\/[a-f0-9]{64}\.woff2$/;
 const files = new Set(readdirSync(root, { recursive: true, withFileTypes: true })
 	.filter(entry => entry.isFile())
@@ -69,16 +75,192 @@ function checkSrcset(file, value) {
 	}
 }
 
+function expectedJsonLdKind(file) {
+	if (/^(?:zh-han[st]\/)?index\.html$/.test(file)) return 'home';
+	if (/^(?:zh-han[st]\/)?about\/index\.html$/.test(file)) return 'about';
+	if (/^(?:zh-han[st]\/)?blog\/.+\/index\.html$/.test(file)) return 'blog';
+	if (/^(?:zh-han[st]\/)?projects\/.+\/index\.html$/.test(file)) return 'project';
+	return 'none';
+}
+
+function checkJsonLdValues(file, value, path) {
+	if (value === null || (typeof value === 'string' && !value.trim())) {
+		fail(file, 'JSON-LD field ' + path + ' must not be null or empty');
+		return;
+	}
+	if (Array.isArray(value)) {
+		if (!value.length) fail(file, 'JSON-LD field ' + path + ' must not be an empty array');
+		for (let i = 0; i < value.length; i++) checkJsonLdValues(file, value[i], path + '[' + i + ']');
+		return;
+	}
+	if (typeof value === 'object') {
+		for (const [key, entry] of Object.entries(value)) {
+			const nextPath = path + '.' + key;
+			checkJsonLdValues(file, entry, nextPath);
+			if (['url', 'image', 'mainEntityOfPage', '@id'].includes(key) && typeof entry === 'string') {
+				if (!entry.startsWith(siteOrigin)) {
+					fail(file, 'JSON-LD field ' + nextPath + ' must start with ' + siteOrigin + ', got "' + entry + '"');
+				}
+			}
+			if (key === 'sameAs') {
+				const urls = Array.isArray(entry) ? entry : [entry];
+				for (const item of urls) {
+					if (item !== githubUrl) {
+						fail(file, 'JSON-LD field ' + nextPath + ' must only contain ' + githubUrl + ', got "' + item + '"');
+					}
+				}
+			}
+		}
+	}
+}
+
+function checkPersonNode(file, person, path, requireSameAs) {
+	if (!person || typeof person !== 'object' || Array.isArray(person)) {
+		fail(file, 'JSON-LD field ' + path + ' must be a Person object');
+		return;
+	}
+	if (person['@type'] !== 'Person') fail(file, 'JSON-LD field ' + path + '.@type expected "Person", got "' + person['@type'] + '"');
+	if (person['@id'] !== personId) fail(file, 'JSON-LD field ' + path + '.@id expected "' + personId + '", got "' + person['@id'] + '"');
+	if (person.name !== 'Randolph') fail(file, 'JSON-LD field ' + path + '.name expected "Randolph", got "' + person.name + '"');
+	if (person.url !== siteOrigin) fail(file, 'JSON-LD field ' + path + '.url expected "' + siteOrigin + '", got "' + person.url + '"');
+	for (const forbidden of forbiddenPersonFields) {
+		if (forbidden in person) fail(file, 'JSON-LD field ' + path + '.' + forbidden + ' is forbidden on Person');
+	}
+	if (requireSameAs) {
+		if (!Array.isArray(person.sameAs) || person.sameAs.length !== 1 || person.sameAs[0] !== githubUrl) {
+			fail(file, 'JSON-LD field ' + path + '.sameAs expected ["' + githubUrl + '"]');
+		}
+	}
+}
+
+function inspectJsonLd(file, { htmlLang, canonical, ogImage, h1, jsonLdScripts }) {
+	const expected = expectedJsonLdKind(file);
+	if (expected === 'none') {
+		if (jsonLdScripts.length > 0) {
+			fail(file, 'expected no JSON-LD on ' + file + ', got ' + jsonLdScripts.length);
+		}
+		return;
+	}
+	if (jsonLdScripts.length !== 1) {
+		fail(file, 'expected exactly 1 JSON-LD script, got ' + jsonLdScripts.length);
+		return;
+	}
+	const { raw, inHead } = jsonLdScripts[0];
+	if (!inHead) fail(file, 'JSON-LD script must be inside <head>');
+	if (raw.includes('<')) fail(file, 'JSON-LD script contains unescaped "<"');
+
+	let data;
+	try {
+		data = JSON.parse(raw);
+	} catch (error) {
+		fail(file, 'JSON-LD parse error: ' + error.message);
+		return;
+	}
+	if (!data || typeof data !== 'object' || Array.isArray(data)) {
+		fail(file, 'JSON-LD root must be a JSON object');
+		return;
+	}
+	if (data['@context'] !== 'https://schema.org') {
+		fail(file, 'JSON-LD field @context expected "https://schema.org", got "' + data['@context'] + '"');
+	}
+	checkJsonLdValues(file, data, '$');
+
+	if (expected === 'home') {
+		if (!Array.isArray(data['@graph'])) {
+			fail(file, 'JSON-LD field @graph must be an array on home page');
+			return;
+		}
+		const websites = data['@graph'].filter(node => node && node['@type'] === 'WebSite');
+		const persons = data['@graph'].filter(node => node && node['@type'] === 'Person');
+		if (websites.length !== 1) fail(file, 'JSON-LD @graph expected 1 WebSite, got ' + websites.length);
+		if (persons.length !== 1) fail(file, 'JSON-LD @graph expected 1 Person, got ' + persons.length);
+		if (websites.length === 1) {
+			const ws = websites[0];
+			if (ws['@id'] !== websiteId) fail(file, 'JSON-LD WebSite.@id expected "' + websiteId + '", got "' + ws['@id'] + '"');
+			if (ws.name !== 'Randolph Freestyle') fail(file, 'JSON-LD WebSite.name expected "Randolph Freestyle", got "' + ws.name + '"');
+			if (ws.url !== siteOrigin) fail(file, 'JSON-LD WebSite.url expected "' + siteOrigin + '", got "' + ws.url + '"');
+			if (!Array.isArray(ws.inLanguage) || ws.inLanguage.length !== 2 || ws.inLanguage[0] !== 'en' || ws.inLanguage[1] !== 'zh-Hans') {
+				fail(file, 'JSON-LD WebSite.inLanguage expected ["en", "zh-Hans"]');
+			}
+		}
+		if (persons.length === 1) checkPersonNode(file, persons[0], '@graph[Person]', true);
+		return;
+	}
+
+	if (expected === 'about') {
+		if (data['@type'] !== 'ProfilePage') {
+			fail(file, 'JSON-LD field @type expected "ProfilePage", got "' + data['@type'] + '"');
+		}
+		checkPersonNode(file, data.mainEntity, 'mainEntity', true);
+		if (data.url !== undefined && data.url !== canonical) {
+			fail(file, 'JSON-LD field url ("' + data.url + '") does not match canonical ("' + canonical + '")');
+		}
+		if (data.inLanguage !== undefined && data.inLanguage !== htmlLang) {
+			fail(file, 'JSON-LD field inLanguage ("' + data.inLanguage + '") does not match <html lang> ("' + htmlLang + '")');
+		}
+		return;
+	}
+
+	const expectedType = expected === 'blog' ? 'BlogPosting' : 'Article';
+	if (data['@type'] !== expectedType) {
+		fail(file, 'JSON-LD field @type expected "' + expectedType + '", got "' + data['@type'] + '"');
+	}
+	for (const field of ['headline', 'description', 'datePublished', 'inLanguage', 'image', 'mainEntityOfPage']) {
+		if (typeof data[field] !== 'string' || !data[field].trim()) {
+			fail(file, 'JSON-LD missing required field ' + field);
+		}
+	}
+	if (typeof data.datePublished === 'string' && !isoDateTime.test(data.datePublished)) {
+		fail(file, 'JSON-LD field datePublished must be ISO 8601 with timezone, got "' + data.datePublished + '"');
+	}
+	if ('dateModified' in data && (typeof data.dateModified !== 'string' || !isoDateTime.test(data.dateModified))) {
+		fail(file, 'JSON-LD field dateModified must be ISO 8601 with timezone, got "' + data.dateModified + '"');
+	}
+	if (data.mainEntityOfPage !== canonical) {
+		fail(file, 'JSON-LD field mainEntityOfPage ("' + data.mainEntityOfPage + '") does not match canonical ("' + canonical + '")');
+	}
+	if (data.image !== ogImage) {
+		fail(file, 'JSON-LD field image ("' + data.image + '") does not match og:image ("' + ogImage + '")');
+	}
+	if (data.headline !== h1) {
+		fail(file, 'JSON-LD field headline ("' + data.headline + '") does not match <h1> ("' + h1 + '")');
+	}
+	if (data.inLanguage !== htmlLang) {
+		fail(file, 'JSON-LD field inLanguage ("' + data.inLanguage + '") does not match <html lang> ("' + htmlLang + '")');
+	}
+	checkPersonNode(file, data.author, 'author', false);
+}
+
 function inspectPage(file) {
 	let headings = 0;
 	let inTitle = false;
+	let inH1 = false;
+	let inHead = false;
 	let title = '';
+	let h1 = '';
+	let htmlLang = '';
+	let canonical = '';
+	let ogImage = '';
+	const jsonLdScripts = [];
 	for (const { name, text, attrs, raw } of tokens(read(file))) {
-		if (name === 'h1') headings++;
+		if (name === 'head') inHead = true;
+		if (name === '/head') inHead = false;
+		if (name === 'h1') {
+			headings++;
+			inH1 = true;
+		}
+		if (name === '/h1') inH1 = false;
+		if (inH1 && text) h1 += text;
 		if (name === 'title') inTitle = true;
 		if (name === '/title') inTitle = false;
 		if (inTitle && text) title += text;
 		if (!attrs) continue;
+		if (name === 'html' && attrs.lang) htmlLang = attrs.lang;
+		if (name === 'link' && attrs.rel === 'canonical' && attrs.href) canonical = attrs.href;
+		if (name === 'meta' && attrs.property === 'og:image' && attrs.content) ogImage = attrs.content;
+		if (name === 'script' && attrs.type?.trim().toLowerCase() === 'application/ld+json') {
+			jsonLdScripts.push({ raw: raw ?? '', inHead });
+		}
 		if (name === 'style') checkCss(file, raw);
 		if (attrs.style) checkCss(file, attrs.style);
 		for (const key of ['href', 'src', 'poster', 'xlink:href']) {
@@ -99,6 +281,7 @@ function inspectPage(file) {
 	if (slices > maxSlices) warnings.push(file + ' downloads up to ' + slices + ' KingHwa slices');
 	if (headings !== 1) fail(file, 'expected one h1, got ' + headings);
 	if (!title.trim()) fail(file, 'missing or empty title');
+	inspectJsonLd(file, { htmlLang, canonical, ogImage, h1: h1.trim(), jsonLdScripts });
 }
 
 // Small, strict reader for the site's generated RSS and sitemap XML. Accept

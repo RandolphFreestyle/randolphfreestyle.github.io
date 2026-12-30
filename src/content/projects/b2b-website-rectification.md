@@ -10,6 +10,9 @@ models: ["Claude Opus 5.5", "GPT-6.3 Astra", "Gemini 4 Neon"]
 aiScope: "Claude planned the tasks and reviewed changes by risk; GPT carried them out; Gemini only drafted copy, with no backend access."
 verification: "Edits read back after saving. Deletions, batches over 10 pages and public wording reviewed against before/after data; single-page, single-field edits spot-checked."
 order: 2
+related:
+  - blog/roles-not-tools
+  - blog/backup-before-delete
 ---
 
 ## Context

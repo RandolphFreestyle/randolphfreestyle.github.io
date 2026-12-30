@@ -13,6 +13,9 @@ coverAlt: 'The Shicang cloud version on a desktop, with sample data: 14 food ite
 coverCaption: 'Sample data.'
 order: 0
 draft: false
+related:
+  - blog/unseen-noodles
+  - blog/review-meeting-room
 ---
 
 ## Background

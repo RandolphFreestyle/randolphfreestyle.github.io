@@ -14,6 +14,7 @@ Manage the background server with `astro dev stop`, `astro dev status`, and `ast
 - 有译文时，用相同的文件名放在对应语言子目录中，例如 `src/content/blog/zh-hans/`。
 - 短记录在 frontmatter 中设 `kind: note`。省略 `kind` 时默认为 `post`。
 - 没写完的文章在 frontmatter 中设 `draft: true`，只在 dev server 里显示，不会发布。项目页也一样。
+- 文章和项目页末尾的「相关阅读」由 frontmatter 的 `related` 决定，写 1～3 项，如 `blog/roles-not-tools`、`projects/pantry`。只写在默认版本里，译文自动沿用。
 
 ## 开发新功能之前
 

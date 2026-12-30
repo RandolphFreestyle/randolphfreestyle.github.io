@@ -3,6 +3,9 @@ title: "Know How You'd Restore Before You Decide What to Back Up"
 description: "Before deleting 366 product pages in batches, I wanted to back up every page with its images. After about a day of trying I saved only the text, then deleted 6 pages first to see where they went."
 pubDate: 2026-12-26
 keyFinding: "The 6 trial pages all landed in a list they could be restored from, and the image library's total did not change, so the rest were deleted in batches. But the project's records show no page ever actually being restored. That is the biggest hole in this plan."
+related:
+  - blog/roles-not-tools
+  - projects/b2b-website-rectification
 ---
 
 While [cleaning up a company website](/projects/b2b-website-rectification/), I had a large number of duplicate product pages to delete. The first list of candidates had 185 groups. Each group was the English and Chinese page of one product, so 370 pages in all.

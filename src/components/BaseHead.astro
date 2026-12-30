@@ -8,6 +8,7 @@ import { Font } from 'astro:assets';
 import { type Alternates, LOCALE_META, type Locale, rssPath } from '../i18n';
 import Prefetch from './Prefetch.astro';
 import { getZhLatinFontCss } from '../lib/zh-latin-fonts';
+import { type JsonLdKind, serializeJsonLd } from '../lib/json-ld';
 
 interface Props {
 	title: string;
@@ -21,6 +22,7 @@ interface Props {
 	htmlLang?: string;
 	/** For pages without an address of their own, such as the 404 page. */
 	noindex?: boolean;
+	jsonLd?: JsonLdKind;
 }
 
 const OG_LOCALE: Record<Locale, string> = {
@@ -42,6 +44,7 @@ const {
 	alternates = {},
 	htmlLang,
 	noindex = false,
+	jsonLd,
 } = Astro.props;
 const alternateLinks = Object.entries(alternates) as [Locale, string][];
 const defaultImage = htmlLang === 'zh-Hans' || lang === 'zh-hans' ? '/og/zh-hans/default.png' : '/og/default.png';
@@ -54,6 +57,20 @@ const ogLocale =
 	htmlLang === 'zh-Hans' ? 'zh_CN' : htmlLang === 'zh-Hant-TW' ? 'zh_TW' : OG_LOCALE[lang];
 const zhLatinFontCss =
 	htmlLang === 'zh-Hans' || htmlLang === 'zh-Hant-TW' ? getZhLatinFontCss(htmlLang) : '';
+const resolvedHtmlLang = htmlLang ?? LOCALE_META[lang].htmlLang;
+const jsonLdScript = jsonLd
+	? serializeJsonLd({
+			kind: jsonLd,
+			site: Astro.site ?? new URL('https://randolphfreestyle.com'),
+			canonicalUrl: canonicalURL.href,
+			htmlLang: resolvedHtmlLang,
+			title,
+			description,
+			imageUrl: ogImageURL.href,
+			publishedTime,
+			modifiedTime,
+		})
+	: '';
 ---
 
 <!-- Global Metadata -->
@@ -121,3 +138,4 @@ const zhLatinFontCss =
 
 <!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image" />
+{jsonLdScript && <script is:inline type="application/ld+json" set:html={jsonLdScript} />}

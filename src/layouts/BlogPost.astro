@@ -9,7 +9,9 @@ import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
 import NoteLabel from '../components/NoteLabel.astro';
-import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang } from '../i18n';
+import Related from '../components/Related.astro';
+import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang, splitId } from '../i18n';
+import { resolveRelated } from '../lib/related';
 
 type Props = CollectionEntry<'blog'>['data'] & { id: string; lang?: Locale; alternates?: Alternates; headings?: MarkdownHeading[] };
 
@@ -19,6 +21,8 @@ const effectiveLang = localeFromHtmlLang(htmlLang);
 const dateLocale = LOCALE_META[effectiveLang].dateLocale;
 const keyFindingLabel = { en: 'Key finding', 'zh-hans': '结论', 'zh-hant': '結論' }[effectiveLang];
 const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant': '更新於' }[effectiveLang];
+const { slug } = splitId(id);
+const relatedItems = await resolveRelated('blog', slug, effectiveLang);
 ---
 
 <html lang={htmlLang}>
@@ -34,6 +38,7 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 			lang={effectiveLang}
 			alternates={alternates}
 			htmlLang={htmlLang}
+			jsonLd="blog"
 		/>
 	</head>
 	<body>
@@ -58,6 +63,7 @@ const updatedLabel = { en: 'Last updated on', 'zh-hans': '更新于', 'zh-hant':
 				<Contents headings={headings} lang={effectiveLang} />
 				<div class="prose"><slot /></div>
 			</article>
+			<Related items={relatedItems} lang={effectiveLang} />
 		</main>
 		<Footer lang={effectiveLang} />
 	</body>

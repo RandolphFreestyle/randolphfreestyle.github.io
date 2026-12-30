@@ -2,6 +2,14 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const relatedRef = z
+	.string()
+	.regex(
+		/^(blog|projects)\/(?!zh-han[st]\/)\S+$/,
+		'related entries must be "<blog|projects>/<slug>" without a language prefix',
+	);
+const relatedField = z.array(relatedRef).min(1).max(3).optional();
+
 const blog = defineCollection({
 	// Load Markdown and MDX files in the `src/content/blog/` directory.
 	loader: glob({ base: './src/content/blog', pattern: '**/*.{md,mdx}' }),
@@ -19,6 +27,7 @@ const blog = defineCollection({
 			updatedDate: z.coerce.date().optional(),
 			heroImage: z.optional(image()),
 			ogImage: z.optional(image()),
+			related: relatedField,
 		}),
 });
 
@@ -52,6 +61,7 @@ const projects = defineCollection({
 			order: z.number().default(100),
 			// Drafts are built locally (npm run dev) but hidden from the live site
 			draft: z.boolean().default(false),
+			related: relatedField,
 		}),
 });
 

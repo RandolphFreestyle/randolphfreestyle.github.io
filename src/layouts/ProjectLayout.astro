@@ -9,7 +9,9 @@ import Footer from '../components/Footer.astro';
 import FormattedDate from '../components/FormattedDate.astro';
 import Header from '../components/Header.astro';
 import LocaleRedirect from '../components/LocaleRedirect.astro';
-import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang, PROJECT_LABELS } from '../i18n';
+import Related from '../components/Related.astro';
+import { type Alternates, htmlLangFor, LOCALE_META, type Locale, localeFromHtmlLang, PROJECT_LABELS, splitId } from '../i18n';
+import { resolveRelated } from '../lib/related';
 
 type Props = CollectionEntry<'projects'>['data'] & { id: string; lang?: Locale; alternates?: Alternates; headings?: MarkdownHeading[] };
 
@@ -46,6 +48,8 @@ const labels = PROJECT_LABELS[effectiveLang];
 const statusText = [status && labels.states[status], period?.trim()].filter(Boolean).join(' · ');
 const modelList = models?.map((model) => model.trim()).filter(Boolean).join(', ');
 const hasDetails = Boolean(role?.trim() || modelList || aiScope?.trim() || verification?.trim());
+const { slug } = splitId(id);
+const relatedItems = await resolveRelated('projects', slug, effectiveLang);
 ---
 
 <html lang={htmlLang}>
@@ -61,6 +65,7 @@ const hasDetails = Boolean(role?.trim() || modelList || aiScope?.trim() || verif
 			lang={effectiveLang}
 			alternates={alternates}
 			htmlLang={htmlLang}
+			jsonLd="project"
 		/>
 		<style>
 			.summary > * + * { margin: 0.875rem 0 0; }
@@ -146,6 +151,7 @@ const hasDetails = Boolean(role?.trim() || modelList || aiScope?.trim() || verif
 					</dl>
 				)}
 			</article>
+			<Related items={relatedItems} lang={effectiveLang} />
 		</main>
 		<Footer lang={effectiveLang} />
 	</body>
