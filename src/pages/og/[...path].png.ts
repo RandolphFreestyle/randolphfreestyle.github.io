@@ -4,7 +4,7 @@ import type { APIRoute, GetStaticPaths } from 'astro';
 import { getCollection } from 'astro:content';
 import { Resvg } from '@resvg/resvg-js';
 import satori, { type Font } from 'satori';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_SITE_DESCRIPTION } from '../../consts';
 import { htmlLangFor, splitId } from '../../i18n';
 import { getBlogPosts } from '../../lib/blog-posts';
 
@@ -95,7 +95,7 @@ interface CardProps {
 export const getStaticPaths: GetStaticPaths = async () => {
 	const [blogEntries, projectEntries] = await Promise.all([
 		getBlogPosts(),
-		getCollection('projects', ({ data }) => !data.draft),
+		getCollection('projects', ({ data }) => import.meta.env.DEV || !data.draft),
 	]);
 
 	const blogPaths = blogEntries.map((entry) => {
@@ -132,14 +132,25 @@ export const getStaticPaths: GetStaticPaths = async () => {
 		} satisfies CardProps,
 	};
 
-	return [...blogPaths, ...projectPaths, defaultPath];
+	const zhHansDefaultPath = {
+		params: { path: 'zh-hans/default' },
+		props: {
+			title: SITE_TITLE,
+			subtitle: ZH_HANS_SITE_DESCRIPTION,
+			htmlLang: 'zh-Hans',
+			isDefault: true,
+		} satisfies CardProps,
+	};
+
+	return [...blogPaths, ...projectPaths, defaultPath, zhHansDefaultPath];
 };
 
 export const GET: APIRoute = async ({ props }) => {
 	const { title, subtitle, date, htmlLang, isDefault } = props as CardProps;
 	const dateText = formatCardDate(date, htmlLang);
+	const regularText = [subtitle, dateText].filter(Boolean).join('');
 	const hasNonAsciiTitle = /[^\u0000-\u007F]/.test(title);
-	const hasNonAsciiDate = /[^\u0000-\u007F]/.test(dateText);
+	const hasNonAsciiRegular = /[^\u0000-\u007F]/.test(regularText);
 	const isCjk = htmlLang === 'zh-Hans' || htmlLang === 'zh-Hant-TW' || hasNonAsciiTitle;
 	const cjkFamily: 'Noto Serif SC' | 'Noto Serif TC' =
 		htmlLang === 'zh-Hant-TW' ? 'Noto Serif TC' : 'Noto Serif SC';
@@ -169,8 +180,8 @@ export const GET: APIRoute = async ({ props }) => {
 		});
 	}
 
-	if (hasNonAsciiDate) {
-		const cjkRegularData = await fetchCjkSubsetFont(cjkFamily, 400, dateText, false);
+	if (hasNonAsciiRegular) {
+		const cjkRegularData = await fetchCjkSubsetFont(cjkFamily, 400, regularText, Boolean(subtitle));
 		fonts.push({
 			name: cjkFamily,
 			data: cjkRegularData,
@@ -179,7 +190,7 @@ export const GET: APIRoute = async ({ props }) => {
 		});
 	}
 
-	const fontFamily = hasNonAsciiTitle || hasNonAsciiDate ? `"${cjkFamily}", "EB Garamond"` : '"EB Garamond"';
+	const fontFamily = hasNonAsciiTitle || hasNonAsciiRegular ? `"${cjkFamily}", "EB Garamond"` : '"EB Garamond"';
 
 	let titleFontSize = isCjk ? 54 : 58;
 	if (isDefault) {
@@ -314,7 +325,7 @@ export const GET: APIRoute = async ({ props }) => {
 										justifyContent: 'space-between',
 										alignItems: 'center',
 										width: 1040,
-										borderTop: '1px solid rgba(96, 115, 159, 0.35)',
+										borderTop: '1px solid #dad7cd',
 										paddingTop: 22,
 										fontSize: 26,
 										fontWeight: 400,

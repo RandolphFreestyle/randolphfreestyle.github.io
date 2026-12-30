@@ -65,7 +65,7 @@ Its limits are exactly what the second version set out to fix:
 
 ## v2: the cloud version (live since December 2026, acceptance complete)
 
-![Pantry on a phone with Backup and Add food in the glass top bar. Wooden shelves show foods and expiry dates above a glass bottom bar with storage-zone filters and a search button.](../../assets/pantry-mobile-en.jpg)
+![Shicang on a phone with Backup and Add food in the glass top bar. Wooden shelves show foods and expiry dates above a glass bottom bar with storage-zone filters and a search button.](../../assets/pantry-mobile-en.jpg)
 
 *Sample data.*
 

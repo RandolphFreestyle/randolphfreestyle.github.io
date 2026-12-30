@@ -12,7 +12,7 @@ keyFinding: "29 個任務裡，有 6 個至少觸發過一次停止條件；整�
 
 公司裡負責這個網站的只有我一個人。為了把工作完成，我把任務拆給三個 AI 模型，每個模型擔任固定角色；所有不可逆的決定都留在人手裡：要麼是管理層，要麼是經管理層授權後的我。
 
-這次清理交付了什麼，寫在[專案頁](/projects/b2b-website-rectification/)上。這篇只談工作流程：它怎麼運作，又在哪裡出了問題。
+這次清理交付了什麼，寫在[專案頁](/zh-hans/projects/b2b-website-rectification/)上。這篇只談工作流程：它怎麼運作，又在哪裡出了問題。
 
 | | |
 | --- | --- |
@@ -91,13 +91,13 @@ agent 經常在任務做到一半時用完額度。因為狀態都存在磁碟�
 
 在任務佇列出現之前，重複的 listing 是分批刪除的。管理層審閱了刪除計畫並授權給我，每一批由我單獨核准。11 月 12–13 日的第一輪刪除，把每個語言版本從 218 筆 listing 減到 135 筆。這一輪我對著圖片看了 155 組（同一產品的中英文頁面算一組），核准了 83 組，另外 72 組先不刪，等業務確認。到 11 月底，每個版本只剩 37 個產品頁。每個頁面的文字資料在刪除前都做了備份，圖片沒有全部備份；每一批都按 ID 逐一與核准清單核對。
 
-<aside><strong>成果</strong> 除了這些數量，整改還交付了什麼：<a href="/projects/b2b-website-rectification/#results">專案成果（英文）</a></aside>
+<aside><strong>成果</strong> 除了這些數量，整改還交付了什麼：<a href="/zh-hans/projects/b2b-website-rectification/#成果">專案成果（簡體中文）</a></aside>
 
 </div>
 
 不過，在這些規則出現之前，確實丟過東西。11 月初，有三款產品在舊版後台儲存後，14 個圖片檔案打不開了。廠商判定檔案已損壞，無法復原；是不是那次儲存造成的，一直沒有證實。從那以後只用新版後台儲存，更動之前先記下圖片 ID。
 
-為什麼最後只備份文字，我另外寫了一篇：[Know How You'd Restore Before You Decide What to Back Up（英文）](/blog/backup-before-delete/)。
+為什麼最後只備份文字，我另外寫了一篇：[《先弄清怎麼恢復，再決定備份什麼》（簡體中文）](/zh-hans/blog/backup-before-delete/)。
 
 這些數字來自我自己的紀錄。它們不是基準測試，我也沒有可供對照的基準線。
 
@@ -133,7 +133,7 @@ agent 經常在任務做到一半時用完額度。因為狀態都存在磁碟�
 
 後續任務第一次執行就暫停了。任務依據的是 Claude 對正式網站的掃描，結果我也看過。那次掃描使用的比對模式區分大小寫，把正文裡的一句話誤認成了規格欄位，我們都沒發現。執行者發現頁面和任務描述對不上，於是按任務要求停了下來。
 
-<aside><strong>後續</strong> 後來我讓兩個獨立的審查者同審一份程式碼：<a href="/blog/review-meeting-room/">Two AIs Reviewing Code（英文）</a></aside>
+<aside><strong>後續</strong> 後來我讓兩個獨立的審查者同審一份程式碼：<a href="/zh-hans/blog/review-meeting-room/">《兩個 AI 審程式碼》（簡體中文）</a></aside>
 
 </div>
 

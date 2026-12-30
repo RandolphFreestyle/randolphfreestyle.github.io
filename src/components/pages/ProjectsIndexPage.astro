@@ -24,13 +24,15 @@ const alternates = sitePageAlternates('projects');
 const COPY: Record<SitePageLocale, { title: string; description: string; heading: string; draft: string }> = {
 	en: {
 		title: `Projects | ${SITE_TITLE}`,
-		description: 'Things I have built.',
+		description:
+			"Projects by Randolph: a home pantry inventory app, an analysis of my own Honor of Kings matches, and the cleanup of a manufacturer's bilingual website.",
 		heading: 'Projects',
 		draft: 'DRAFT',
 	},
 	'zh-hans': {
 		title: `项目 | ${SITE_TITLE}`,
-		description: '我做过的项目。',
+		description:
+			'Randolph 的项目：家庭食品库存应用食藏、王者荣耀个人对局数据分析，以及一家制造商中英文网站的清理。',
 		heading: '项目',
 		draft: '草稿',
 	},
@@ -60,8 +62,8 @@ const projects = resolveLocalizedEntries(
 		/>
 	</head>
 	<body>
-		<Header current={lang} alternates={alternates} />
-		<main>
+		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
+		<main id="main" tabindex="-1">
 			<div class="archive-row">
 				<h1 class="right-column">{copy.heading}</h1>
 			</div>

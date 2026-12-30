@@ -38,7 +38,7 @@ export function splitId(id: string): { lang: Locale; slug: string } {
 export const isDefaultVersion = (entry: { id: string }) => splitId(entry.id).lang === 'en';
 
 export function rssPath(lang: Locale): string {
-	return lang === 'zh-hans' ? '/zh-hans/rss.xml' : '/rss.xml';
+	return lang === 'en' ? '/rss.xml' : '/zh-hans/rss.xml';
 }
 
 export function localePath(lang: Locale, section: Section, slug: string): string {

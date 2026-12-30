@@ -4,7 +4,7 @@ import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import PostRow from '../PostRow.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_TITLE } from '../../consts';
 import {
 	LOCALE_META,
 	resolveLocalizedEntries,
@@ -24,12 +24,13 @@ const alternates = sitePageAlternates('blog');
 const COPY: Record<SitePageLocale, { title: string; description: string }> = {
 	en: {
 		title: `Blog | ${SITE_TITLE}`,
-		description: SITE_DESCRIPTION,
+		description:
+			'Posts on running AI agents on real projects: how the work is split and checked, what to back up before deleting, and why I built a pantry app.',
 	},
 	'zh-hans': {
 		title: `博客 | ${SITE_TITLE}`,
 		description:
-			'Randolph，在新加坡就读的 IT 学生。这里记录由我定义问题、把关验收、AI agent 编写大部分代码的小型软件项目。',
+			'Randolph 的博客：怎么让 AI agent 在真实项目里分工和互相审查，删除之前该备份什么，以及我为什么做食藏。',
 	},
 };
 
@@ -57,8 +58,8 @@ const posts = resolveLocalizedEntries(
 		/>
 	</head>
 	<body>
-		<Header current={lang} alternates={alternates} />
-		<main>
+		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
+		<main id="main" tabindex="-1">
 			<div class="archive-row">
 				<h1 class="right-column">{lang === 'zh-hans' ? '博客' : 'Blog'}</h1>
 			</div>

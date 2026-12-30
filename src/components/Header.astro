@@ -1,29 +1,45 @@
 ---
 import { SITE_TITLE } from '../consts';
-import { type Alternates, type Locale, sitePagePath } from '../i18n';
+import {
+	type Alternates,
+	LOCALE_META,
+	type Locale,
+	localeFromHtmlLang,
+	type SitePageLocale,
+	sitePagePath,
+} from '../i18n';
 import HeaderLink from './HeaderLink.astro';
 import LangSwitcher from './LangSwitcher.astro';
 
 interface Props {
 	current: Locale;
 	alternates: Alternates;
+	htmlLang?: string;
 }
 
-const { current, alternates } = Astro.props;
-const navLocale = current === 'zh-hans' ? 'zh-hans' : 'en';
-const labels = navLocale === 'zh-hans'
-	? { projects: '项目', blog: '博客', about: '关于' }
-	: { projects: 'Projects', blog: 'Blog', about: 'About' };
+const { current, alternates, htmlLang } = Astro.props;
+const uiLang = localeFromHtmlLang(htmlLang ?? LOCALE_META[current].htmlLang);
+const navLocale: SitePageLocale = uiLang === 'en' ? 'en' : 'zh-hans';
+const crossLang = uiLang === 'zh-hant' ? LOCALE_META['zh-hans'].htmlLang : undefined;
+
+const NAV_LABELS: Record<Locale, { main: string; skip: string; projects: string; blog: string; about: string }> = {
+	en: { main: 'Main', skip: 'Skip to content', projects: 'Projects', blog: 'Blog', about: 'About' },
+	'zh-hans': { main: '主导航', skip: '跳到正文', projects: '项目', blog: '博客', about: '关于' },
+	'zh-hant': { main: '主導覽', skip: '跳到內文', projects: '專案', blog: '網誌', about: '關於' },
+};
+
+const labels = NAV_LABELS[uiLang];
 ---
 
+<a class="skip-link" href="#main">{labels.skip}</a>
 <header>
-	<a class="site-name" href={sitePagePath(navLocale, 'home')}>{SITE_TITLE}</a>
-	<nav>
+	<a class="site-name" href={sitePagePath(navLocale, 'home')} hreflang={crossLang}>{SITE_TITLE}</a>
+	<nav aria-label={labels.main}>
 		{(['projects', 'blog', 'about'] as const).map((key) => (
-			<HeaderLink href={sitePagePath(navLocale, key)}>{labels[key]}</HeaderLink>
+			<HeaderLink href={sitePagePath(navLocale, key)} hreflang={crossLang}>{labels[key]}</HeaderLink>
 		))}
 	</nav>
-	<LangSwitcher current={current} alternates={alternates} />
+	<LangSwitcher current={current} alternates={alternates} uiLang={uiLang} />
 </header>
 <style>
 	header, nav {

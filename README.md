@@ -1,63 +1,53 @@
-# Astro Starter Kit: Blog
+# Randolph Freestyle
 
-```sh
-npm create astro@latest -- --template blog
+Source for [randolphfreestyle.com](https://randolphfreestyle.com), a personal portfolio and blog in English and Simplified Chinese, with one blog post also available in Traditional Chinese.
+
+## Stack
+
+- [Astro](https://astro.build) (static site, MDX, RSS, sitemap)
+- Open Graph PNG cards generated at build time with Satori and `@resvg/resvg-js`
+- Build-time Chinese font subset inlining (`scripts/zh-fonts.mjs`)
+- Playwright and `@axe-core/playwright` for browser and accessibility tests
+
+## Requirements
+
+- Node.js `>= 22.23.4`
+- Chrome installed locally (used by `npm test` via Playwright's `channel: 'chrome'`)
+
+## Commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Production builds set `ZH_COMMON_FONTS=1` so Simplified Chinese pages inline the shared `KingHwa OldSong` slices from `scripts/common-fonts.json` (generated offline by `scripts/build-common-fonts`) with priority over the larger original slices, which remain as fallback for new characters:
 
-Features:
-
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
-
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+```bash
+# bash / zsh
+ZH_COMMON_FONTS=1 npm run build -- --force
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+```powershell
+# PowerShell
+$env:ZH_COMMON_FONTS='1'; npm run build -- --force
+```
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+Validate the built `dist/` output (HTML pages, local resources, anchors, sitemap, RSS feeds, blog pairings, and draft exclusion) and run the test suite (requires a build first):
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+```bash
+node scripts/check-dist.mjs
+npm test
+```
 
-Any static assets, like images, can be placed in the `public/` directory.
+## Content
 
-## 🧞 Commands
+- `src/content/blog/` — default blog posts and short notes (`kind: note`), with translations in `zh-hans/` and `zh-hant/`
+- `src/content/projects/` — default project pages, with translations in `zh-hans/`
+- Entries with `draft: true` are shown only in `npm run dev` and omitted from production builds.
 
-All commands are run from the root of the project, from a terminal:
+## Deployment
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds with `ZH_COMMON_FONTS=1`, runs `node scripts/check-dist.mjs` and `npm test`, and deploys `dist/` to GitHub Pages.

@@ -4,16 +4,23 @@ import { type Alternates, LOCALES, LOCALE_META, type Locale } from '../i18n';
 interface Props {
 	current: Locale;
 	alternates: Alternates;
+	uiLang?: Locale;
 }
 
-const { current, alternates } = Astro.props;
+const LANG_LABEL: Record<Locale, string> = {
+	en: 'Language',
+	'zh-hans': '语言',
+	'zh-hant': '語言',
+};
+
+const { current, alternates, uiLang = current } = Astro.props;
 const available = LOCALES.filter((lang) => lang !== current && alternates[lang]);
 ---
 
 {
 	available.length > 0 && (
 		<>
-			<nav class="lang-switcher" aria-label="Language">
+			<nav class="lang-switcher" aria-label={LANG_LABEL[uiLang]}>
 				{available.map((lang) => (
 					<a href={alternates[lang]} hreflang={LOCALE_META[lang].htmlLang}
 						lang={LOCALE_META[lang].htmlLang} data-set-lang={lang}>

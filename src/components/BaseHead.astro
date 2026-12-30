@@ -34,7 +34,7 @@ const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const {
 	title,
 	description,
-	image = '/og/default.png',
+	image,
 	type = 'website',
 	publishedTime,
 	modifiedTime,
@@ -44,10 +44,12 @@ const {
 	noindex = false,
 } = Astro.props;
 const alternateLinks = Object.entries(alternates) as [Locale, string][];
-const imagePath = typeof image === 'string' ? image : image.src;
+const defaultImage = htmlLang === 'zh-Hans' || lang === 'zh-hans' ? '/og/zh-hans/default.png' : '/og/default.png';
+const resolvedImage = image ?? defaultImage;
+const imagePath = typeof resolvedImage === 'string' ? resolvedImage : resolvedImage.src;
 const ogImageURL = new URL(imagePath, Astro.site ?? Astro.url);
-const ogImageWidth = typeof image === 'string' ? 1200 : image.width;
-const ogImageHeight = typeof image === 'string' ? 630 : image.height;
+const ogImageWidth = typeof resolvedImage === 'string' ? 1200 : resolvedImage.width;
+const ogImageHeight = typeof resolvedImage === 'string' ? 630 : resolvedImage.height;
 const ogLocale =
 	htmlLang === 'zh-Hans' ? 'zh_CN' : htmlLang === 'zh-Hant-TW' ? 'zh_TW' : OG_LOCALE[lang];
 const zhLatinFontCss =
@@ -63,7 +65,7 @@ const zhLatinFontCss =
 <link
 	rel="alternate"
 	type="application/rss+xml"
-	title={lang === 'zh-hans' ? ZH_HANS_RSS_TITLE : SITE_TITLE}
+	title={lang === 'en' ? SITE_TITLE : ZH_HANS_RSS_TITLE}
 	href={new URL(rssPath(lang), Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />

@@ -6,7 +6,7 @@ import PostRow from '../PostRow.astro';
 import ProjectRow from '../ProjectRow.astro';
 import Header from '../Header.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../../consts';
+import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_SITE_DESCRIPTION } from '../../consts';
 import {
 	LOCALE_META,
 	resolveLocalizedEntries,
@@ -50,8 +50,7 @@ const COPY: Record<
 		allPosts: 'All posts',
 	},
 	'zh-hans': {
-		description:
-			'Randolph，在新加坡就读的 IT 学生。这里记录由我定义问题、把关验收、AI agent 编写大部分代码的小型软件项目。',
+		description: ZH_HANS_SITE_DESCRIPTION,
 		heading: '你好，我是 Randolph。',
 		intro1:
 			'我是一名在新加坡读书的 IT 学生。我做一些由 AI agent 编写大部分代码的小型软件项目：我负责定义问题、把规则写清楚，并在每次交付前逐项检查结果。',
@@ -115,8 +114,8 @@ const posts = resolveLocalizedEntries(
 		</style>
 	</head>
 	<body>
-		<Header current={lang} alternates={alternates} />
-		<main>
+		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
+		<main id="main" tabindex="-1">
 			<div class="archive-row">
 				<div class="intro right-column">
 					<h1>{copy.heading}</h1>

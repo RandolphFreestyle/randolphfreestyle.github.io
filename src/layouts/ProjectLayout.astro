@@ -83,8 +83,8 @@ const hasDetails = Boolean(role?.trim() || modelList || aiScope?.trim() || verif
 		</style>
 	</head>
 	<body>
-		<Header current={lang} alternates={alternates} />
-		<main>
+		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
+		<main id="main" tabindex="-1">
 			<article>
 				<header class="archive-row entry-header">
 					<div class="meta">

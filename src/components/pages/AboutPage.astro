@@ -45,8 +45,8 @@ const meta = META[lang];
 		/>
 	</head>
 	<body>
-		<Header current={lang} alternates={alternates} />
-		<main>
+		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
+		<main id="main" tabindex="-1">
 			<div class="archive-row entry-header">
 				<h1 class="right-column">{lang === 'zh-hans' ? '关于' : 'About'}</h1>
 			</div>
