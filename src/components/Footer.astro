@@ -9,25 +9,91 @@ interface Props {
 const { lang } = Astro.props;
 const email = 'hello@randolphfreestyle.com';
 const today = new Date();
+
+// Simplified Chinese copy sticks to characters already in the common slices on every zh-Hans page.
+const THEME_LABELS: Record<Locale, { label: string; system: string; light: string; dark: string }> = {
+	en: { label: 'Theme', system: 'System', light: 'Light', dark: 'Dark' },
+	'zh-hans': { label: '主题', system: '自动', light: '明', dark: '暗' },
+	'zh-hant': { label: '主題', system: '跟隨系統', light: '淺色', dark: '深色' },
+};
+
+const theme = THEME_LABELS[lang];
+const themeOptions = [
+	{ value: 'system', text: theme.system },
+	{ value: 'light', text: theme.light },
+	{ value: 'dark', text: theme.dark },
+] as const;
 ---
 
 <footer class="meta">
 	<span>&copy; {today.getFullYear()} {SITE_TITLE}</span>
-	<div>
+	<div class="theme-switcher" role="group" aria-labelledby="theme-label" hidden>
+		<span id="theme-label">{theme.label}</span>
+		{themeOptions.map(({ value, text }) => (
+			<button type="button" data-theme-option={value} aria-pressed={value === 'system' ? 'true' : 'false'}>
+				{text}
+			</button>
+		))}
+	</div>
+	<div class="footer-links">
 		<a href={GITHUB_URL} target="_blank" rel="noopener">GitHub</a>
 		<a href={rssPath(lang)}>RSS</a>
 		<a href={`mailto:${email}`}>{email}</a>
 	</div>
 </footer>
+<script is:inline>
+	(function () {
+		var switcher = document.querySelector('.theme-switcher');
+		if (!switcher) return;
+		switcher.hidden = false;
+		if (window.__syncTheme) window.__syncTheme();
+		switcher.addEventListener('click', function (e) {
+			var btn = e.target instanceof Element ? e.target.closest('button[data-theme-option]') : null;
+			if (!btn || !window.__setTheme) return;
+			window.__setTheme(btn.getAttribute('data-theme-option'));
+		});
+	})();
+</script>
 <style>
-	footer, footer div {
+	footer, .footer-links {
 		display: flex;
 		flex-wrap: wrap;
+		align-items: center;
 		gap: 0.5rem 1.25rem;
 	}
 	footer {
 		justify-content: space-between;
 		border-top: 1px solid var(--ink);
 		padding-block: 1.5rem 2.5rem;
+	}
+	.theme-switcher:not([hidden]) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0 0.25rem;
+	}
+	#theme-label { margin-right: 0.5rem; }
+	.theme-switcher button {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		min-width: 2.75rem;
+		min-height: 2.75rem;
+		padding: 0 0.25rem;
+		border: 0;
+		background: none;
+		color: var(--muted);
+		font: inherit;
+		cursor: pointer;
+	}
+	.theme-switcher button:hover {
+		color: var(--ink);
+	}
+	.theme-switcher button[aria-pressed='true'] {
+		color: var(--ink);
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 0.25em;
+		text-decoration-thickness: 1.5px;
 	}
 </style>

@@ -76,6 +76,54 @@ const jsonLdScript = jsonLd
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="theme-color" content="#faf8f3" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#161616" media="(prefers-color-scheme: dark)" />
+<script is:inline>
+	(function () {
+		var k = 'theme';
+		function read() {
+			try {
+				var v = localStorage.getItem(k);
+				return v === 'light' || v === 'dark' ? v : null;
+			} catch (_) {
+				return undefined;
+			}
+		}
+		function apply(t) {
+			var r = document.documentElement;
+			if (t === 'light' || t === 'dark') r.setAttribute('data-theme', t);
+			else r.removeAttribute('data-theme');
+			var l = document.querySelector('meta[name="theme-color"][media*="light"]');
+			var d = document.querySelector('meta[name="theme-color"][media*="dark"]');
+			if (l) l.setAttribute('content', t === 'dark' ? '#161616' : '#faf8f3');
+			if (d) d.setAttribute('content', t === 'light' ? '#faf8f3' : '#161616');
+			var active = t || 'system';
+			document.querySelectorAll('[data-theme-option]').forEach(function (b) {
+				b.setAttribute('aria-pressed', String(b.getAttribute('data-theme-option') === active));
+			});
+		}
+		function sync() {
+			var s = read();
+			if (s !== undefined) apply(s);
+		}
+		window.__setTheme = function (choice) {
+			var next = choice === 'light' || choice === 'dark' ? choice : null;
+			try {
+				if (next) localStorage.setItem(k, next);
+				else localStorage.removeItem(k);
+			} catch (_) {}
+			apply(next);
+		};
+		window.__syncTheme = sync;
+		apply(read() || null);
+		window.addEventListener('pageshow', sync);
+		document.addEventListener('prerenderingchange', sync);
+		window.addEventListener('storage', function (e) {
+			if (e.key === k) apply(e.newValue === 'light' || e.newValue === 'dark' ? e.newValue : null);
+			else if (e.key === null) sync();
+		});
+	})();
+</script>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" href="/favicon.ico" />
 <link rel="sitemap" href="/sitemap-index.xml" />

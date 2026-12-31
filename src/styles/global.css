@@ -18,6 +18,34 @@
 	--font-zh-hans: 'KingHwa OldSong', 'Noto Serif SC';
 	--font-zh-hant: 'Noto Serif TC';
 }
+@supports (color: light-dark(#000, #fff)) {
+	:root {
+		color-scheme: light dark;
+		--paper: light-dark(#faf8f3, #161616);
+		--ink: light-dark(#1c1c1c, #e5e2dc);
+		--muted: light-dark(#5b605d, #a09d97);
+		--rule: light-dark(#dad7cd, #353432);
+		--green: light-dark(#1f5c46, #7dba9a);
+		--code-bg: light-dark(#f0ede4, #212121);
+		--code-border: light-dark(transparent, #353432);
+	}
+	:root[data-theme='light'] { color-scheme: only light; }
+	:root[data-theme='dark'] { color-scheme: dark; }
+	@media (prefers-color-scheme: dark) {
+		:root:not([data-theme='light']) img { filter: brightness(0.88); }
+	}
+	:root[data-theme='dark'] img { filter: brightness(0.88); }
+}
+@media print {
+	:root,
+	:root[data-theme='dark'] {
+		color-scheme: only light;
+	}
+	:root img,
+	:root[data-theme='dark'] img {
+		filter: none;
+	}
+}
 body {
 	margin: 0;
 	background: var(--paper);
@@ -100,7 +128,7 @@ a:hover { color: var(--ink); }
 	text-decoration: none;
 }
 :is(nav, h1, h2, h3, h4, h5, h6) a:hover { color: var(--green); }
-:is(a, button, .table-wrap):focus-visible {
+:is(a, button, .table-wrap, pre):focus-visible {
 	outline: 2px solid var(--green);
 	outline-offset: 3px;
 }
@@ -180,6 +208,7 @@ pre {
 	padding: 1.25rem;
 	overflow-x: auto;
 	overflow-wrap: normal;
+	box-shadow: 0 0 0 1px var(--code-border, transparent);
 }
 pre > code { all: unset; }
 blockquote {
