@@ -462,7 +462,7 @@ export function getBanner(
 		throw new Error(`Missing banner copy for ${section}/${slug} (${lang})`);
 	}
 	// Desktop image is 850px wide at (412,-30) in a 1158px card. Labels keep one
-	// fixed edge; a low estimate of their width keeps each line start on the label.
+	// fixed edge and are never narrower than the estimate, whatever font is used.
 	const lines = banner.points.map(([px, py], i) => {
 		const x = 412 + (px * 850) / 1280,
 			y = -30 + (py * 850) / 1280;
@@ -471,7 +471,7 @@ export function getBanner(
 		const left = i % 2 ? 1134 - width : i === 0 ? 476 : 440;
 		const sx = Math.max(left + 12, Math.min(left + width - 12, x));
 		const sy = i < 2 ? (copy.callouts[i].pills ? 92 : 85) : 378;
-		return { x, y, path: `M${sx} ${sy}v${i < 2 ? 14 : -14}H${x}V${y}` };
+		return { x, y, width, path: `M${sx} ${sy}v${i < 2 ? 14 : -14}H${x}V${y}` };
 	});
 	return {
 		image,

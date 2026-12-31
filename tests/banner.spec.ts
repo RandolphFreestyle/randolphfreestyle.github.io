@@ -561,6 +561,17 @@ for (const [section, lang] of [
 				}, entries);
 				expect.soft(errors, width + 'px').toEqual([]);
 			}
+			// Without Chinese fonts glyphs can be much narrower. Lines must still start on their labels.
+			await page.setViewportSize({ width: 1440, height: 900 });
+			await page.addStyleTag({ content: '.callout { letter-spacing: -4px }' });
+			const loose = await page.locator('[data-banner]').evaluateAll(cards => cards.flatMap(card => {
+				const labels = [...card.querySelectorAll('.callout')].map(label => label.getBoundingClientRect());
+				return [...card.querySelectorAll<SVGPathElement>('.leaders path')].flatMap((line, i) => {
+					const { x } = line.getPointAtLength(0).matrixTransform(line.getScreenCTM()!);
+					return x < labels[i].left || x > labels[i].right ? [card.querySelector('a')!.pathname + ' ' + i] : [];
+				});
+			}));
+			expect(loose).toEqual([]);
 		});
 	for (const colorScheme of ['light', 'dark'] as const) {
 		test(`${path} ${colorScheme} system, manual override, print and accessibility`, async ({
