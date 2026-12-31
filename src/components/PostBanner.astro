@@ -3,6 +3,7 @@ import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { LOCALE_META, type Locale } from '../i18n';
 import type { getBanner } from '../lib/blog-banners';
+import CardIcon from './CardIcon.astro';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
@@ -15,106 +16,487 @@ interface Props {
 
 const { entry, href, lang, banner, eager } = Astro.props;
 const { htmlLang, dateLocale } = LOCALE_META[lang];
+const { headline, subtitle, icon, lines, callouts, cardIcons, tones } = banner;
+const titleParts = (text: string) => lang === 'en' ? [text] : text.split(/([A-Za-z][A-Za-z0-9-]*)/);
 ---
 
-<li class="banner" data-banner lang={htmlLang}>
-	<div class="stamp meta">
-		<FormattedDate date={entry.data.pubDate} locale={dateLocale} />
-		<slot name="status" />
-		<span>{banner.badge}</span>
-	</div>
-	<h2><a href={href} lang={htmlLang}>{entry.data.title}</a></h2>
-	<p>{banner.subtitle}<slot name="stack" /></p>
-	<div class="scene">
-		<div class="model">
-			<Picture src={banner.image} widths={[320, 480, 640, 800]} formats={['avif']}
-				fallbackFormat="webp" quality={70} alt="" loading={eager ? 'eager' : 'lazy'}
-				sizes="(max-width: 760px) min(100vw - 40px, 480px), min(52vw, 480px)" />
-			<svg viewBox="0 0 1280 800" aria-hidden="true">
-				{banner.points.map(([x, y], i) => (
-					<g>
-						<path d={`M${i ? 960 : 320} 0 V60 H${x} V${y}`} />
-						<circle cx={x} cy={y} r="11" />
-					</g>
-				))}
-			</svg>
+<li class="banner" data-banner lang={htmlLang} style={{ '--measure': banner.measure, '--subtitle-size': banner.subtitleSize }}>
+	<div class="hero">
+		<div class="headline" aria-hidden="true">
+			<div>{titleParts(headline[0]).map((part, i) => i % 2 ? <span class="latin">{part}</span> : part)}</div>
+			<div class="highlight"><CardIcon name={icon} />{titleParts(headline[1]).map((part, i) => i % 2 ? <span class="latin">{part}</span> : part)}</div>
 		</div>
-		<ul>{banner.labels.map(label => <li>{label}</li>)}</ul>
+		<div class="subtitle">{subtitle.split(/(\d[\d/]*)/).map((part, i) => i % 2 ? <b>{part}</b> : part)}</div>
+		<Picture src={banner.image} widths={[384, 480, 640, 768, 850, 1024, 1280]} formats={['avif']}
+			fallbackFormat="webp" quality={70} alt="" loading={eager ? 'eager' : 'lazy'}
+			sizes="(min-width: 1220px) 850px, (min-width: 760px) calc(62.72vw - 26px), calc(118vw - 50px)" />
+		<div class="footnote"><CardIcon name="layers" />{banner.footer}</div>
+		<svg class="leaders" aria-hidden="true">
+			{lines.map(({ path, x, y }, i) => (
+				<g class={tones[i]}>
+					<path d={path} fill="none" stroke-width="2" stroke-dasharray="2 4" stroke-linecap="round" />
+					<circle cx={x} cy={y} r="6" fill="white" stroke-width="2.5" />
+					<circle cx={x} cy={y} r="2" fill="var(--tone)" stroke="none" />
+				</g>
+			))}
+		</svg>
 	</div>
+	<div class="summary">
+		<div class="category"><CardIcon name={icon} /><span>{banner.badge}</span><slot name="status" /></div>
+		<h2><a href={href} lang={htmlLang}>{titleParts(entry.data.title).map((part, i) => i % 2 ? <span class="latin">{part}</span> : part)}</a></h2>
+		<p><FormattedDate date={entry.data.pubDate} locale={dateLocale} /> · {entry.data.description}</p>
+	</div>
+	<ul class="callouts">
+		{callouts.map(({ title, sub, pills }, i) => (
+			<li class:list={['callout', tones[i]]}>
+				{cardIcons[i] && <CardIcon name={cardIcons[i]} />}
+				<div>
+					<strong>{title}</strong>
+					{pills ? <div class="pills">{pills.map(p => <i class={p.tone}>{p.text}</i>)}</div> : <em>{sub}</em>}
+				</div>
+			</li>
+		))}
+	</ul>
 </li>
 
 <style>
 	.banner {
+		--card: light-dark(#fffefb, #191a19);
+		--edge: light-dark(#d5d2c7, #383a37);
+		--o: light-dark(#d96b27, #e58e52);
+		--line: light-dark(#26302c, #d9d5cc);
+		--grid: light-dark(#e9e5da, #232322);
+		container-type: inline-size;
+		display: block;
+		position: relative;
+		padding: 0;
+		margin: 0 0 40px;
+		border: 1px solid var(--edge);
+		border-radius: 20px;
+		overflow: hidden;
+		background: var(--card);
+		line-height: 1.3;
+	}
+	.hero {
+		position: relative;
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) min(52vw, 480px);
-		grid-template-rows: 1fr auto 1fr;
-		column-gap: 1rem;
-		padding-block: 1.75rem;
-		break-inside: avoid;
-		align-items: center;
+		padding: 26px 0 0;
+		background:
+			linear-gradient(var(--grid) 1px, transparent 1px) 0 0/24px 24px,
+			linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0/24px 24px;
 	}
-	.banner:lang(en) { font-family: var(--font-body); }
-	.banner:lang(zh-Hans) { font-family: var(--font-zh-hans), var(--font-body-zh, var(--font-body)), var(--font-body); }
-	p { margin: 0; font-size: 1rem; color: var(--muted); text-wrap: pretty; }
-	.model { position: relative; }
-	.scene .model :global(img) { width: 100%; border: none; }
-	.stamp { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
-	.banner .stamp { align-self: end; }
-	span {
-		font-size: .9375rem;
-		color: var(--green);
-		background: light-dark(#ddece4, #1b3127);
-		border-radius: 1em;
-		padding: .1em .75em;
+	.hero::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		background: radial-gradient(
+			75% 85% at 62% -12%,
+			light-dark(#cfe8db99, #2f7a5766),
+			transparent 72%
+		);
 	}
-	.banner h2 {
-		font: inherit;
+	.hero::after {
+		content: "";
+		position: absolute;
+		inset: auto 0 0;
+		height: 38%;
+		background: linear-gradient(transparent, var(--card) 90%);
+	}
+	.hero > :global(*) {
+		position: relative;
+	}
+	.hero .headline,
+	.hero .subtitle {
+		z-index: 2;
+		margin-left: 24px;
+	}
+	.headline {
+		font-size: min(62px, calc((100cqw - 36px) / var(--measure)));
+		order: 0;
+		width: max-content;
+		font-family: var(--font-heading);
 		font-weight: 700;
-		font-size: clamp(1.5rem, 3.2vw, 2rem);
-		line-height: 1.23;
-		margin-block: 1rem;
+		line-height: 1.16;
+		letter-spacing: -0.01em;
+		color: light-dark(#26302c, #ece9e2);
+		white-space: nowrap;
 	}
-	.banner h2:lang(zh) { word-break: keep-all; overflow-wrap: anywhere; }
-	.banner h2:lang(en) { font-family: var(--font-heading); }
-	.banner p { align-self: start; }
-	.banner .scene {
-		grid-area: 1 / 2 / 4;
+
+	.highlight {
 		display: flex;
-		flex-direction: column-reverse;
-		--grid: light-dark(#e7e3d8, #242422);
-		background: linear-gradient(var(--grid) 1px, transparent 1px),
-			linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-		background-size: 24px 24px;
+		align-items: center;
+		gap: 0.22em;
+		width: max-content;
+		margin: 0.12em 0 0 -10px;
+		padding: 0.07em 0.3em 0.1em 0.22em;
+		border-radius: 12px;
+		background: light-dark(#cfe8db, #1d3a2d);
+		color: light-dark(#17573f, #8fd0ae);
 	}
-	ul {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		align-items: end;
+	.highlight :global(svg) {
+		width: 0.82em;
+		height: 0.82em;
+		flex: none;
+	}
+	.subtitle {
+		font-size: 17px;
+		color: light-dark(#4a504d, #c9c5bc);
+		margin-top: 12px;
+		margin-right: 20px;
+		text-wrap: balance;
+	}
+	.subtitle b {
+		color: light-dark(#1c1c1c, #f1eee7);
+		font-weight: 700;
+	}
+	.footnote,
+	.leaders {
+		display: none;
+	}
+	.hero :global(picture) {
+		order: 3;
+		width: 118%;
+		max-width: none;
+		height: auto;
+		border: 0;
+		margin: 6px 0 0 -9%;
+	}
+	.summary {
+		padding: 0 24px 22px;
+		margin-top: -10px;
+	}
+	.category {
+		position: relative;
+		display: flex;
+		gap: 8px;
+		align-items: center;
+		font-size: 16px;
+		font-weight: 600;
+		color: var(--muted);
+	}
+	.category :global(svg) {
+		width: 18px;
+		height: 18px;
+		color: var(--green);
+	}
+
+	.summary h2 {
+		font-size: clamp(24px, 3vw, 33px);
+		line-height: 1.3;
+		font-weight: 700;
+		margin: 5px 0 7px;
+	}
+	.summary h2:lang(zh),
+	.subtitle:lang(zh) {
+		word-break: keep-all;
+		overflow-wrap: normal;
+	}
+	@media (min-width: 760px) {
+		.summary p:lang(zh) {
+			word-break: keep-all;
+		}
+	}
+	.summary p {
+		margin: 0;
+		font-size: clamp(17px, 1.7vw, 19px);
+		line-height: 1.6;
+		color: var(--muted);
+		max-width: none;
+		text-wrap: pretty;
+	}
+
+	.callouts {
 		list-style: none;
 		margin: 0;
-		padding: 0;
-		text-align: center;
-		font-size: .9375rem;
-		line-height: 1.4;
+		padding: 0 24px 26px;
+		display: grid;
+		gap: 10px 28px;
 	}
-	ul li {
-		justify-self: center;
-		margin-inline: 3px;
-		padding: .3em .6em;
-		background: light-dark(#fff, #1e1e1d);
-		border: 1px solid var(--rule);
-		border-bottom: 2px solid var(--pin);
+	.callout {
+		display: flex;
+		gap: 9px;
+		align-items: center;
+		border-left: 3px solid var(--line);
+		padding: 0 0 0 12px;
 	}
-	ul li:first-child, g:first-child { --pin: light-dark(#d96b27, #e58e52); }
-	ul li:last-child, g:last-child { --pin: var(--green); }
-	svg { position: absolute; inset: 0; width: 100%; }
-	path { fill: none; stroke: var(--pin); stroke-width: 4; }
-	circle { fill: var(--pin); stroke: white; stroke-width: 4; }
-	@media (max-width: 760px) {
-		.banner { display: block; padding-block: 1.5rem; }
-		.banner .scene { max-width: 480px; margin: 1rem auto 0; flex-direction: column; }
-		svg { display: none; }
-		ul { grid-template-columns: 1fr; text-align: left; background: var(--paper); gap: .4rem; }
-		ul li { justify-self: start; margin: 0; border: none; border-left: 3px solid var(--pin); background: none; padding-block: 0; }
+	.callout.orange {
+		border-color: var(--o);
+	}
+	.callout.accent {
+		border-color: var(--green);
+	}
+	.callout > :global(svg) {
+		display: none;
+		width: 24px;
+		height: 24px;
+		flex: none;
+		color: var(--green);
+	}
+	.callout strong {
+		display: block;
+		font-size: 17px;
+		line-height: 1.3;
+		color: var(--ink);
+	}
+	.callout em {
+		display: block;
+		font:
+			14px/1.4 Consolas,
+			ui-monospace,
+			Menlo,
+			var(--font-zh-hans),
+			monospace;
+		color: var(--muted);
+	}
+	.pills {
+		display: flex;
+		gap: 6px;
+		margin: 3px 0 2px;
+	}
+	.pills i {
+		font:
+			700 14px/1.45 Consolas,
+			ui-monospace,
+			Menlo,
+			var(--font-zh-hans),
+			monospace;
+		border: 1px solid;
+		border-radius: 5px;
+		padding: 0 6px;
+	}
+	.pills .green {
+		color: light-dark(#1f5c46, #9bd4b6);
+		background: light-dark(#ddece4, #1c362a);
+	}
+	.pills .orange {
+		color: light-dark(#a8480f, #f3b080);
+		background: light-dark(#fae4d4, #3c2416);
+	}
+	@media (min-width: 760px) and (max-width: 1219.98px) {
+		.hero {
+			grid-template-columns: 44% 56%;
+			grid-template-rows: 1fr auto auto 1.4fr;
+			padding: 14px 0 0;
+		}
+		.hero .headline {
+			font-size: min(60px, calc((44cqw - 36px) / var(--measure)));
+			grid-area: 2/1;
+		}
+		.hero .subtitle {
+			grid-area: 3/1;
+		}
+		.hero :global(picture) {
+			grid-area: 1/2/5;
+			width: 112%;
+			margin: 0;
+		}
+		.hero .headline,
+		.hero .subtitle {
+			margin-left: 34px;
+		}
+		.summary,
+		.callouts {
+			padding-inline: 34px;
+		}
+		.callouts {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+	@media (min-width: 1220px) {
+		.hero {
+			display: block;
+			height: 438px;
+			padding: 50px 0 0 44px;
+			overflow: hidden;
+		}
+		.hero > :global(*) {
+			position: absolute;
+		}
+		.hero .headline {
+			position: relative;
+			margin: 0;
+			font-size: min(76px, calc(412px / var(--measure)));
+		}
+		.hero .headline:lang(zh) {
+			font-size: min(68px, calc(412px / var(--measure)));
+		}
+		.highlight {
+			margin-left: -14px;
+		}
+		.hero .subtitle {
+			position: relative;
+			max-width: 412px;
+			margin: 18px 0 0 2px;
+			font-size: var(--subtitle-size, 21px);
+		}
+		.hero .footnote {
+			z-index: 2;
+			left: 46px;
+			bottom: 66px;
+			display: flex;
+			gap: 9px;
+			align-items: center;
+			font-size: 16px;
+			color: var(--muted);
+			white-space: nowrap;
+		}
+		.footnote :global(svg) {
+			width: 17px;
+			height: 17px;
+		}
+		.hero :global(picture) {
+			left: 412px;
+			top: -30px;
+			width: 850px;
+			margin: 0;
+		}
+		.hero .leaders {
+			display: block;
+			z-index: 2;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+		}
+		.summary {
+			padding: 0 46px 34px;
+			margin-top: -6px;
+		}
+		.category {
+			font-size: 17px;
+		}
+		.callouts {
+			display: contents;
+		}
+		.callout {
+			position: absolute;
+			z-index: 4;
+			background: light-dark(#fff, #20201f);
+			border: 2px solid var(--line);
+			border-radius: 10px;
+			padding: 7px 14px 8px 13px;
+			white-space: nowrap;
+			box-shadow: 3px 3px 0 var(--line);
+		}
+		.callout.orange {
+			background: light-dark(#fdeadd, #3a2417);
+			box-shadow: 3px 3px 0 var(--o);
+		}
+		.callout.orange em {
+			color: light-dark(#a8480f, #f3b080);
+		}
+		.callout.accent {
+			box-shadow: 3px 3px 0 var(--green);
+		}
+		.callout > :global(svg) {
+			display: block;
+		}
+		.callout strong {
+			font-size: 18px;
+		}
+		.callout:nth-child(1) {
+			left: 476px;
+			top: 22px;
+		}
+		.callout:nth-child(2) {
+			right: 24px;
+			top: 22px;
+		}
+		.callout:nth-child(3) {
+			left: 440px;
+			top: 378px;
+		}
+		.callout:nth-child(4) {
+			right: 24px;
+			top: 378px;
+		}
+	}
+
+	.hero :global(img) {
+		width: 100%;
+		max-width: none;
+		border: 0;
+	}
+	.banner:lang(en) {
+		font-family: var(--font-body);
+	}
+	.banner h2:lang(en) {
+		font-family: var(--font-heading);
+	}
+	.banner:lang(zh-Hans) {
+		font-family: var(--font-zh-hans), var(--font-body);
+	}
+	.banner .headline:lang(zh),
+	.banner h2:lang(zh) {
+		font-family: var(--font-zh-hans), var(--font-heading);
+	}
+	.ink {
+		--tone: var(--line);
+	}
+	.orange {
+		--tone: var(--o);
+	}
+	.accent {
+		--tone: var(--green);
+	}
+	g {
+		stroke: var(--tone);
+	}
+	.banner {
+		break-inside: avoid;
+	}
+	.banner:has(a:focus-visible) {
+		outline: 3px solid var(--green);
+		outline-offset: 4px;
+	}
+	h2 a::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: 5;
+	}
+
+	.latin {
+		font-family: var(--font-heading);
+	}
+	@media (max-width: 395px) {
+		/* The longest unbroken Chinese title has twelve characters. */
+		.summary h2:lang(zh) {
+			font-size: clamp(14px, calc((100cqw - 50px) / 12.5), 24px);
+		}
+	}
+</style>
+
+<style is:global>
+	/* Leader lines are drawn for a 1160px card, so this stays in px. The 1220px breakpoint leaves room for a scrollbar. */
+	.card-index.card-index {
+		width: min(1160px, 100% - 40px);
+		padding-top: 40px;
+	}
+	.card-index h1 {
+		font-size: clamp(38px, 5vw, 52px);
+		line-height: 1.2;
+	}
+	.card-index h1 span {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.24em;
+		padding: 0.06em 0.34em 0.1em 0.26em;
+		border-radius: 12px;
+		background: light-dark(#cfe8db, #1d3a2d);
+		color: light-dark(#17573f, #8fd0ae);
+	}
+	.card-index h1 svg {
+		width: 0.8em;
+		height: 0.8em;
+	}
+	.card-index .archive-list {
+		border: none;
+		margin-top: 2rem;
+	}
+	.card-index .archive-list > .archive-row + .banner {
+		margin-top: 20px;
+	}
+	.card-index .archive-list > .banner + .archive-row {
+		border: none;
 	}
 </style>

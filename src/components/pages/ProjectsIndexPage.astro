@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import CardIcon from '../CardIcon.astro';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
@@ -70,10 +71,8 @@ const projects = resolveLocalizedEntries(
 	</head>
 	<body>
 		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
-		<main id="main" tabindex="-1">
-			<div class="archive-row">
-				<h1>{copy.heading}</h1>
-			</div>
+		<main class="card-index" id="main" tabindex="-1">
+			<h1><span><CardIcon name="grid" />{copy.heading}</span></h1>
 			<ul class="archive-list">
 				{projects.map((item) => {
 					const locale = localeFromHtmlLang(htmlLangFor(item.lang, item.entry.data.title));
@@ -81,15 +80,12 @@ const projects = resolveLocalizedEntries(
 					if (!banner) return <ProjectRow {...item} pageLang={lang} draftLabel={copy.draft} />;
 					const eager = firstBanner;
 					firstBanner = false;
-					const { status, draft, stack } = item.entry.data;
+					const { status, draft } = item.entry.data;
 					return (
 						<PostBanner entry={item.entry} href={item.href} lang={locale} {banner} {eager}>
 							<Fragment slot="status">
-								{status && <div class:list={{ active: status === 'active' }}>{PROJECT_LABELS[locale].states[status]}</div>}
+								{status && <span class:list={{ active: status === 'active' }}>· {PROJECT_LABELS[locale].states[status]}</span>}
 								{draft && <strong>{copy.draft}</strong>}
-							</Fragment>
-							<Fragment slot="stack">
-								{stack.length > 0 && <small class="meta">{stack.join(', ')}</small>}
 							</Fragment>
 						</PostBanner>
 					);
@@ -103,5 +99,4 @@ const projects = resolveLocalizedEntries(
 <style>
 	.active { color: var(--green); font-weight: 600; }
 	strong { color: var(--ink); }
-	small { display: block; margin-top: .625rem; }
 </style>

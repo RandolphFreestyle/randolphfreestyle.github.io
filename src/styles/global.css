@@ -55,8 +55,11 @@ body {
 	text-autospace: normal;
 }
 body > header, main, body > footer {
-	width: min(58rem, 100% - 40px);
+	width: min(72.5rem, 100% - 40px);
 	margin-inline: auto;
+}
+main:not(.card-index) {
+	width: min(58rem, 100% - 40px);
 }
 main {
 	padding-block: 3.5rem 4.5rem;
