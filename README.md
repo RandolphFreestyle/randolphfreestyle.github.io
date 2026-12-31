@@ -50,4 +50,6 @@ npm test
 
 ## Deployment
 
-Pushing to `main` triggers `.github/workflows/deploy.yml`, which builds with `ZH_COMMON_FONTS=1`, runs `node scripts/check-dist.mjs` and `npm test`, and deploys `dist/` to GitHub Pages.
+Pushing to `main` triggers `.github/workflows/deploy.yml`, which type-checks with `npm run check`, builds with `ZH_COMMON_FONTS=1`, runs `node scripts/check-dist.mjs` and `npm test`, and deploys `dist/` to GitHub Pages.
+
+`.github/workflows/live-check.yml` runs `node scripts/check-live.mjs` every Monday to check the live pages, feeds, font CDN and external links.
