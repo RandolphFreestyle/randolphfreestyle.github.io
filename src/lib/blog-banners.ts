@@ -79,6 +79,51 @@ const banners: Record<string, Banner> = {
 			},
 		},
 	},
+	'projects/b2b-website-rectification': {
+		points: [[346, 224], [910, 323]],
+		locales: {
+			'zh-hans': {
+				badge: "外贸网站整改",
+				subtitle: "每站 218 → 37 页 · 183 条审批删除 · 0 误删",
+				labels: ["分 6 批审批删除", "三个一级分类"],
+			},
+			'en': {
+				badge: "B2B Site Cleanup",
+				subtitle: "218 → 37 pages per site · 183 approved deletions · 0 by mistake",
+				labels: ["6 approved batches", "3 top-level categories"],
+			},
+		},
+	},
+	'projects/hok-analysis': {
+		points: [[367, 252], [941, 224]],
+		locales: {
+			'zh-hans': {
+				badge: "对局数据分析",
+				subtitle: "队友选强势英雄更难赢？468 场，未发现关联",
+				labels: ["先写假设，再看数据", "四组胜率几乎持平"],
+			},
+			'en': {
+				badge: "Match Data Analysis",
+				subtitle: "Do teammates' meta picks cost us wins? 468 games, no association found",
+				labels: ["Hypothesis written first", "Win rates nearly flat"],
+			},
+		},
+	},
+	'projects/pantry': {
+		points: [[522, 301], [890, 288]],
+		locales: {
+			'zh-hans': {
+				badge: "食藏 · 云端版",
+				subtitle: "在超市用手机查家里库存，断网也能看",
+				labels: ["在超市用 4G 查", "家里的三个存储区"],
+			},
+			'en': {
+				badge: "Shicang · Cloud",
+				subtitle: "Check home stock from the supermarket; last sync readable offline",
+				labels: ["Checked over 4G in store", "3 storage zones at home"],
+			},
+		},
+	},
 };
 
 const images = import.meta.glob<ImageMetadata>('../assets/banners/*.webp', {
@@ -86,13 +131,13 @@ const images = import.meta.glob<ImageMetadata>('../assets/banners/*.webp', {
 	import: 'default',
 });
 
-export function blogBanner(slug: string, lang: Locale) {
+export function getBanner(section: 'blog' | 'projects', slug: string, lang: Locale) {
 	const image = images[`../assets/banners/${slug}.webp`];
 	if (!image) return null;
-	const banner = banners[`blog/${slug}`];
+	const banner = banners[`${section}/${slug}`];
 	const copy = banner?.locales[lang];
 	if (!copy?.badge || !copy.subtitle || !copy.labels?.[0] || !copy.labels[1]) {
-		throw new Error(`Missing banner copy for blog/${slug} (${lang})`);
+		throw new Error(`Missing banner copy for ${section}/${slug} (${lang})`);
 	}
 	return { image, points: banner.points, ...copy };
 }

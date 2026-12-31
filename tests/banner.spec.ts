@@ -64,21 +64,93 @@ const expected = {
 	],
 };
 
-for (const lang of ['en', 'zh-hans'] as const) {
-	const path = lang === 'en' ? '/blog/' : '/zh-hans/blog/';
+const projectExpected = {
+	'en': [
+		{
+			slug: "b2b-website-rectification",
+			title: "Rectifying a B2B Export Website with a Multi-AI Workflow",
+			status: "Archived",
+			stack: "project management, AI agents, data integrity, QA",
+			badge: "B2B Site Cleanup",
+			subtitle: "218 → 37 pages per site · 183 approved deletions · 0 by mistake",
+			labels: ["6 approved batches", "3 top-level categories"],
+		},
+		{
+			slug: "hok-analysis",
+			title: "Honor of Kings: Personal Match Data Analysis",
+			status: "Active",
+			stack: "TypeScript, Next.js, React, SQLite, Prisma, Recharts",
+			badge: "Match Data Analysis",
+			subtitle: "Do teammates' meta picks cost us wins? 468 games, no association found",
+			labels: ["Hypothesis written first", "Win rates nearly flat"],
+		},
+		{
+			slug: "pantry",
+			title: "Shicang: A Home Pantry Inventory System",
+			status: "Active",
+			stack: "Cloudflare Workers, D1, R2, Cloudflare Access, Workers AI, Serper, PWA, JavaScript, PowerShell",
+			badge: "Shicang · Cloud",
+			subtitle: "Check home stock from the supermarket; last sync readable offline",
+			labels: ["Checked over 4G in store", "3 storage zones at home"],
+		},
+	],
+	'zh-hans': [
+		{
+			slug: "b2b-website-rectification",
+			title: "用多 AI 工作流整改一个 B2B 外贸网站",
+			status: "已归档",
+			stack: "项目管理, AI agents, 数据完整性, QA",
+			badge: "外贸网站整改",
+			subtitle: "每站 218 → 37 页 · 183 条审批删除 · 0 误删",
+			labels: ["分 6 批审批删除", "三个一级分类"],
+		},
+		{
+			slug: "hok-analysis",
+			title: "王者荣耀个人对局数据分析",
+			status: "进行中",
+			stack: "TypeScript, Next.js, React, SQLite, Prisma, Recharts",
+			badge: "对局数据分析",
+			subtitle: "队友选强势英雄更难赢？468 场，未发现关联",
+			labels: ["先写假设，再看数据", "四组胜率几乎持平"],
+		},
+		{
+			slug: "pantry",
+			title: "食藏 · 家庭食品库存系统",
+			status: "进行中",
+			stack: "Cloudflare Workers, D1, R2, Cloudflare Access, Workers AI, Serper, PWA, JavaScript, PowerShell",
+			badge: "食藏 · 云端版",
+			subtitle: "在超市用手机查家里库存，断网也能看",
+			labels: ["在超市用 4G 查", "家里的三个存储区"],
+		},
+	],
+};
+
+for (const [section, lang] of [
+	['blog', 'en'], ['blog', 'zh-hans'],
+	['projects', 'en'], ['projects', 'zh-hans'],
+] as const) {
+	const path = (lang === 'en' ? '/' : '/zh-hans/') + section + '/';
+	const entries = section === 'blog' ? expected[lang] : projectExpected[lang];
 	const htmlLang = lang === 'en' ? 'en' : 'zh-Hans';
 
 	test(`${path} localized banners and responsive layout`, async ({ page }) => {
 		await page.route(url => url.hostname !== 'localhost', route => route.abort());
 		await page.goto(path);
 		const rows = page.locator('[data-banner]');
-		await expect(rows).toHaveCount(expected[lang].length);
-		for (const { slug, title, badge, subtitle, labels } of expected[lang]) {
+		await expect(rows).toHaveCount(entries.length);
+		for (const { slug, title, badge, subtitle, labels } of entries) {
 			const row = rows.filter({ has: page.locator(`h2 a[href="${path}${slug}/"]`) });
 			await expect(row).toHaveAttribute('lang', htmlLang);
 			await expect(row.locator('a')).toHaveText(title);
 			await expect(row.locator('a')).toHaveAttribute('lang', htmlLang);
-			await expect(row.locator('p')).toHaveText(subtitle);
+			expect(await row.locator('p').evaluate(p => p.firstChild?.textContent)).toBe(subtitle);
+			const project = projectExpected[lang].find(item => item.slug === slug);
+			if (project) {
+				await expect(row.locator('time')).toHaveText(lang === 'en' ? 'Dec 13, 2026' : '2026年12月13日');
+				await expect(row.locator('.stamp div')).toHaveText(project.status);
+				await expect(row.locator('small.meta')).toHaveText(project.stack);
+				expect(await row.locator('small.meta').evaluate(el => parseFloat(getComputedStyle(el).fontSize))).toBeGreaterThanOrEqual(14);
+			}
 			await expect(row.locator('.stamp span')).toHaveText(badge);
 			await expect(row.locator('ul li')).toHaveText(labels);
 			await expect(row.locator('img')).toHaveAttribute('alt', '');
@@ -86,13 +158,13 @@ for (const lang of ['en', 'zh-hans'] as const) {
 			await expect(row.locator('h2')).toHaveCSS('font-family', lang === 'en' ? /^(?!.*KingHwa)/ : /KingHwa/);
 		}
 		expect(await rows.locator('img').evaluateAll(images => images.map(i => i.getAttribute('loading'))))
-			.toEqual(['eager', 'lazy', 'lazy', 'lazy']);
+			.toEqual(entries.map((_, i) => i ? 'lazy' : 'eager'));
 		for (const width of [1280, 768, 390, 360]) {
 			await page.setViewportSize({ width, height: 900 });
 			await page.evaluate(() => document.fonts.ready);
 			expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
 			const errors = await rows.evaluateAll(items => items.flatMap(item => {
-				const nodes = [...item.querySelectorAll('time, .stamp span, h2, p, ul li, img')];
+				const nodes = [...item.querySelectorAll('time, .stamp div, .stamp span, h2, p, ul li, img')];
 				return nodes.filter((node, i) => {
 					const a = node.getBoundingClientRect();
 					return parseFloat(getComputedStyle(node).fontSize) < 14 || nodes.slice(i + 1).some(other => {
@@ -105,7 +177,7 @@ for (const lang of ['en', 'zh-hans'] as const) {
 			await expect(rows.first().locator('svg')).toBeVisible({ visible: width >= 768 });
 			expect((await page.locator('h1').boundingBox())?.x).toBe((await rows.first().boundingBox())?.x);
 			if (lang === 'zh-hans') {
-				// Each segment in these four titles fits even at the narrowest width.
+				// Each segment in these titles fits even at the narrowest width.
 				const splits = await rows.locator('h2 a').evaluateAll(links => links.flatMap(link => {
 					const text = link.firstChild as Text;
 					const range = document.createRange();

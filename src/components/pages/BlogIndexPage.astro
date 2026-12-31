@@ -3,7 +3,7 @@ import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
 import PostBanner from '../PostBanner.astro';
-import { blogBanner } from '../../lib/blog-banners';
+import { getBanner } from '../../lib/blog-banners';
 import PostRow from '../PostRow.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
 import { SITE_TITLE } from '../../consts';
@@ -50,7 +50,7 @@ const posts = resolveLocalizedEntries(
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 ).map(item => {
 	const locale = localeFromHtmlLang(htmlLangFor(item.lang, item.entry.data.title));
-	const banner = item.entry.data.kind !== 'note' && blogBanner(splitId(item.entry.id).slug, locale);
+	const banner = item.entry.data.kind !== 'note' && getBanner('blog', splitId(item.entry.id).slug, locale);
 	return { item, locale, banner };
 });
 // BaseHead only loads Chinese web fonts on Chinese pages.

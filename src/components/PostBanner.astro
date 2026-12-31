@@ -2,14 +2,14 @@
 import { Picture } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { LOCALE_META, type Locale } from '../i18n';
-import type { blogBanner } from '../lib/blog-banners';
+import type { getBanner } from '../lib/blog-banners';
 import FormattedDate from './FormattedDate.astro';
 
 interface Props {
-	entry: CollectionEntry<'blog'>;
+	entry: CollectionEntry<'blog'> | CollectionEntry<'projects'>;
 	href: string;
 	lang: Locale;
-	banner: NonNullable<ReturnType<typeof blogBanner>>;
+	banner: NonNullable<ReturnType<typeof getBanner>>;
 	eager: boolean;
 }
 
@@ -20,10 +20,11 @@ const { htmlLang, dateLocale } = LOCALE_META[lang];
 <li class="banner" data-banner lang={htmlLang}>
 	<div class="stamp meta">
 		<FormattedDate date={entry.data.pubDate} locale={dateLocale} />
+		<slot name="status" />
 		<span>{banner.badge}</span>
 	</div>
 	<h2><a href={href} lang={htmlLang}>{entry.data.title}</a></h2>
-	<p>{banner.subtitle}</p>
+	<p>{banner.subtitle}<slot name="stack" /></p>
 	<div class="scene">
 		<div class="model">
 			<Picture src={banner.image} widths={[320, 480, 640, 800]} formats={['avif']}

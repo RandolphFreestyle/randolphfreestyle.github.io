@@ -3,13 +3,19 @@ import { getCollection } from 'astro:content';
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
+import PostBanner from '../PostBanner.astro';
+import { getBanner } from '../../lib/blog-banners';
 import ProjectRow from '../ProjectRow.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
 import { SITE_TITLE } from '../../consts';
 import {
+	htmlLangFor,
+	localeFromHtmlLang,
 	LOCALE_META,
+	PROJECT_LABELS,
 	resolveLocalizedEntries,
 	sitePageAlternates,
+	splitId,
 	type SitePageLocale,
 } from '../../i18n';
 
@@ -39,6 +45,7 @@ const COPY: Record<SitePageLocale, { title: string; description: string; heading
 };
 
 const copy = COPY[lang];
+let firstBanner = true;
 
 const allProjects = await getCollection('projects', (entry) => import.meta.env.DEV || !entry.data.draft);
 const projects = resolveLocalizedEntries(
@@ -65,12 +72,36 @@ const projects = resolveLocalizedEntries(
 		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
 		<main id="main" tabindex="-1">
 			<div class="archive-row">
-				<h1 class="right-column">{copy.heading}</h1>
+				<h1>{copy.heading}</h1>
 			</div>
 			<ul class="archive-list">
-				{projects.map((item) => <ProjectRow {...item} pageLang={lang} draftLabel={copy.draft} />)}
+				{projects.map((item) => {
+					const locale = localeFromHtmlLang(htmlLangFor(item.lang, item.entry.data.title));
+					const banner = getBanner('projects', splitId(item.entry.id).slug, locale);
+					if (!banner) return <ProjectRow {...item} pageLang={lang} draftLabel={copy.draft} />;
+					const eager = firstBanner;
+					firstBanner = false;
+					const { status, draft, stack } = item.entry.data;
+					return (
+						<PostBanner entry={item.entry} href={item.href} lang={locale} {banner} {eager}>
+							<Fragment slot="status">
+								{status && <div class:list={{ active: status === 'active' }}>{PROJECT_LABELS[locale].states[status]}</div>}
+								{draft && <strong>{copy.draft}</strong>}
+							</Fragment>
+							<Fragment slot="stack">
+								{stack.length > 0 && <small class="meta">{stack.join(', ')}</small>}
+							</Fragment>
+						</PostBanner>
+					);
+				})}
 			</ul>
 		</main>
 		<Footer lang={lang} />
 	</body>
 </html>
+
+<style>
+	.active { color: var(--green); font-weight: 600; }
+	strong { color: var(--ink); }
+	small { display: block; margin-top: .625rem; }
+</style>
