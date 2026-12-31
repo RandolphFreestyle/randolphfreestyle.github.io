@@ -7,12 +7,12 @@ import { defineConfig, fontProviders } from 'astro/config';
 import { zhFonts } from './scripts/zh-fonts.mjs';
 
 /** Wrap every Markdown-generated <table> in <div class="table-wrap"> for horizontal scrolling on narrow viewports.
- *  It takes focus so the arrow keys can scroll it too, like Astro's code blocks. */
+ *  It takes focus so the arrow keys can scroll it too, like Astro's code blocks.
+ *  @type {NonNullable<import('@astrojs/markdown-satteri').SatteriProcessorOptions['hastPlugins']>[number]} */
 const wrapTablesPlugin = {
 	name: 'wrap-tables',
 	element: {
 		filter: ['table'],
-		/** @param {any} node */
 		visit(node) {
 			return {
 				type: 'element',

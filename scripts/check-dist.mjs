@@ -1,8 +1,9 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { decode, tokens } from './html.mjs';
+import { tokens } from './html.mjs';
+import { parseXml } from './xml.mjs';
 
-const root = 'dist';
+const root = process.argv[2] ?? 'dist';
 const site = new URL('https://randolphfreestyle.com');
 const siteOrigin = site.href;
 const personId = siteOrigin + '#person';
@@ -284,56 +285,6 @@ function inspectPage(file) {
 	inspectJsonLd(file, { htmlLang, canonical, ogImage, h1: h1.trim(), jsonLdScripts });
 }
 
-// Small, strict reader for the site's generated RSS and sitemap XML. Accept
-// quoted attributes, comments, CDATA and predefined entities, never a DTD.
-function parseXml(source) {
-	const doc = { children: [] };
-	const stack = [doc];
-	const part = /<\?xml\s+[^?]*\?>|<!--(?:[^-]|-(?!-))*-->|<!\[CDATA\[[\s\S]*?\]\]>|<\/[\w:.-]+\s*>|<[\w:.-]+(?:\s+[\w:.-]+\s*=\s*(?:"[^"<]*"|'[^'<]*'))*\s*\/?>|[^<]+/y;
-	function invalid(pos) {
-		throw new Error('invalid XML at offset ' + pos);
-	}
-	function unescape(value, pos) {
-		if (/&(?!(?:amp|lt|gt|apos|quot|#\d+|#x[\da-fA-F]+);)/.test(value)) invalid(pos);
-		const decoded = decode(value);
-		if (/[\x00-\x08\x0b\x0c\x0e-\x1f\uD800-\uDFFF\uFFFE\uFFFF]/u.test(decoded)) invalid(pos);
-		return decoded;
-	}
-	while (part.lastIndex < source.length) {
-		const pos = part.lastIndex;
-		const tag = part.exec(source)?.[0];
-		if (!tag) invalid(pos);
-		const parent = stack.at(-1);
-		if (tag.startsWith('<?xml')) {
-			if (pos || !/^<\?xml\s+version=["']1\.0["'](?:\s+encoding=["']utf-8["'])?\s*\?>$/i.test(tag)) invalid(pos);
-		} else if (tag.startsWith('<!--')) {
-			continue;
-		} else if (tag.startsWith('<![CDATA[')) {
-			if (parent === doc) invalid(pos);
-			parent.text += tag.slice(9, -3);
-		} else if (tag.startsWith('</')) {
-			if (parent === doc || stack.pop().name !== tag.slice(2, -1).trim()) invalid(pos);
-		} else if (tag.startsWith('<')) {
-			const name = tag.match(/^<([a-z_:][\w:.-]*)/i)?.[1];
-			if (!name) invalid(pos);
-			const attrs = new Set();
-			for (const [, key, value] of tag.matchAll(/\s+([\w:.-]+)\s*=\s*("[^"]*"|'[^']*')/g)) {
-				if (!/^[a-z_:]/i.test(key) || attrs.has(key)) invalid(pos);
-				attrs.add(key);
-				unescape(value, pos);
-			}
-			const node = { name, children: [], text: '' };
-			parent.children.push(node);
-			if (!tag.endsWith('/>')) stack.push(node);
-		} else {
-			if (tag.includes(']]>') || (parent === doc && tag.trim())) invalid(pos);
-			if (parent !== doc) parent.text += unescape(tag, pos);
-		}
-	}
-	if (stack.length !== 1 || doc.children.length !== 1) invalid(source.length);
-	return doc.children[0];
-}
-
 function xml(file, expected) {
 	if (!files.has(file)) throw new Error('missing XML file');
 	const doc = parseXml(read(file));
@@ -359,6 +310,170 @@ function inspectSitemap(file, index) {
 	}
 }
 
+const forbiddenRssTags = new Set(['script', 'style', 'svg', 'iframe']);
+const forbiddenRssAttrs = new Set(['class', 'style', 'tabindex', 'hidden']);
+const voidHtmlTags = new Set(['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr']);
+const headingTags = new Set(['h1', 'h2', 'h3', 'h4', 'h5', 'h6']);
+
+function hasHtmlClass(attrs, target) {
+	return Boolean(attrs?.class && attrs.class.trim().split(/\s+/).includes(target));
+}
+
+function summarizeHtmlFragment(html) {
+	const headings = [];
+	let tables = 0;
+	let codeBlocks = 0;
+	let images = 0;
+	let inHeading = null;
+	let headingText = '';
+	let plainText = '';
+	for (const { name, text } of tokens(html)) {
+		if (text !== undefined) {
+			plainText += text;
+			if (inHeading) headingText += text;
+			continue;
+		}
+		if (headingTags.has(name)) {
+			inHeading = name;
+			headingText = '';
+		} else if (inHeading && name === '/' + inHeading) {
+			headings.push(headingText.replace(/\s+/g, ' ').trim());
+			inHeading = null;
+		} else if (name === 'table') {
+			tables++;
+		} else if (name === 'pre') {
+			codeBlocks++;
+		} else if (name === 'img') {
+			images++;
+		}
+	}
+	return {
+		headings,
+		tables,
+		codeBlocks,
+		images,
+		plainText: plainText.replace(/\s+/g, ' ').trim(),
+	};
+}
+
+function summarizePageProse(pageHtml) {
+	let inProse = false;
+	let proseDepth = 0;
+	let skipTag = null;
+	let skipDepth = 0;
+	let inKeyFinding = false;
+	let keyFindingText = '';
+	const headings = [];
+	let tables = 0;
+	let codeBlocks = 0;
+	let images = 0;
+	let inHeading = null;
+	let headingText = '';
+	let plainText = '';
+
+	for (const { name, text, attrs, markup } of tokens(pageHtml)) {
+		if (text !== undefined) {
+			if (inKeyFinding) keyFindingText += text;
+			if (inProse && !skipTag) {
+				plainText += text;
+				if (inHeading) headingText += text;
+			}
+			continue;
+		}
+
+		if (!inProse && name === 'p' && hasHtmlClass(attrs, 'key-finding')) {
+			inKeyFinding = true;
+			keyFindingText = '';
+			continue;
+		}
+		if (inKeyFinding && name === '/p') {
+			inKeyFinding = false;
+			continue;
+		}
+
+		if (!inProse) {
+			if (name === 'div' && hasHtmlClass(attrs, 'prose')) {
+				inProse = true;
+				proseDepth = 1;
+			}
+			continue;
+		}
+
+		if (name === 'div' && !markup.endsWith('/>')) proseDepth++;
+		else if (name === '/div') {
+			proseDepth--;
+			if (proseDepth === 0) {
+				inProse = false;
+				skipTag = null;
+				skipDepth = 0;
+				continue;
+			}
+		}
+
+		if (skipTag) {
+			if (name === '/' + skipTag) {
+				skipDepth--;
+				if (skipDepth === 0) skipTag = null;
+			} else if (name === skipTag && !voidHtmlTags.has(name) && !markup.endsWith('/>')) {
+				skipDepth++;
+			}
+			continue;
+		}
+
+		if (name === 'script' || name === 'style') continue;
+		if (!name.startsWith('/') && (forbiddenRssTags.has(name) || hasHtmlClass(attrs, 'demo'))) {
+			if (!voidHtmlTags.has(name) && !markup.endsWith('/>')) {
+				skipTag = name;
+				skipDepth = 1;
+			}
+			continue;
+		}
+
+		if (headingTags.has(name)) {
+			inHeading = name;
+			headingText = '';
+		} else if (inHeading && name === '/' + inHeading) {
+			headings.push(headingText.replace(/\s+/g, ' ').trim());
+			inHeading = null;
+		} else if (name === 'table') {
+			tables++;
+		} else if (name === 'pre') {
+			codeBlocks++;
+		} else if (name === 'img') {
+			images++;
+		}
+	}
+
+	return {
+		headings,
+		tables,
+		codeBlocks,
+		images,
+		plainText: plainText.replace(/\s+/g, ' ').trim(),
+		keyFindingText: keyFindingText.replace(/\s+/g, ' ').trim(),
+	};
+}
+
+function checkRssUrl(file, itemLabel, kind, value) {
+	const trimmed = value.trim();
+	if (!trimmed.startsWith('https://')) {
+		fail(file, itemLabel + ': ' + kind + ' must be an absolute https:// URL → ' + value);
+		return;
+	}
+	check(file + ' (' + itemLabel + ')', trimmed, kind);
+}
+
+function checkRssSrcset(file, itemLabel, value) {
+	let rest = value.trim();
+	while (rest) {
+		const url = rest.match(/^\S+/)[0];
+		checkRssUrl(file, itemLabel, 'RSS srcset', url.replace(/,+$/, ''));
+		rest = rest.slice(url.length);
+		if (!url.endsWith(',')) rest = rest.replace(/^[^,]*,?/, '');
+		rest = rest.trimStart();
+	}
+}
+
 function inspectFeed(file) {
 	try {
 		const channels = xml(file, 'rss');
@@ -367,8 +482,90 @@ function inspectFeed(file) {
 		for (const name of ['title', 'description', 'link']) {
 			if (!fields.some(field => field.name === name && field.text.trim())) fail(file, 'missing channel ' + name);
 		}
-		for (const node of fields.flatMap(field => field.name === 'item' ? field.children : [field])) {
-			if (node.name === 'link') check(file, node.text.trim(), 'RSS link');
+		for (const field of fields) {
+			if (field.name === 'link') check(file, field.text.trim(), 'RSS link');
+		}
+		const items = fields.filter(field => field.name === 'item');
+		if (!items.length) fail(file, 'RSS feed has no items');
+
+		for (const [index, item] of items.entries()) {
+			const link = item.children.find(node => node.name === 'link')?.text.trim() ?? '';
+			const title = item.children.find(node => node.name === 'title')?.text.trim() ?? '';
+			const itemLabel = link || title || 'item #' + (index + 1);
+			if (!link) fail(file, itemLabel + ': missing item link');
+			const pageFile = link ? check(file, link, 'RSS link') : undefined;
+
+			const contentNodes = item.children.filter(node => node.name === 'content:encoded');
+			if (contentNodes.length !== 1 || !contentNodes[0].text.trim()) {
+				fail(file, itemLabel + ': missing or empty <content:encoded>');
+				continue;
+			}
+			const contentHtml = contentNodes[0].text;
+			let tokenList;
+			try {
+				tokenList = [...tokens(contentHtml)];
+			} catch (error) {
+				fail(file, itemLabel + ': invalid HTML in <content:encoded>: ' + error.message);
+				continue;
+			}
+
+			for (const { name, attrs } of tokenList) {
+				if (!name) continue;
+				const bareName = name.startsWith('/') ? name.slice(1) : name;
+				if (forbiddenRssTags.has(bareName)) {
+					fail(file, itemLabel + ': forbidden tag <' + bareName + '> in <content:encoded>');
+				}
+				if (name.startsWith('/') || !attrs) continue;
+				for (const key of Object.keys(attrs)) {
+					if (forbiddenRssAttrs.has(key) || key.startsWith('data-') || key.startsWith('on')) {
+						fail(file, itemLabel + ': forbidden attribute "' + key + '" on <' + name + '> in <content:encoded>');
+					}
+				}
+				for (const key of ['href', 'src', 'poster', 'xlink:href']) {
+					if (key in attrs) checkRssUrl(file, itemLabel, 'RSS ' + name + ' ' + key, attrs[key]);
+				}
+				if (name === 'img' && !('src' in attrs || 'srcset' in attrs)) {
+					fail(file, itemLabel + ': img without source in <content:encoded>');
+				}
+				for (const key of ['srcset', 'imagesrcset']) {
+					if (key in attrs) checkRssSrcset(file, itemLabel, attrs[key]);
+				}
+			}
+
+			const rssSummary = summarizeHtmlFragment(contentHtml);
+			if (rssSummary.plainText.length < 200) {
+				fail(file, itemLabel + ': <content:encoded> text is too short (' + rssSummary.plainText.length + ' chars)');
+			}
+
+			if (pageFile && files.has(pageFile)) {
+				const pageSummary = summarizePageProse(read(pageFile));
+				if (pageSummary.keyFindingText && !rssSummary.plainText.startsWith(pageSummary.keyFindingText)) {
+					fail(file, itemLabel + ': <content:encoded> must start with keyFinding from ' + pageFile);
+				}
+				if (JSON.stringify(rssSummary.headings) !== JSON.stringify(pageSummary.headings)) {
+					fail(file, itemLabel + ': headings mismatch vs ' + pageFile +
+						' (rss=' + JSON.stringify(rssSummary.headings) + ', page=' + JSON.stringify(pageSummary.headings) + ')');
+				}
+				if (rssSummary.tables !== pageSummary.tables) {
+					fail(file, itemLabel + ': table count mismatch vs ' + pageFile +
+						' (rss=' + rssSummary.tables + ', page=' + pageSummary.tables + ')');
+				}
+				if (rssSummary.codeBlocks !== pageSummary.codeBlocks) {
+					fail(file, itemLabel + ': code block count mismatch vs ' + pageFile +
+						' (rss=' + rssSummary.codeBlocks + ', page=' + pageSummary.codeBlocks + ')');
+				}
+				if (rssSummary.images !== pageSummary.images) {
+					fail(file, itemLabel + ': image count mismatch vs ' + pageFile +
+						' (rss=' + rssSummary.images + ', page=' + pageSummary.images + ')');
+				}
+				const expectedText = ((pageSummary.keyFindingText ? pageSummary.keyFindingText + ' ' : '') + pageSummary.plainText)
+					.replace(/\s+/g, ' ')
+					.trim();
+				if (rssSummary.plainText !== expectedText) {
+					fail(file, itemLabel + ': <content:encoded> text mismatch vs ' + pageFile +
+						' (rss=' + rssSummary.plainText.length + ', page=' + expectedText.length + ')');
+				}
+			}
 		}
 	} catch (error) {
 		fail(file, error.message);

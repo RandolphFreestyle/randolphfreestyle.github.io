@@ -122,6 +122,12 @@ export function resolveLocalizedEntries<T extends { id: string }>(
 
 export const TOC_LABELS = { en: 'Contents', 'zh-hans': '目录', 'zh-hant': '目錄' } as const;
 
+export const KEY_FINDING_LABELS: Record<Locale, string> = {
+	en: 'Key finding',
+	'zh-hans': '结论',
+	'zh-hant': '結論',
+};
+
 export const RELATED_LABELS: Record<SitePageLocale, string> = {
 	en: 'Related',
 	'zh-hans': '相关阅读',

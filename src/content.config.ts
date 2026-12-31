@@ -48,8 +48,8 @@ const projects = defineCollection({
 			role: z.string().optional(),
 			period: z.string().optional(),
 			// Optional links; leave out if the repo is private
-			repo: z.string().url().optional(),
-			demo: z.string().url().optional(),
+			repo: z.url().optional(),
+			demo: z.url().optional(),
 			pubDate: z.coerce.date(),
 			updatedDate: z.coerce.date().optional(),
 			coverImage: image().optional(),

@@ -3,7 +3,9 @@ import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_RSS_DESCRIPTION, ZH_HANS_RSS_TITL
 import {
 	groupBySlug,
 	htmlLangFor,
+	KEY_FINDING_LABELS,
 	LOCALE_META,
+	localeFromHtmlLang,
 	localePath,
 	rssPath,
 	type SitePageLocale,
@@ -11,20 +13,37 @@ import {
 	splitId,
 } from '../i18n';
 import { getBlogPosts } from './blog-posts';
+import { renderBlogPostHtml } from './rss-render';
+import { sanitizeRssHtml } from './rss-sanitize';
 
 export async function blogRss(site: URL, lang: SitePageLocale) {
 	const groups = groupBySlug(await getBlogPosts());
-	const items = [];
+	const matched = [];
 	for (const group of groups.values()) {
 		const post = group[lang] ?? group.en;
 		if (!post) continue;
 
 		// A Chinese-only post lives at the default URL, even in the Chinese feed.
 		const { lang: version, slug } = splitId(post.id);
-		if (htmlLangFor(version, post.data.title) !== LOCALE_META[lang].htmlLang) continue;
-		items.push({ ...post.data, link: localePath(version, 'blog', slug) });
+		const htmlLang = htmlLangFor(version, post.data.title);
+		if (htmlLang !== LOCALE_META[lang].htmlLang) continue;
+		matched.push({ post, version, slug, htmlLang });
 	}
-	items.sort((a, b) => b.pubDate.valueOf() - a.pubDate.valueOf());
+	matched.sort((a, b) => b.post.data.pubDate.valueOf() - a.post.data.pubDate.valueOf());
+
+	const items = await Promise.all(
+		matched.map(async ({ post, version, slug, htmlLang }) => {
+			const link = localePath(version, 'blog', slug);
+			const articleUrl = new URL(link, site);
+			const effectiveLang = localeFromHtmlLang(htmlLang);
+			const rawHtml = await renderBlogPostHtml(post);
+			const content = sanitizeRssHtml(rawHtml, articleUrl, {
+				keyFinding: post.data.keyFinding,
+				keyFindingLabel: KEY_FINDING_LABELS[effectiveLang],
+			});
+			return { ...post.data, link, content };
+		}),
+	);
 
 	const isZh = lang === 'zh-hans';
 	const feedURL = new URL(rssPath(lang), site);

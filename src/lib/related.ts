@@ -79,7 +79,8 @@ async function buildAndValidateIndex(): Promise<ValidatedIndex> {
 				if (ref === selfRef) {
 					throw new Error(`${sourceFile}: related entry "${ref}" points to itself.`);
 				}
-				const [, targetSection, targetSlug] = match as [string, Section, string];
+				const targetSection: Section = match[1] === 'blog' ? 'blog' : 'projects';
+				const targetSlug = match[2];
 				const targetGroup = groups[targetSection].get(targetSlug);
 				if (!targetGroup?.en) {
 					throw new Error(`${sourceFile}: related target "${ref}" does not exist.`);

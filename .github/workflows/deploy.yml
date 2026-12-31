@@ -19,7 +19,7 @@ jobs:
       - name: Install, build, check, test, and upload
         uses: withastro/action@a8b97df764791eb61fbf3338ef713b0e61ae05c5 # v6.1.4
         with:
-          build-cmd: ZH_COMMON_FONTS=1 npm run build -- --force && node scripts/check-dist.mjs && npm test
+          build-cmd: npm run check && ZH_COMMON_FONTS=1 npm run build -- --force && node scripts/check-dist.mjs && npm test
 
   deploy:
     needs: build
