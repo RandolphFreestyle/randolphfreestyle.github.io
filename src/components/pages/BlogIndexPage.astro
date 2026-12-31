@@ -2,13 +2,18 @@
 import BaseHead from '../BaseHead.astro';
 import Footer from '../Footer.astro';
 import Header from '../Header.astro';
+import PostBanner from '../PostBanner.astro';
+import { blogBanner } from '../../lib/blog-banners';
 import PostRow from '../PostRow.astro';
 import LocaleRedirect from '../LocaleRedirect.astro';
 import { SITE_TITLE } from '../../consts';
 import {
+	htmlLangFor,
+	localeFromHtmlLang,
 	LOCALE_META,
 	resolveLocalizedEntries,
 	sitePageAlternates,
+	splitId,
 	type SitePageLocale,
 } from '../../i18n';
 import { getBlogPosts } from '../../lib/blog-posts';
@@ -34,6 +39,7 @@ const COPY: Record<SitePageLocale, { title: string; description: string }> = {
 	},
 };
 
+let firstBanner = true;
 const copy = COPY[lang];
 
 const allPosts = await getBlogPosts();
@@ -42,7 +48,13 @@ const posts = resolveLocalizedEntries(
 	'blog',
 	lang,
 	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+).map(item => {
+	const locale = localeFromHtmlLang(htmlLangFor(item.lang, item.entry.data.title));
+	const banner = item.entry.data.kind !== 'note' && blogBanner(splitId(item.entry.id).slug, locale);
+	return { item, locale, banner };
+});
+// BaseHead only loads Chinese web fonts on Chinese pages.
+const needsChineseFont = lang === 'en' && posts.some(({ banner, locale }) => banner && locale === 'zh-hans');
 ---
 
 <!doctype html>
@@ -56,15 +68,21 @@ const posts = resolveLocalizedEntries(
 			htmlLang={htmlLang}
 			alternates={alternates}
 		/>
+		{needsChineseFont && <link rel="stylesheet" href="/fonts/kinghwa-oldsong.css" />}
 	</head>
 	<body>
 		<Header current={lang} alternates={alternates} htmlLang={htmlLang} />
 		<main id="main" tabindex="-1">
 			<div class="archive-row">
-				<h1 class="right-column">{lang === 'zh-hans' ? '博客' : 'Blog'}</h1>
+				<h1>{lang === 'zh-hans' ? '博客' : 'Blog'}</h1>
 			</div>
 			<ul class="archive-list">
-				{posts.map((item) => <PostRow {...item} pageLang={lang} />)}
+				{posts.map(({ item, locale, banner }) => {
+					if (!banner) return <PostRow {...item} pageLang={lang} />;
+					const eager = firstBanner;
+					firstBanner = false;
+					return <PostBanner entry={item.entry} href={item.href} lang={locale} {banner} {eager} />;
+				})}
 			</ul>
 		</main>
 		<Footer lang={lang} />
