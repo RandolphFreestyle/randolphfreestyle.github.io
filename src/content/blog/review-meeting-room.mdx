@@ -2,12 +2,14 @@
 title: "Two AIs Reviewing Code: Let Them Debate, or Aggregate Independently?"
 description: "A controlled experiment comparing mechanical aggregation against a three-round multi-agent review room on a real Cloudflare Workers backend with 12 planted bugs and 3 decoys."
 pubDate: 2026-12-17
-updatedDate: 2026-12-25
+updatedDate: 2026-12-31
 keyFinding: "All three methods caught 11 of the 12 planted bugs. Discussion did better on the rest: it dropped both false positives and kept 3 real bugs already in the code, against 2 for the union and 0 for the intersection. This was a single run, and the discussion took about 15 extra minutes."
 related:
   - blog/roles-not-tools
   - projects/pantry
 ---
+
+import ReviewDemo from '../../components/ReviewDemo.astro';
 
 ## Overview
 
@@ -79,7 +81,11 @@ In Round 1, GPT-6.3 Astra reported 17 items and Gemini 4 Neon reported 12. Both 
 
 </div>
 
+Together the two lists held 17 distinct items: the 11 planted bugs, 2 real bugs from the original code, 2 false positives, and 2 the table leaves out. One was a side effect of a planted bug: removing the receipt version check also made the update return the wrong result. Both reviewers reported it, and it is counted with that bug. The other, a length check on a WebP transparency chunk, was never settled.
+
 GPT-6.3 Astra took about 3.4 minutes per round; Gemini 4 Neon took about 6.8, 9.5, and 5.6 minutes across the 3 rounds. Counted by the slower side in each round, wall-clock time was about 22 minutes, of which roughly 15 minutes were the meeting-room phase (Rounds 2 and 3).
+
+<ReviewDemo lang="en" />
 
 ## What happened in the room
 

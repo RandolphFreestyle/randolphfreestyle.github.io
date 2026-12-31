@@ -1,0 +1,144 @@
+---
+import { counts, findings, planted, ratings } from '../lib/review-demo';
+
+interface Props {
+	lang: 'en' | 'zh-hans';
+}
+
+const { lang } = Astro.props;
+const zh = lang === 'zh-hans';
+// The categories the three rules treat differently come first, so switching shows a change without scrolling.
+const categories = zh
+	? { real: '原代码真缺陷', false: '误报', open: '没有定论', planted: '埋点', effect: '埋点的连带问题' }
+	: { real: 'Real bugs in the original code', false: 'False positives', open: 'Unsettled', planted: 'Planted bugs', effect: 'Side effect of a planted bug' };
+const views = zh
+	? ['第 1 轮', '第 2 轮', '第 3 轮', '并集', '交集', '会议室']
+	: ['Round 1', 'Round 2', 'Round 3', 'Union', 'Intersection', 'Meeting room'];
+const rules = zh
+	? ['第 1 轮任意一方报过，就留下。', '第 1 轮双方都报过，才留下。', '第 3 轮双方都保留，才留下。']
+	: ['Keep what either reviewer reported in Round 1.', 'Keep what both reviewers reported in Round 1.', 'Keep what both reviewers kept in Round 3.'];
+const notes = zh ? { units: '（漏掉）', cache: '（诱饵）' } : { units: ' (missed)', cache: ' (decoy)' };
+---
+
+<div class="demo review-demo" hidden>
+	<fieldset>
+		<legend>{zh ? '逐条看两人的判断' : 'Finding by finding'}</legend>
+		<div class="note">{zh ? '类别来自判分，两人审代码时看不到。' : 'Categories come from the scoring. Neither reviewer saw them.'}</div>
+		{[0, 3].map(start => (
+			<div class="choices">
+				<span>{start ? (zh ? '结果' : 'Results') : (zh ? '过程' : 'Rounds')}</span>
+				{views.slice(start, start + 3).map((label, i) => (
+					<label><input type="radio" name="review-view" value={start + i} checked={start + i === 0} />{label}</label>
+				))}
+			</div>
+		))}
+	</fieldset>
+	<div class="stack summary">
+		{[0, 1, 2].map(round => (
+			<div data-view={round}>
+				<strong>{views[round]}</strong> · {zh ? '— 表示没报。' : '— means not reported.'}
+				{round > 0 && (zh ? ' 下划线表示和上一轮不同。' : ' Underlined ratings changed since the last round.')}
+			</div>
+		))}
+		{counts.map(([hits, real, falsePositives, total], i) => (
+			<div data-view={3 + i}>
+				<div>{rules[i]}</div>
+				<strong>{zh ? `留下 ${total} 条 · 埋点 ${hits}/${planted} · 真缺陷 ${real} · 误报 ${falsePositives}`
+					: `${total} kept · Planted ${hits}/${planted} · Real bugs ${real} · False positives ${falsePositives}`}</strong>
+			</div>
+		))}
+	</div>
+	{Object.entries(categories).map(([category, title]) => (
+		<div class="category" role="group" aria-label={title}>
+			<div class="heading">
+				<strong>{title}</strong>
+				<div class="pair names" aria-hidden="true"><span>GPT</span><span>Gemini</span></div>
+			</div>
+			{findings.filter(row => row.category === category).map(row => (
+				<div class="finding" role="group" aria-labelledby={'finding-' + row.id}>
+					<span id={'finding-' + row.id}>{row[lang]}{(row.id === 'units' || row.id === 'cache') && notes[row.id]}</span>
+					<div class="stack">
+						{row.rounds.map((pair, round) => (
+							<div class="pair" data-view={round}>
+								{pair.map((value, i) => {
+									const before = round > 0 ? row.rounds[round - 1][i] : value;
+									// A finding first raised as low and still low has not changed.
+									const changed = before !== value && !(before === 'newLow' && value === 'low');
+									return <div>
+										<span class="sr">{i ? 'Gemini' : 'GPT'} </span>
+										<span class:list={{ changed }} aria-hidden={value === 'none' ? 'true' : undefined}>{ratings[value][lang]}</span>
+										{changed && <span class="sr">{zh ? '（有变化）' : ' (changed)'}</span>}
+										{value === 'none' && <span class="sr">{zh ? '没报' : 'Not reported'}</span>}
+									</div>;
+								})}
+							</div>
+						))}
+						{row.kept.map((keep, i) => (
+							<div data-view={3 + i} class:list={{ keep }}>
+								{keep ? (zh ? '留下' : 'Kept') : (zh ? '没留下' : 'Left out')}
+							</div>
+						))}
+					</div>
+				</div>
+			))}
+		</div>
+	))}
+	<p class="sr" role="status"></p>
+	<script is:inline>
+		(function () {
+			var root = document.currentScript.parentElement;
+			var panels = root.querySelectorAll('[data-view]');
+			function pick() {
+				var value = root.querySelector('input:checked').value;
+				root.classList.toggle('results', value > 2);
+				panels.forEach(function (panel) {
+					panel.classList.toggle('active', panel.dataset.view === value);
+				});
+			}
+			root.addEventListener('change', function () {
+				pick();
+				// Screen readers announce new text, not a change of visibility.
+				root.querySelector('[role=status]').textContent = root.querySelector('.summary .active').textContent.replace(/\s+/g, ' ').trim();
+			});
+			window.addEventListener('pageshow', pick);
+			pick();
+			root.hidden = false;
+		})();
+	</script>
+</div>
+
+<style>
+	.review-demo { container-type: inline-size; border-block: 1px solid var(--ink); padding-block: 1rem; font-size: 1rem; line-height: 1.4; }
+	fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+	legend { font-size: 1.25rem; font-weight: 700; padding: 0; }
+	.note, .names, .choices > span { color: var(--muted); }
+	.note { margin: 0.375rem 0 0.75rem; }
+	.choices { display: grid; grid-template-columns: 20% 24% 28% 28%; align-items: center; }
+	label { display: flex; align-items: center; gap: 0.375rem; padding-block: 0.5rem; cursor: pointer; }
+	label:has(:checked), .changed, .keep { color: var(--green); font-weight: 700; }
+	input { margin: 0; accent-color: var(--green); }
+	input:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+	/* Reserve the tallest translation in each row, including the summary. */
+	.stack { display: grid; align-items: center; }
+	[data-view] { grid-area: 1 / 1; visibility: hidden; }
+	.active { visibility: visible; }
+	.summary { margin-top: 0.5rem; padding-block: 0.625rem; border-block: 1px solid var(--rule); }
+	.category { margin-top: 1.25rem; }
+	.heading, .finding { display: grid; grid-template-columns: minmax(0, 1fr) 14rem; column-gap: 0.75rem; align-items: center; }
+	.heading { padding-bottom: 0.25rem; }
+	.finding { border-top: 1px solid var(--rule); padding-block: 0.4375rem; }
+	.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 0.25rem; align-items: center; }
+	.pair, .stack:not(.summary) { text-align: center; }
+	.names { font-size: 0.875rem; }
+	.results .names { visibility: hidden; }
+	.changed { text-decoration: underline 2px; text-underline-offset: 0.2em; }
+	.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+	/* By its own width: the article column is also narrow just above the two-column breakpoint. */
+	@container (max-width: 36rem) {
+		.choices { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+		.choices > span { grid-column: 1 / -1; font-size: 0.875rem; }
+		label { flex-direction: column; gap: 0.25rem; font-size: 0.9375rem; }
+		.heading, .finding { grid-template-columns: minmax(0, 1fr) 9rem; column-gap: 0.25rem; }
+	}
+	@media print { .review-demo { display: none; } }
+</style>
