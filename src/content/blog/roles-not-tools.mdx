@@ -2,7 +2,7 @@
 title: "Roles, Not Tools: Running AI Agents on a Live Website Without Losing Control"
 description: "A human-supervised multi-agent workflow I designed and ran for six weeks to clean up a manufacturer's bilingual corporate website. What worked, what broke, and what I'd automate next."
 pubDate: 2026-12-15
-updatedDate: 2026-12-26
+updatedDate: 2026-12-31
 keyFinding: "Of 29 queued tasks, 6 hit a stop condition at least once. Nothing was deleted by mistake during the cleanup. The checks still had a gap: one edit passed its checks but changed a field visitors never see."
 related:
   - blog/backup-before-delete
@@ -199,9 +199,9 @@ Being specific about what this is not:
 | Route by risk: read-only and low-risk edits skip the full loop (so far only the review varies with risk) | Planned |
 | Scripted dispatch: the planner calls the executor directly; a human approves only listed actions | Planned |
 | Two planners drafting independently for large changes, then compared | Planned |
-| Reproduce the five incidents against a mock admin panel as test cases | Planned |
+| Reproduce the five incidents against a mock admin panel as test cases | [Done](https://github.com/RandolphFreestyle/cms-incident-cases) |
 
-The last item is the one I care about most. These five failures are a ready-made test set for any orchestrator I build next.
+The last item is the one I care about most, so I did it first. [cms-incident-cases](https://github.com/RandolphFreestyle/cms-incident-cases) is a mock admin panel with the same faults, and it grades an agent on what the panel really stored. GPT wrote the code and Claude reviewed it. A reference program that follows the task without checking repeats every incident; one that applies the lessons above passes them all. Both are ordinary code. I haven't run a real agent through it yet. These five failures are now a ready-made test set for any orchestrator I build next.
 
 ---
 
@@ -210,3 +210,5 @@ The last item is the one I care about most. These five failures are a ready-made
 *Corrected on 26 December 2026 against the original records: each site ended with 37 product pages, not 38; the backups covered text, not every image; and incidents 3 and 4 now credit Claude's check and scan as well as mine. The edit in incident 3 passed its read-back; I found no record of a separate review.*
 
 *Added the same day: how many groups I approved in the first round, the 14 damaged image files, the two-level stop condition, and what happened after incident 5.*
+
+*Updated on 31 December 2026: the five incidents are now public test cases.*
