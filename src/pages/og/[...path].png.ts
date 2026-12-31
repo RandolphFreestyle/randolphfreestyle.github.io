@@ -7,6 +7,7 @@ import satori, { type Font } from 'satori';
 import { SITE_DESCRIPTION, SITE_TITLE, ZH_HANS_SITE_DESCRIPTION } from '../../consts';
 import { htmlLangFor, splitId } from '../../i18n';
 import { getBlogPosts } from '../../lib/blog-posts';
+import { findBannerImage, renderBannerOgCard } from '../../lib/og-banner';
 
 const TTF_UA =
 	'Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_6_8; de-at) AppleWebKit/533.21.1 (KHTML, like Gecko) Version/5.0.5 Safari/533.21.1';
@@ -90,6 +91,7 @@ interface CardProps {
 	date?: Date;
 	htmlLang: string;
 	isDefault?: boolean;
+	bannerSlug?: string;
 }
 
 export const getStaticPaths: GetStaticPaths = async () => {
@@ -99,13 +101,14 @@ export const getStaticPaths: GetStaticPaths = async () => {
 	]);
 
 	const blogPaths = blogEntries.map((entry) => {
-		const { lang } = splitId(entry.id);
+		const { lang, slug } = splitId(entry.id);
 		return {
 			params: { path: `blog/${entry.id}` },
 			props: {
 				title: entry.data.title,
 				date: entry.data.pubDate,
 				htmlLang: htmlLangFor(lang, entry.data.title),
+				bannerSlug: slug,
 			} satisfies CardProps,
 		};
 	});
@@ -146,11 +149,12 @@ export const getStaticPaths: GetStaticPaths = async () => {
 };
 
 export const GET: APIRoute = async ({ props }) => {
-	const { title, subtitle, date, htmlLang, isDefault } = props as CardProps;
+	const { title, subtitle, date, htmlLang, isDefault, bannerSlug } = props as CardProps;
+	const bannerPath = bannerSlug ? findBannerImage(bannerSlug) : undefined;
 	const dateText = formatCardDate(date, htmlLang);
 	const regularText = [subtitle, dateText].filter(Boolean).join('');
 	const hasNonAsciiTitle = /[^\u0000-\u007F]/.test(title);
-	const hasNonAsciiRegular = /[^\u0000-\u007F]/.test(regularText);
+	const hasNonAsciiRegular = !bannerPath && /[^\u0000-\u007F]/.test(regularText);
 	const isCjk = htmlLang === 'zh-Hans' || htmlLang === 'zh-Hant-TW' || hasNonAsciiTitle;
 	const cjkFamily: 'Noto Serif SC' | 'Noto Serif TC' =
 		htmlLang === 'zh-Hant-TW' ? 'Noto Serif TC' : 'Noto Serif SC';
@@ -171,7 +175,7 @@ export const GET: APIRoute = async ({ props }) => {
 	];
 
 	if (hasNonAsciiTitle) {
-		const cjkBoldData = await fetchCjkSubsetFont(cjkFamily, 700, title, true);
+		const cjkBoldData = await fetchCjkSubsetFont(cjkFamily, 700, title, !bannerPath);
 		fonts.push({
 			name: cjkFamily,
 			data: cjkBoldData,
@@ -191,6 +195,21 @@ export const GET: APIRoute = async ({ props }) => {
 	}
 
 	const fontFamily = hasNonAsciiTitle || hasNonAsciiRegular ? `"${cjkFamily}", "EB Garamond"` : '"EB Garamond"';
+
+	if (bannerPath) {
+		const pngData = await renderBannerOgCard({
+			title,
+			bannerPath,
+			fontFamily,
+			isCjk,
+			fonts,
+		});
+		return new Response(new Uint8Array(pngData), {
+			headers: {
+				'Content-Type': 'image/png',
+			},
+		});
+	}
 
 	let titleFontSize = isCjk ? 54 : 58;
 	if (isDefault) {
