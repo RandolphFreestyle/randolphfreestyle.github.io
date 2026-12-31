@@ -98,7 +98,7 @@ const notes = zh ? { units: '（漏掉）', cache: '（诱饵）' } : { units: '
 			root.addEventListener('change', function () {
 				pick();
 				// Screen readers announce new text, not a change of visibility.
-				root.querySelector('[role=status]').textContent = root.querySelector('.summary .active').textContent.replace(/\s+/g, ' ').trim();
+				root.querySelector('[role=status]').textContent = root.querySelector('.summary .active').innerText.replace(/\s+/g, ' ').trim();
 			});
 			window.addEventListener('pageshow', pick);
 			pick();

@@ -63,7 +63,8 @@ for (const [lang, base] of ['', '/zh-hans'].entries()) {
 				await expect(cells).toHaveText(rows.map(row => row[3][view - 3] === '1'
 					? (lang ? '留下' : 'Kept') : (lang ? '没留下' : 'Left out')));
 				const status = (await demo.getByRole('status').textContent())!;
-				expect(status).toContain((await demo.locator('.summary .active strong').textContent())!);
+				// The rule and the counts must not run together: "Round 3.15 kept" is read as a decimal.
+				expect(status).toContain(' ' + (await demo.locator('.summary .active strong').textContent())!);
 				expect(status.match(/\d+/g)?.map(Number)).toEqual([
 					[1, 17, 11, 12, 2, 2], [1, 12, 11, 12, 0, 0], [3, 15, 11, 12, 3, 0],
 				][view - 3]);
