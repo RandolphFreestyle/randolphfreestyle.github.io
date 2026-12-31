@@ -475,6 +475,7 @@ export function getBanner(
 	});
 	return {
 		image,
+		points: banner.points,
 		measure,
 		subtitleSize: subtitleSizes[copy.subtitle],
 		lines,

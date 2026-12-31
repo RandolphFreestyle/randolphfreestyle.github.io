@@ -1,0 +1,20 @@
+{
+  "images": {
+    "blog/backup-before-delete": "b37cd5c704336c84da16bd4c8df195f13dbeb7a6f09efe04d371c2961b6037bb",
+    "blog/review-meeting-room": "5a9f3848431fce0da3b268a4ab298ab7a045e3bce1b6d1939bf052f8e7538914",
+    "blog/roles-not-tools": "0e15980aa9d273363f4fedfc9bbb1692c2fef573fbf4df39976254b92a2fe800",
+    "blog/unseen-noodles": "9c8cc143d28e8626206452034c640a214cf6270680e5c77e1705abe693748422",
+    "blog/zh-hans/backup-before-delete": "5f82e263f29f3af2094229152853d099bdc9055129831960791449b002dbfa71",
+    "blog/zh-hans/review-meeting-room": "e20bbd4c216671b1ed3a0d56ba40a26784f386c04149e20528ba7be7635d1f17",
+    "blog/zh-hans/roles-not-tools": "de151d2ca1eb3047a4e7f55a9959d02125bb54a27761bdca21bee53c38530184",
+    "blog/zh-hans/unseen-noodles": "047714cf7efa00450c02043f0e6f6258ad2fb3fdc4ba79ce464f569168666659",
+    "blog/zh-hant/roles-not-tools": "6305ae15985307396575cdff47583d64bd6e5032be05250c1d732dd77dc7d7a6",
+    "projects/b2b-website-rectification": "c05b5f361d66ed4213efd83efaca241630ea9d8ebbf47f5d7ee37ad22569417c",
+    "projects/hok-analysis": "dd14be5bd78994fdee96d40c6b20c02b616bc6506e4943eed73f9aa1958cabf3",
+    "projects/pantry": "7d03c8ae7060a7c66014b3a34a663c4b5c5fd241636e2bd4c1a08edb83ecf107",
+    "projects/zh-hans/b2b-website-rectification": "9a6b31a320d251c5a0348f6f3f0ba4f670fc615b99824bc48f612fc81a90afa4",
+    "projects/zh-hans/hok-analysis": "30b9f8401fdddc66d702b83af9353689a36381a53c2d92874780a82f56be8946",
+    "projects/zh-hans/pantry": "e6868fef1df93b06a49e0865213a6e55ab0fe6f4997ea502fb990610c15096a1"
+  },
+  "source": "4ef07494ad62b2cf9571a089a2cdff496d82c8fba6ecbc0b2b0184cb9150b011"
+}

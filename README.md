@@ -5,7 +5,7 @@ Source for [randolphfreestyle.com](https://randolphfreestyle.com), a personal po
 ## Stack
 
 - [Astro](https://astro.build) (static site, MDX, RSS, sitemap)
-- Open Graph PNG cards generated at build time with Satori and `@resvg/resvg-js`
+- Pre-rendered Open Graph banners and Satori/resvg text cards
 - Build-time Chinese font subset inlining (`scripts/zh-fonts.mjs`)
 - Playwright and `@axe-core/playwright` for browser and accessibility tests
 
@@ -13,6 +13,12 @@ Source for [randolphfreestyle.com](https://randolphfreestyle.com), a personal po
 
 - Node.js `>= 22.23.4`
 - Chrome installed locally (used by `npm test` via Playwright's `channel: 'chrome'`)
+
+## Share images
+
+Run `npm run render:og` locally after changing banner copy, coordinates, styles, dioramas or published banner entries. This requires installed Chrome and access to the site's font hosts, including `fonts.randolphfreestyle.com`. It builds a temporary preview, checks the rendered fonts and images and replaces `src/assets/og/` only after all cards pass. Keep its PNGs and manifest together in Git. Inspect `.astro/og-overview.png` afterwards. Never add downloaded KingHwa fonts to the repository.
+
+Normal builds verify the manifest without Chrome. Default images and entries without a diorama still use Satori.
 
 ## Commands
 

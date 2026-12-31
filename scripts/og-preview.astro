@@ -1,0 +1,43 @@
+---
+import BaseHead from '../src/components/BaseHead.astro';
+import PostBanner from '../src/components/PostBanner.astro';
+import { getBanner } from '../src/lib/blog-banners';
+import { ogEntries } from '../src/lib/og-entries';
+import { fingerprint } from './og-manifest.mjs';
+
+export async function getStaticPaths() {
+	const entries = (await ogEntries()).filter(e => e.banner);
+	const source = fingerprint(entries);
+	return entries.map(item => ({ params: { key: item.key }, props: { item, source } }));
+}
+
+const { item, source } = Astro.props;
+const { section, slug, locale, entry, htmlLang } = item;
+const banner = getBanner(section, slug, locale)!;
+---
+<html lang={htmlLang} data-theme="light">
+	<head><BaseHead title={entry.data.title} description="" lang={locale} {htmlLang} /></head>
+	<body id="og" data-source={source} data-points={JSON.stringify(banner.points)}>
+		<ul><PostBanner {entry} href="/" lang={locale} {banner} eager /></ul>
+	</body>
+</html>
+
+<style is:global>
+	#og, #og > ul { padding: 0; margin: 0; }
+	#og .banner { width: 1200px; height: 630px; margin: 0; border: 0; border-radius: 0; }
+	#og .summary { display: none; }
+	#og .hero { height: 630px; border-top: 8px solid #1f5c46; box-sizing: border-box; padding: 96px 0 0 52px; }
+	#og .hero::after { height: 120px; background: linear-gradient(transparent, var(--card) 130%); }
+	#og .headline:lang(zh-Hant) { font-family: var(--font-zh-hant), var(--font-heading); }
+	#og .banner:lang(zh-Hant) { --font-zh-hans: var(--font-zh-hant); }
+	#og .subtitle { width: max-content; max-width: none; white-space: nowrap; }
+	#og .footnote { left: 54px; bottom: 44px; font-size: 18px; }
+	#og picture { left: 400px; top: 18px; width: 930px; }
+	#og .callout strong { font-size: 21px; }
+	#og .callout em { font-size: 16px; }
+	#og .pills i { font-size: 15px; }
+	#og .callout:nth-child(1) { left: 500px; top: 36px; }
+	#og .callout:nth-child(2) { right: 28px; top: 36px; }
+	#og .callout:nth-child(3) { left: 470px; top: 530px; }
+	#og .callout:nth-child(4) { right: 28px; top: 530px; }
+</style>
