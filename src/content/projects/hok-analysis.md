@@ -7,7 +7,7 @@ models: ['Claude Code (Opus 5.5)', 'Claude Opus 5.5', 'GPT-6.3 Astra']
 aiScope: 'Claude Code built the module; Claude ran the statistical tests; GPT ran the pre-registered test script.'
 verification: 'Confirmatory test pre-registered before looking at the data; Claude independently recomputed every number from the exported data.'
 pubDate: '2026-12-13'
-updatedDate: '2026-12-25'
+updatedDate: '2027-01-01'
 order: 1
 draft: false
 related:
@@ -75,6 +75,8 @@ The result: **no association found**. Each extra listed hero on the team changes
 
 </div>
 
+**One typo in the hero list was corrected.** The pre-registration file had one character wrong in a hero's Chinese name (戈雅 instead of 戈娅). In the first run of the script, the 41 games where a teammate picked that hero were therefore each counted one listed hero short, which gave an odds ratio of 1.05 (95% CI 0.87–1.28) and p = 0.61. The typo was only corrected after that first result was out. The table and figures above use the corrected list. Both runs reach the same conclusion: no association found.
+
 ### 2. Lane opponents: significant alone, not significant together
 
 <div class="noted">
@@ -87,6 +89,7 @@ The module's lane-opponent page lists 32 heroes I faced at least twice (another 
 
 - Against **Zhang Fei** I won 17 of 21 games (81.0%), compared with 49.4% in all other games; tested on its own, p = 0.006.
 - But that is the best result picked out of 32. With all 32 heroes tested together, the Benjamini-Hochberg-corrected p is about 0.19, which is not significant; the Bonferroni threshold would be p < 0.0016. The honest reading is "one of 32 tests will look significant", not "I counter Zhang Fei".
+- The pre-registration file also included a second test: whether the win rate against Zhang Fei is higher in the 468 new games. It came out at 20 of 29 games (69.0%), against 254 of 439 (57.9%) in all other games, with a one-sided Fisher's exact p = 0.16, so the pattern was **not confirmed**. With only 29 Zhang Fei games the test had limited power, and because these are my friends' games, it can't say whether I personally counter him.
 - My worst match-ups, Liu Shan (3 / 11), Da Yu (3 / 10) and Sang Qi (1 / 6), all have p > 0.1 when tested on their own, so there is no real difference to see.
 
 ### 3. What this data can and can't answer
