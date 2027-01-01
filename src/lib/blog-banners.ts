@@ -47,6 +47,7 @@ const measures: Record<string, [number, number]> = {
 	'blog/backup-before-delete': [8.7, 6.4],
 	'blog/review-meeting-room': [7.6, 8.4],
 	'blog/unseen-noodles': [7.6, 6.1],
+	'blog/preregistered-hok-test': [7.0, 6.4],
 	'projects/pantry': [6.9, 7.4],
 	'projects/hok-analysis': [7.8, 7.4],
 	'projects/b2b-website-rectification': [8.15, 7.4],
@@ -288,6 +289,55 @@ const banners: Record<string, Banner> = {
 					{
 						title: 'Avocado · Expired 1 day',
 						sub: 'sample data · days left on each item',
+					},
+				],
+			},
+		},
+	},
+	'blog/preregistered-hok-test': {
+		icon: 'alert',
+		points: [
+			[450, 290],
+			[862, 209],
+			[495, 533],
+			[825, 509],
+		],
+		tones: ['orange', 'ink', 'ink', 'accent'],
+		cardIcons: [null, null, null, 'alert'],
+		locales: {
+			'zh-hans': {
+				headline: ['规则写死了，', '还是出偏差'],
+				badge: '预注册检验',
+				subtitle: '2 项假设都没通过 · 4 处偏差有据可查',
+				footer: '我提假设 · Claude 设计和复算 · GPT 跑检验',
+				callouts: [
+					{ title: '名单错了一个字', sub: 'p 值 0.61 → 0.91 · 结论不变' },
+					{ title: '数据比规则早 38 秒', sub: '先导完才定稿 · 无外部时间戳' },
+					{ title: '从“我”变成 5 位朋友', sub: '468 场 · 我自己 0 场' },
+					{ title: '张飞的结果漏写了', sub: '20 / 29 场 · p = 0.16' },
+				],
+			},
+			en: {
+				headline: ['Rules locked,', 'still four slips'],
+				badge: 'Pre-registered',
+				subtitle: '2 hypotheses, 0 held up · 4 deviations on record',
+				footer: 'My hypotheses · Claude designed · GPT ran it',
+				callouts: [
+					{
+						title: 'One wrong character',
+						sub: 'p 0.61 → 0.91 · same verdict',
+					},
+					{
+						title: 'Data came in 38 s early',
+						sub: 'imported before the rules were final',
+					},
+					{
+						title: 'From me to five friends',
+						sub: '468 games · 0 of my own',
+					},
+					{
+						title: 'Zhang Fei left out',
+						sub: '20 of 29 games · p = 0.16',
 					},
 				],
 			},

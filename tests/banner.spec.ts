@@ -1,7 +1,68 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
-const expected = [
+const expected: Array<{
+	path: string;
+	title: string;
+	description: string;
+	day?: number;
+	date?: string;
+	status: string;
+	points: [number, number][];
+	headline: [string, string];
+	badge: string;
+	subtitle: string;
+	footer: string;
+	labels: string[][];
+}> = [
+	{
+		path: '/blog/preregistered-hok-test/',
+		title: 'My First Pre-Registered Test Still Had Four Deviations',
+		description:
+			'I ran a pre-registered test on my Honor of Kings Peak Tournament data. Neither hypothesis held up. Even after locking down the rules beforehand, four deviations still crept in, and the written record is why I could see them.',
+		date: '2027-01-01',
+		status: '',
+		points: [
+			[450, 290],
+			[862, 209],
+			[495, 533],
+			[825, 509],
+		],
+		headline: ['Rules locked,', 'still four slips'],
+		badge: 'Pre-registered',
+		subtitle: '2 hypotheses, 0 held up · 4 deviations on record',
+		footer: 'My hypotheses · Claude designed · GPT ran it',
+		labels: [
+			['One wrong character', 'p 0.61 → 0.91 · same verdict'],
+			['Data came in 38 s early', 'imported before the rules were final'],
+			['From me to five friends', '468 games · 0 of my own'],
+			['Zhang Fei left out', '20 of 29 games · p = 0.16'],
+		],
+	},
+	{
+		path: '/zh-hans/blog/preregistered-hok-test/',
+		title: '第一次做预注册检验，还是出了四处偏差',
+		description:
+			'给王者荣耀巅峰赛分析做了一次预注册检验，两项假设都没有通过。把规则提前写死之后，过程里还是出了四处偏差，也正因为写了规则，这些偏差才被看见。',
+		date: '2027-01-01',
+		status: '',
+		points: [
+			[450, 290],
+			[862, 209],
+			[495, 533],
+			[825, 509],
+		],
+		headline: ['规则写死了，', '还是出偏差'],
+		badge: '预注册检验',
+		subtitle: '2 项假设都没通过 · 4 处偏差有据可查',
+		footer: '我提假设 · Claude 设计和复算 · GPT 跑检验',
+		labels: [
+			['名单错了一个字', 'p 值 0.61 → 0.91 · 结论不变'],
+			['数据比规则早 38 秒', '先导完才定稿 · 无外部时间戳'],
+			['从“我”变成 5 位朋友', '468 场 · 我自己 0 场'],
+			['张飞的结果漏写了', '20 / 29 场 · p = 0.16'],
+		],
+	},
 	{
 		path: '/blog/roles-not-tools/',
 		title:
@@ -394,11 +455,29 @@ for (const [section, lang] of [
 				await expect(
 					row.locator('.callout').nth(i).locator('strong,em,i'),
 				).toHaveText(label);
+			const dateIso = e.date ?? `2026-12-${e.day}`;
+			const [year, month, day] = dateIso.split('-').map(Number);
+			const months = [
+				'Jan',
+				'Feb',
+				'Mar',
+				'Apr',
+				'May',
+				'Jun',
+				'Jul',
+				'Aug',
+				'Sep',
+				'Oct',
+				'Nov',
+				'Dec',
+			];
 			const date =
-				lang === 'en' ? `Dec ${e.day}, 2026` : `2026年12月${e.day}日`;
+				lang === 'en'
+					? `${months[month - 1]} ${day}, ${year}`
+					: `${year}年${month}月${day}日`;
 			await expect(row.locator('time')).toHaveAttribute(
 				'datetime',
-				`2026-12-${e.day}T00:00:00.000Z`,
+				`${dateIso}T00:00:00.000Z`,
 			);
 			await expect(row.locator('time')).toHaveText(date);
 			await expect(row.locator('p')).toHaveText(date + ' · ' + e.description);

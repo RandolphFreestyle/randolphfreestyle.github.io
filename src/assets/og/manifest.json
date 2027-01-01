@@ -1,10 +1,12 @@
 {
   "images": {
     "blog/backup-before-delete": "b37cd5c704336c84da16bd4c8df195f13dbeb7a6f09efe04d371c2961b6037bb",
+    "blog/preregistered-hok-test": "1b666f51a29f7e81d909e58af9174b6c4efd45f975039fb5ccd8f05a0bca8a38",
     "blog/review-meeting-room": "5a9f3848431fce0da3b268a4ab298ab7a045e3bce1b6d1939bf052f8e7538914",
     "blog/roles-not-tools": "0e15980aa9d273363f4fedfc9bbb1692c2fef573fbf4df39976254b92a2fe800",
     "blog/unseen-noodles": "9c8cc143d28e8626206452034c640a214cf6270680e5c77e1705abe693748422",
     "blog/zh-hans/backup-before-delete": "5f82e263f29f3af2094229152853d099bdc9055129831960791449b002dbfa71",
+    "blog/zh-hans/preregistered-hok-test": "f8fe4411bad62a69830bc55011d1db5fd2382be110246b03d1c64c428b093aee",
     "blog/zh-hans/review-meeting-room": "e20bbd4c216671b1ed3a0d56ba40a26784f386c04149e20528ba7be7635d1f17",
     "blog/zh-hans/roles-not-tools": "de151d2ca1eb3047a4e7f55a9959d02125bb54a27761bdca21bee53c38530184",
     "blog/zh-hans/unseen-noodles": "047714cf7efa00450c02043f0e6f6258ad2fb3fdc4ba79ce464f569168666659",
@@ -16,5 +18,5 @@
     "projects/zh-hans/hok-analysis": "30b9f8401fdddc66d702b83af9353689a36381a53c2d92874780a82f56be8946",
     "projects/zh-hans/pantry": "e6868fef1df93b06a49e0865213a6e55ab0fe6f4997ea502fb990610c15096a1"
   },
-  "source": "bdd6a97d8e13f75ef160c206080557878a939b07c5fcb8b378a26d8a3bf635d4"
+  "source": "cb9d9832cf01f6cd5a26e565f7c2d05cf628dde63e10d2a21261b57aa23c4ad6"
 }

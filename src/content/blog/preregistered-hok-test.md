@@ -3,7 +3,7 @@ title: "My First Pre-Registered Test Still Had Four Deviations"
 description: "I ran a pre-registered test on my Honor of Kings Peak Tournament data. Neither hypothesis held up. Even after locking down the rules beforehand, four deviations still crept in, and the written record is why I could see them."
 pubDate: 2027-01-01
 keyFinding: "In a pre-registered test on 468 new games, neither hypothesis held up: teammates picking meta heroes showed no association with winning (p = 0.91; 0.61 before a typo fix), and the Zhang Fei match-up was not confirmed (p = 0.16). Four process deviations still happened, and they were visible because the pre-registration file and database timestamps were on the record."
-draft: true
+draft: false
 related:
   - projects/hok-analysis
   - blog/review-meeting-room
