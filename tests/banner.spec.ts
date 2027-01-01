@@ -423,7 +423,38 @@ for (const [section, lang] of [
 					? r.abort()
 					: r.continue(),
 			);
+			// The font host only serves the live origin, so without this Chinese text is measured in a fallback font.
+			if (!blocked)
+				await page.route('https://fonts.randolphfreestyle.com/**', async (r) => {
+					const response = await r.fetch({
+						headers: {
+							origin: 'https://randolphfreestyle.com',
+							referer: 'https://randolphfreestyle.com/',
+						},
+						maxRetries: 2,
+					});
+					await r.fulfill({
+						response,
+						headers: {
+							...response.headers(),
+							'access-control-allow-origin': '*',
+						},
+					});
+				});
 			await page.goto(path);
+			if (!blocked && lang !== 'en')
+				expect(
+					await page.evaluate(async () => {
+						await document.fonts.ready;
+						const faces = [...document.fonts].filter((f) =>
+							f.family.includes('KingHwa'),
+						);
+						return [
+							faces.some((f) => f.status === 'loaded'),
+							faces.some((f) => f.status === 'error'),
+						];
+					}),
+				).toEqual([true, false]);
 			for (const width of [
 				1440, 1280, 1235, 1220, 1219, 820, 768, 760, 759, 390, 360,
 			]) {
@@ -560,6 +591,43 @@ for (const [section, lang] of [
 					return errors;
 				}, entries);
 				expect.soft(errors, width + 'px').toEqual([]);
+			}
+			// On phones the whole diorama fits inside its card.
+			for (const width of [360, 390, 430]) {
+				await page.setViewportSize({ width, height: 900 });
+				const clipped = await page
+					.locator('[data-banner]')
+					.evaluateAll((cards) =>
+						Promise.all(
+							cards.map(async (card) => {
+								const img = card.querySelector('img')!;
+								img.loading = 'eager';
+								await img.decode();
+								const canvas = document.createElement('canvas');
+								const w = (canvas.width = img.naturalWidth);
+								const h = (canvas.height = img.naturalHeight);
+								const context = canvas.getContext('2d')!;
+								context.drawImage(img, 0, 0);
+								const { data } = context.getImageData(0, 0, w, h);
+								let first = w,
+									last = 0;
+								for (let i = 3; i < data.length; i += 4)
+									if (data[i] > 128) {
+										const x = ((i - 3) / 4) % w;
+										first = Math.min(first, x);
+										last = Math.max(last, x + 1);
+									}
+								const box = card.getBoundingClientRect(),
+									r = img.getBoundingClientRect();
+								return first < last &&
+									r.left + (first * r.width) / w >= box.left &&
+									r.left + (last * r.width) / w <= box.right
+									? ''
+									: card.querySelector('a')!.pathname;
+							}),
+						),
+					);
+				expect.soft(clipped.filter(Boolean), width + 'px clipped').toEqual([]);
 			}
 			// Without Chinese fonts glyphs can be much narrower. Lines must still start on their labels.
 			await page.setViewportSize({ width: 1440, height: 900 });
