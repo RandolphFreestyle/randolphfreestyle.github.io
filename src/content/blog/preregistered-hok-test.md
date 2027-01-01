@@ -27,12 +27,12 @@ The file fixed the boundaries ahead of time:
 
 The actual sample came from five friends: 468 games in total (274 wins, 194 losses, 0 excluded). Neither hypothesis held up:
 
-| Test | Method (α = 0.05) | Result | Verdict |
-|---|---|---|---|
-| H1: Against Zhang Fei | One-sided Fisher | 20 / 29 (69.0%, 95% CI 50.8%–82.7%) vs 254 / 439 (57.9%), p = 0.16 | Not confirmed |
-| H2: Listed heroes among teammates | Logistic regression, two-sided Wald | OR = 1.01 (95% CI 0.84–1.22), p = 0.91 | No association found |
+| Test | Result | Verdict |
+|---|---|---|
+| H1: Zhang Fei | 69.0% vs 57.9%, p = 0.16 | Not confirmed |
+| H2: Teammates | OR = 1.01, p = 0.91 | No association found |
 
-An odds ratio (OR) of 1 means no change, so 1.01 is essentially flat. Adding enemy listed heroes gave OR = 1.02 (p = 0.86). Adding account fixed effects afterwards (not in the pre-registration) gave OR = 1.01 (p = 0.92). The conclusion stayed the same.
+For H1, that is 20 wins in 29 games against Zhang Fei (95% CI 50.8%–82.7%) and 254 in 439 in all other games. For H2, an odds ratio (OR) of 1 means no change, so 1.01 (95% CI 0.84–1.22) is essentially flat. Adding enemy listed heroes gave OR = 1.02 (p = 0.86). Adding account fixed effects afterwards (not in the pre-registration) gave OR = 1.01 (p = 0.92). The conclusion stayed the same.
 
 Neither result proves there is no effect. For H2, the 95% confidence interval of 0.84–1.22 still leaves room for a small effect, so the honest reading is simply "no association found". For H1, p = 0.16 does not mean Zhang Fei makes no difference; 29 games give limited statistical power, so the pattern is simply not confirmed.
 
