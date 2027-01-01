@@ -20,7 +20,7 @@ const expected: Array<{
 		title: 'My First Pre-Registered Test Still Had Four Deviations',
 		description:
 			'I ran a pre-registered test on my Honor of Kings Peak Tournament data. Neither hypothesis held up. Even after locking down the rules beforehand, four deviations still crept in, and the written record is why I could see them.',
-		date: '2027-01-01',
+		date: '2027-01-02',
 		status: '',
 		points: [
 			[450, 290],
@@ -44,7 +44,7 @@ const expected: Array<{
 		title: '第一次做预注册检验，还是出了四处偏差',
 		description:
 			'给王者荣耀巅峰赛分析做了一次预注册检验，两项假设都没有通过。把规则提前写死之后，过程里还是出了四处偏差，也正因为写了规则，这些偏差才被看见。',
-		date: '2027-01-01',
+		date: '2027-01-02',
 		status: '',
 		points: [
 			[450, 290],

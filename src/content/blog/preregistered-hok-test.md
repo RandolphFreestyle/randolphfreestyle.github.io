@@ -1,7 +1,7 @@
 ---
 title: "My First Pre-Registered Test Still Had Four Deviations"
 description: "I ran a pre-registered test on my Honor of Kings Peak Tournament data. Neither hypothesis held up. Even after locking down the rules beforehand, four deviations still crept in, and the written record is why I could see them."
-pubDate: 2027-01-01
+pubDate: 2027-01-02
 keyFinding: "In a pre-registered test on 468 new games, neither hypothesis held up: teammates picking meta heroes showed no association with winning (p = 0.91; 0.61 before a typo fix), and the Zhang Fei match-up was not confirmed (p = 0.16). Four process deviations still happened, and they were visible because the pre-registration file and database timestamps were on the record."
 draft: false
 related:
@@ -52,7 +52,7 @@ The impact differs between the two hypotheses. H2 asks whether picking meta hero
 
 I had not looked at any statistical results before 13:18, and I stated so, but that rests solely on my word. Pre-registration is supposed to let an outsider verify that the rules came before the numbers. With only a local file and a self-report, that guarantee breaks down.
 
-**4. Zhang Fei was left off the project page despite the promise.** The pre-registration stated that all results would go onto the project page, including non-significant ones. For a while the page only reported the meta-hero test. The Zhang Fei result was missing and was not added until 2027-01-01.
+**4. Zhang Fei was left off the project page despite the promise.** The pre-registration stated that all results would go onto the project page, including non-significant ones. For a while the page only reported the meta-hero test. The Zhang Fei result was missing and was not added until 2027-01-02.
 
 Even when unintentional, leaving out an unconfirmed test works the same as selective reporting. Without checking the project page back against the pre-registration file, that omission would have stayed there.
 
