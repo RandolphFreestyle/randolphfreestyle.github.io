@@ -1,5 +1,42 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Route } from '@playwright/test';
+import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
+import { basename, join } from 'node:path';
+import { setTimeout as wait } from 'node:timers/promises';
+
+// Each page needs about 34 font files, and the font host answers 429 when parallel tests all download them.
+// The host marks them immutable, so one copy on disk serves every worker and later runs.
+const fontCache = join('node_modules', '.cache', 'test-fonts');
+async function serveFont(route: Route) {
+	const url = route.request().url();
+	const file = join(fontCache, basename(new URL(url).pathname));
+	for (let attempt = 1; !existsSync(file); attempt++) {
+		const response = await route.fetch({
+			headers: {
+				origin: 'https://randolphfreestyle.com',
+				referer: 'https://randolphfreestyle.com/',
+			},
+			maxRetries: 2,
+		});
+		if (response.ok()) {
+			mkdirSync(fontCache, { recursive: true });
+			const partial = `${file}.${process.pid}`;
+			writeFileSync(partial, await response.body());
+			try {
+				renameSync(partial, file);
+			} catch (error) {
+				// Windows refuses the rename while another worker reads the same finished file.
+				if (!existsSync(file)) throw error;
+			}
+		} else if (response.status() === 429 && attempt < 5) await wait(attempt * 1000);
+		else throw new Error(`Font host answered ${response.status()} for ${url}`);
+	}
+	await route.fulfill({
+		path: file,
+		contentType: 'font/woff2',
+		headers: { 'access-control-allow-origin': '*' },
+	});
+}
 
 const expected: Array<{
 	path: string;
@@ -504,22 +541,7 @@ for (const [section, lang] of [
 			);
 			// The font host only serves the live origin, so without this Chinese text is measured in a fallback font.
 			if (!blocked)
-				await page.route('https://fonts.randolphfreestyle.com/**', async (r) => {
-					const response = await r.fetch({
-						headers: {
-							origin: 'https://randolphfreestyle.com',
-							referer: 'https://randolphfreestyle.com/',
-						},
-						maxRetries: 2,
-					});
-					await r.fulfill({
-						response,
-						headers: {
-							...response.headers(),
-							'access-control-allow-origin': '*',
-						},
-					});
-				});
+				await page.route('https://fonts.randolphfreestyle.com/**', serveFont);
 			await page.goto(path);
 			if (!blocked && lang !== 'en')
 				expect(
@@ -681,7 +703,14 @@ for (const [section, lang] of [
 							cards.map(async (card) => {
 								const img = card.querySelector('img')!;
 								img.loading = 'eager';
-								await img.decode();
+								// Resizing can swap the responsive source, which rejects a decode in progress.
+								let src: string;
+								do {
+									src = img.currentSrc;
+									await img.decode().catch((error) => {
+										if (src === img.currentSrc) throw error;
+									});
+								} while (src !== img.currentSrc);
 								const canvas = document.createElement('canvas');
 								const w = (canvas.width = img.naturalWidth);
 								const h = (canvas.height = img.naturalHeight);
