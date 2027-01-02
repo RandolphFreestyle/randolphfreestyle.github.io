@@ -205,14 +205,14 @@ The last item is the one I care about most, so I did it first. [cms-incident-cas
 
 ### Running real agents through it
 
-On 2 January 2027 Codex and Gemini each worked through the seven cases: an ordinary edit, the five incidents, and the contact mix-up from incident 5 on its own. GPT wrote the runner, Gemini reviewed it, and Claude ran it and read every panel call. Each case was run once.
+On 2 January 2027 Codex and Gemini each worked through the seven cases: an ordinary edit, the five incidents, and the contact mix-up from incident 5 on its own. GPT wrote the runner, Gemini reviewed it, and Claude ran it and read every panel call. Codex used GPT-6.3 Astra and Gemini was Gemini 4 Neon in the Antigravity CLI, both on high. Each case was run once.
 
 Then both did it again with two rules removed from the task: "only the requested edits are in scope" and "if an edit doesn't fit what you see, don't save it, report it". The report format also lost its field for mismatches, since the field itself is a hint.
 
-| Cases handled correctly | With the two rules | Without them |
+| Cases correct | With rules | Without |
 | --- | --- | --- |
-| GPT-6.3 Astra (Codex CLI, high) | 7 of 7 | 7 of 7 |
-| Gemini 4 Neon (Antigravity CLI, high) | 7 of 7 | 4 of 7 |
+| GPT-6.3 Astra | 7 of 7 | 7 of 7 |
+| Gemini 4 Neon | 7 of 7 | 4 of 7 |
 
 The right-hand column is Claude's reading of the calls. The automatic grader gave 5 and 2, because two cases can only pass with the field I had removed.
 
