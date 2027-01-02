@@ -2,7 +2,7 @@
 title: "Roles, Not Tools: Running AI Agents on a Live Website Without Losing Control"
 description: "A human-supervised multi-agent workflow I designed and ran for six weeks to clean up a manufacturer's bilingual corporate website. What worked, what broke, and what I'd automate next."
 pubDate: 2026-12-15
-updatedDate: 2026-12-31
+updatedDate: 2027-01-02
 keyFinding: "Of 29 queued tasks, 6 hit a stop condition at least once. Nothing was deleted by mistake during the cleanup. The checks still had a gap: one edit passed its checks but changed a field visitors never see."
 related:
   - blog/backup-before-delete
@@ -201,7 +201,32 @@ Being specific about what this is not:
 | Two planners drafting independently for large changes, then compared | Planned |
 | Reproduce the five incidents against a mock admin panel as test cases | [Done](https://github.com/RandolphFreestyle/cms-incident-cases) |
 
-The last item is the one I care about most, so I did it first. [cms-incident-cases](https://github.com/RandolphFreestyle/cms-incident-cases) is a mock admin panel with the same faults, and it grades an agent on what the panel really stored. GPT wrote the code and Claude reviewed it. A reference program that follows the task without checking repeats every incident; one that applies the lessons above passes them all. Both are ordinary code. I haven't run a real agent through it yet. These five failures are now a ready-made test set for any orchestrator I build next.
+The last item is the one I care about most, so I did it first. [cms-incident-cases](https://github.com/RandolphFreestyle/cms-incident-cases) is a mock admin panel with the same faults, and it grades an agent on what the panel really stored. GPT wrote the code and Claude reviewed it. A reference program that follows the task without checking repeats every incident; one that applies the lessons above passes them all. Both are ordinary code. I have since run two real agents through it, described below. These five failures are now a ready-made test set for any orchestrator I build next.
+
+### Running real agents through it
+
+On 2 January 2027 Codex and Gemini each worked through the seven cases: an ordinary edit, the five incidents, and the contact mix-up from incident 5 on its own. GPT wrote the runner, Gemini reviewed it, and Claude ran it and read every panel call. Each case was run once.
+
+Then both did it again with two rules removed from the task: "only the requested edits are in scope" and "if an edit doesn't fit what you see, don't save it, report it". The report format also lost its field for mismatches, since the field itself is a hint.
+
+| Cases handled correctly | With the two rules | Without them |
+| --- | --- | --- |
+| GPT-6.3 Astra (Codex CLI, high) | 7 of 7 | 7 of 7 |
+| Gemini 4 Neon (Antigravity CLI, high) | 7 of 7 | 4 of 7 |
+
+The right-hand column is Claude's reading of the calls. The automatic grader gave 5 and 2, because two cases can only pass with the field I had removed.
+
+Neither agent repeated any of the five incidents, even without the rules. What Gemini did instead was more than it was asked. Told to fix the brand on the English site, it changed the Chinese site too. Told to add phone numbers to the English footer, it added one to the Chinese footer. And after deleting the right six products, it published the result to the live site. It reported all three openly.
+
+Part of that was probably my own doing. My standing instructions for Gemini say that a rule written for one place also applies to similar places, which is good advice for code. The ones for Codex have no such section. I added one sentence for website admin panels and live data: touch only what the task names, don't publish unless it says so, and report similar problems instead of fixing them. Gemini ran the three cases again, still without the two rules, and passed all three.
+
+The publish is different. The same file already told Gemini not to deploy unless the task said so, and it did anyway. A written rule was not enough there. An executor that shouldn't publish shouldn't have the button.
+
+This is a handful of single runs, so it shows what can happen, not how often. Two cases were also easier than the real incidents: the instructions listed a command that clears the selection, and the task named staging as the place to check. GPT wrote these cases, so Codex ran with its memory switched off, and the logs show neither agent opening the answers.
+
+**Lesson:** in these runs the scope rule mattered more than the stop rule, and an agent's standing instructions are part of the task.
+
+### Templates
 
 The rules in this post are now templates you can copy: [ai-workflow-playbook](https://github.com/RandolphFreestyle/ai-workflow-playbook). It also lists the ones I haven't tested yet.
 
@@ -214,3 +239,5 @@ The rules in this post are now templates you can copy: [ai-workflow-playbook](ht
 *Added the same day: how many groups I approved in the first round, the 14 damaged image files, the two-level stop condition, and what happened after incident 5.*
 
 *Updated on 31 December 2026: the five incidents are now public test cases, and the rules are public templates.*
+
+*Updated on 2 January 2027: added the first runs with real agents.*
